@@ -32,7 +32,9 @@
       $("all-link").href = `/${state.cat}/`;
       $("all-link").textContent = `${cats[state.cat].name} 도구 ${matched.length}개 전체 보기 →`;
     }
+    // 검색 중에는 어떤 탭도 선택되지 않은 상태로 표시
     document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(!q && b.dataset.cat === state.cat)));
+    document.querySelectorAll(".htab").forEach((b) => b.setAttribute("aria-pressed", String(!q && b.dataset.cat === state.cat)));
   }
 
   $("tabs").addEventListener("click", (e) => {
@@ -44,6 +46,38 @@
     b.scrollIntoView({ block: "nearest", inline: "nearest" });
     render();
   });
+
+  // 상단바용 탭: 본문 탭을 그대로 복제 (아이콘·순서를 한 곳에서만 관리)
+  $("htabs").innerHTML = Array.from(document.querySelectorAll(".tab")).map((t) =>
+    `<button type="button" class="htab" data-cat="${t.dataset.cat}" aria-pressed="${t.getAttribute("aria-selected")}">${t.innerHTML}</button>`).join("");
+  $("htabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".htab");
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    state.q = "";
+    $("q").value = "";
+    render();
+    b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    $("list-top").scrollIntoView({ behavior: "smooth", block: "start" }); // 바뀐 목록이 바로 보이게
+  });
+  $("hsearch-btn").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => $("q").focus({ preventScroll: true }), 300);
+  });
+
+  // 본문 탭이 상단바 뒤로 지나가면 상단바에 탭을 띄움
+  function setStuck(on) {
+    $("header").classList.toggle("is-stuck", on);
+    $("htabs").inert = !on;
+    $("hsearch-btn").tabIndex = on ? 0 : -1;
+  }
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(([en]) => {
+      const rootTop = en.rootBounds ? en.rootBounds.top : $("header").offsetHeight;
+      setStuck(!en.isIntersecting && en.boundingClientRect.top < rootTop + 1);
+    }, { rootMargin: `-${$("header").offsetHeight}px 0px 0px 0px`, threshold: 0 });
+    io.observe($("tabs"));
+  }
   $("hot").addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
     if (!b) return;

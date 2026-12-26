@@ -96,9 +96,21 @@ function adUnit(slotKey) {
 
 /* ───────── 레이아웃 ───────── */
 function header(activeCat, withSearch = true) {
+  const logo = `<a href="/" class="logo"><span class="logo-mark" aria-hidden="true">m</span><span class="logo-text">${esc(site.name)}</span></a>`;
+  // 메인: 본문 탭이 지나가면 탭과 검색 버튼이 상단바에 나타남 (home.js가 탭을 채움)
+  if (!withSearch)
+    return `<header class="header" id="header">
+  <div class="wrap">
+    ${logo}
+    <nav class="htabs" id="htabs" aria-label="카테고리 바로가기" inert></nav>
+    <button type="button" class="hsearch-btn" id="hsearch-btn" aria-label="도구 검색으로 이동" tabindex="-1">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A3F4B" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+  </div>
+</header>`;
   return `<header class="header">
   <div class="wrap">
-    <a href="/" class="logo"><span class="logo-mark" aria-hidden="true">m</span>${esc(site.name)}</a>
+    ${logo}
     ${withSearch ? `<form class="hsearch" role="search" action="/" method="get">
       ${SEARCH_ICON(18)}
       <label for="hq" class="sr-only">도구 검색</label>
@@ -205,7 +217,7 @@ function homePage() {
       <button type="button" role="tab" class="tab" data-cat="pop" aria-selected="true">${icon("pop")}인기</button>
       ${cats.map((c) => `<button type="button" role="tab" class="tab" data-cat="${c.id}" aria-selected="false">${icon(c.icon)}${esc(c.name)}</button>`).join("\n      ")}
     </div>
-    <div class="list-head"><h2 id="heading">지금 많이 쓰는 도구</h2><span id="count">TOP ${Math.min(LIMIT, popular.length)}</span></div>
+    <div class="list-head" id="list-top"><h2 id="heading">지금 많이 쓰는 도구</h2><span id="count">TOP ${Math.min(LIMIT, popular.length)}</span></div>
     <div class="grid" id="grid">${popular.slice(0, LIMIT).map((t) => card(t)).join("")}</div>
     <div class="all-link-wrap" id="all-wrap" hidden><a href="/" class="all-link" id="all-link"></a></div>
     <p class="empty" id="empty" hidden>찾는 도구가 없나요? <a href="/contact/">필요한 도구를 알려 주세요.</a></p>
