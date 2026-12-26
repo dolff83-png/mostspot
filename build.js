@@ -112,18 +112,26 @@ function header(activeCat, withSearch = true) {
     </button>
   </div>
 </header>`;
-  return `<header class="header">
+  // 그 밖의 페이지: 메인 상단바와 같은 모양으로 카테고리 탭과 검색 버튼이 늘 보임
+  return `<header class="header" id="header">
   <div class="wrap">
     ${logo}
-    ${withSearch ? `<form class="hsearch" id="hsearch" role="search" action="/" method="get" data-index="${SEARCH_URL}">
-      ${SEARCH_ICON(18)}
-      <label for="hq" class="sr-only">도구 검색</label>
-      <input id="hq" name="q" type="search" placeholder="도구 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list">
-      <div class="hs-list" id="hs-list" role="listbox" aria-label="검색 결과" hidden></div>
-    </form>` : ""}
-    <nav class="gnav" aria-label="카테고리">
-      ${cats.map((c) => `<a href="/${c.id}/"${c.id === activeCat ? ' aria-current="page"' : ""}>${esc(c.name)}</a>`).join("")}
+    <nav class="htabs" aria-label="카테고리">
+      ${cats.map((c) => `<a href="/${c.id}/" class="htab"${c.id === activeCat ? ' aria-current="page"' : ""}>${icon(c.icon, 16)}${esc(c.name)}</a>`).join("")}
     </nav>
+    <button type="button" class="hsearch-btn" id="hsearch-toggle" aria-label="도구 검색" aria-expanded="false" aria-controls="hsearch-panel">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A3F4B" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <div class="hsearch-panel" id="hsearch-panel" hidden>
+    <div class="wrap">
+      <form class="hsearch" id="hsearch" role="search" action="/" method="get" data-index="${SEARCH_URL}">
+        ${SEARCH_ICON(18)}
+        <label for="hq" class="sr-only">도구 검색</label>
+        <input id="hq" name="q" type="search" placeholder="찾는 도구 이름을 입력하세요 (예: 글자수, 만 나이)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list">
+        <div class="hs-list" id="hs-list" role="listbox" aria-label="검색 결과" hidden></div>
+      </form>
+    </div>
   </div>
 </header>`;
 }

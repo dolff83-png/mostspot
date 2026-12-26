@@ -103,6 +103,24 @@
       input.setAttribute("aria-expanded", "true");
     }
 
+    // 검색 버튼: 상단바 아래 검색창을 열고 닫음
+    const toggle = $("hsearch-toggle"), panel = $("hsearch-panel");
+    function setPanel(open) {
+      if (!panel) return;
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "검색 닫기" : "도구 검색");
+      $("header").classList.toggle("is-open", open);
+      if (open) { load(); input.focus(); } else { close(); }
+    }
+    if (toggle) toggle.addEventListener("click", () => setPanel(panel.hidden));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel && !panel.hidden) { setPanel(false); toggle.focus(); }
+    });
+    document.addEventListener("click", (e) => {
+      if (panel && !panel.hidden && !$("header").contains(e.target)) setPanel(false);
+    });
+
     input.addEventListener("focus", load, { once: true });
     input.addEventListener("input", show);
     input.addEventListener("keydown", (e) => {
