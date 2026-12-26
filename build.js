@@ -236,17 +236,10 @@ function homePage() {
     <p class="empty" id="empty" hidden>찾는 도구가 없나요? <a href="/contact/">필요한 도구를 알려 주세요.</a></p>
   </section>
 
-  <section class="wrap" style="padding-bottom:32px">
-    <div class="panels">
-      <div class="panel-soft" id="recent-panel" hidden>
-        <h2>최근 사용한 도구</h2>
-        <div class="pill-links" id="recent"></div>
-      </div>
-      <div class="panel-soft">
-        <h2>mostspot은 이런 곳이에요</h2>
-        <p>자기소개서 글자수 맞추기, 서류에 쓸 만 나이 확인, 업로드 용량에 맞게 사진 줄이기처럼 자주 하지만 매번 찾기 번거로운 일을 한곳에 모았습니다.</p>
-        <p>입력한 글과 사진은 서버로 보내지 않고 브라우저 안에서만 처리합니다. 각 도구 아래에는 계산 방법과 헷갈리기 쉬운 기준을 함께 정리해 두었습니다. <a href="/about/">더 알아보기</a></p>
-      </div>
+  <section class="wrap" id="recent-panel" style="padding-bottom:32px" aria-labelledby="recent-h" hidden>
+    <div class="panel-soft">
+      <h2 id="recent-h">최근 사용한 도구</h2>
+      <div class="pill-links" id="recent"></div>
     </div>
   </section>
 

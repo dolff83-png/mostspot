@@ -64,7 +64,7 @@
   if (slug) {
     const list = store.get("recent", []).filter((s) => s !== slug);
     list.unshift(slug);
-    store.set("recent", list.slice(0, 6));
+    store.set("recent", list.slice(0, 12));
   }
 
   // [data-copy] 요소를 누르면 그 내용(또는 data-copy 값)을 복사
