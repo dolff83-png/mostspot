@@ -10,8 +10,8 @@ module.exports = {
     "글자수 세기, 만 나이 계산기, 평수 변환, 이미지 용량 줄이기까지. 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 온라인 도구 모음입니다.",
 
   // 문의 페이지·개인정보처리방침에 공개할 운영자 정보
-  operator: "", // 예: "홍길동" 또는 상호명
-  contactEmail: "", // 예: "help@mostspot.com"
+  operator: "mostspot", // 운영자 이름 또는 상호명
+  contactEmail: "mostjay83@naver.com",
   policyDate: "2026-12-26", // 개인정보처리방침·이용약관 시행일
 
   // 구글 애드센스
