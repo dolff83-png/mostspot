@@ -39,15 +39,18 @@ build.js           사이트 생성기
 
 **완성되지 않은 도구는 목록에 넣지 않습니다.** 눌렀을 때 동작하지 않는 링크는 애드센스 거절 사유가 됩니다.
 
-## Cloudflare Pages 배포
+## Cloudflare 배포 (Workers 정적 사이트)
 
-1. Cloudflare 대시보드 → Workers & Pages → Create → Pages → GitHub 저장소 연결
+배포 설정은 저장소의 `wrangler.jsonc`에 있습니다 (`dist/` 폴더를 정적 사이트로 올림).
+
+1. Cloudflare 대시보드 → Workers & Pages → 해당 Worker → Settings → Build
 2. 빌드 설정
-   - Framework preset: `None`
-   - Build command: `node build.js`
-   - Build output directory: `dist`
-   - 환경 변수 `NODE_VERSION` = `20`
-3. Custom domains에서 `www.mostspot.com`을 연결합니다.
+   - Build command: `node build.js`  ← 비어 있으면 dist/ 가 없어 배포가 실패합니다
+   - Deploy command: `npx wrangler deploy`
+   - Root directory: `/`
+   - `NODE_VERSION`을 지정한다면 `22` 이상 (wrangler 요구 사항)
+3. Worker 이름이 `wrangler.jsonc`의 `name`(mostspot)과 같아야 합니다. 다르면 둘 중 하나를 맞추세요.
+4. Settings → Domains & Routes에서 `www.mostspot.com`을 Custom domain으로 연결합니다.
 4. `mostspot.com`(www 없음)으로 들어와도 www로 가도록 리디렉트를 겁니다.
    Cloudflare 대시보드 → 도메인 → Rules → Redirect Rules →
    "Redirect from root to WWW" 템플릿 (301, 경로·쿼리 유지)
