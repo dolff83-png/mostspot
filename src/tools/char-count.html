@@ -1,0 +1,63 @@
+<div class="layout">
+    <section class="box tool main-col" aria-label="글자수 세기">
+      <div class="stats" aria-live="polite" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
+        <div class="stat main"><div class="k">공백 포함</div><div class="v"><span id="v-all">0</span><small>자</small></div></div>
+        <div class="stat"><div class="k">공백 제외</div><div class="v"><span id="v-nospace">0</span><small>자</small></div></div>
+        <div class="stat"><div class="k" id="k-bytes">바이트</div><div class="v"><span id="v-bytes">0</span><small>B</small></div></div>
+      </div>
+      <label for="text" class="sr-only">글자수를 셀 내용</label>
+      <textarea id="text" class="ta" style="min-height:340px" placeholder="여기에 글을 붙여넣거나 입력하세요.&#10;입력하는 동안 글자수가 바로 바뀌어요." spellcheck="false"></textarea>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btn-copy">복사</button>
+        <button type="button" class="btn" id="btn-tidy" title="연속된 공백을 하나로, 앞뒤 공백 제거">공백 정리</button>
+        <button type="button" class="btn" id="btn-oneline">줄바꿈 제거</button>
+        <button type="button" class="btn" id="btn-clear">지우기</button>
+        <button type="button" class="btn" id="btn-undo" hidden>되돌리기</button>
+        <span class="spacer"></span>
+        <span class="status" id="sel" style="color:var(--primary-text);font-weight:500" hidden></span>
+        <span class="status" id="status">입력한 내용은 이 브라우저에만 자동 저장돼요</span>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="box panel" aria-labelledby="goal-h">
+        <h2 id="goal-h">목표 글자수</h2>
+        <div class="seg" role="group" aria-label="목표 기준">
+          <button type="button" data-basis="all" aria-pressed="true">공백 포함</button>
+          <button type="button" data-basis="nospace" aria-pressed="false">공백 제외</button>
+          <button type="button" data-basis="bytes" aria-pressed="false">바이트</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px">
+          <button type="button" class="btn" style="height:38px;padding:0 4px" data-goal="500">500</button>
+          <button type="button" class="btn" style="height:38px;padding:0 4px" data-goal="1000">1,000</button>
+          <button type="button" class="btn" style="height:38px;padding:0 4px" data-goal="1500">1,500</button>
+          <button type="button" class="btn" style="height:38px;padding:0 4px" data-goal="2000">2,000</button>
+        </div>
+        <div class="unit-input">
+          <label for="goal" class="sr-only">목표 글자수 직접 입력</label>
+          <input id="goal" inputmode="numeric" placeholder="직접 입력 (예: 700)">
+          <span id="goal-unit">자</span>
+        </div>
+        <div id="bar" hidden style="height:10px;border-radius:999px;background:var(--bg-subtle);overflow:hidden;margin:14px 0 8px"><i id="bar-fill" style="display:block;height:100%;width:0;background:var(--primary);border-radius:999px;transition:width .15s"></i></div>
+        <p class="note" id="goal-msg">자기소개서 문항의 제한 글자수를 넣어 보세요.</p>
+      </section>
+
+      <section class="box panel" aria-labelledby="detail-h">
+        <h2 id="detail-h">자세히 보기</h2>
+        <div class="seg" role="group" aria-label="바이트 계산 방식">
+          <button type="button" data-bytemode="kr2" aria-pressed="true">한글 2바이트</button>
+          <button type="button" data-bytemode="utf8" aria-pressed="false">UTF-8</button>
+        </div>
+        <div class="rows">
+          <div class="row"><span>단어 수</span><span id="d-words">0개</span></div>
+          <div class="row"><span>줄 수</span><span id="d-lines">0줄</span></div>
+          <div class="row"><span>문단 수</span><span id="d-paras">0개</span></div>
+          <div class="row"><span>한글</span><span id="d-hangul">0자</span></div>
+          <div class="row"><span>영문</span><span id="d-latin">0자</span></div>
+          <div class="row"><span>숫자</span><span id="d-digit">0자</span></div>
+          <div class="row"><span>공백·줄바꿈</span><span id="d-space">0자</span></div>
+          <div class="row"><span>원고지 (200자 기준)</span><span id="d-paper">0매</span></div>
+        </div>
+      </section>
+    </div>
+  </div>

@@ -1,0 +1,17 @@
+<section class="box tool" aria-label="단위 변환">
+    <div class="seg" role="tablist" aria-label="단위 종류" id="tabs">
+      <button type="button" role="tab" data-kind="length" aria-selected="true">길이</button>
+      <button type="button" role="tab" data-kind="weight" aria-selected="false">무게</button>
+      <button type="button" role="tab" data-kind="temp" aria-selected="false">온도</button>
+      <button type="button" role="tab" data-kind="volume" aria-selected="false">부피</button>
+      <button type="button" role="tab" data-kind="data" aria-selected="false">데이터</button>
+    </div>
+    <div class="fields" style="align-items:end">
+      <div class="field"><label for="val">값</label><input id="val" class="input" inputmode="decimal" value="1" autocomplete="off"></div>
+      <div class="field"><label for="unit">단위</label><select id="unit" class="input"></select></div>
+    </div>
+    <table class="table" style="margin-top:14px">
+      <thead><tr><th>단위</th><th class="num">값 (누르면 복사)</th></tr></thead>
+      <tbody id="out"></tbody>
+    </table>
+  </section>

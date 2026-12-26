@@ -1,0 +1,22 @@
+<section class="box tool" aria-label="만 나이 계산기">
+    <div class="fields">
+      <div class="field"><label for="birth">생년월일</label><input id="birth" type="date" class="input" min="1900-01-01" max="2100-12-31"></div>
+      <div class="field"><label for="base">기준일 <span class="muted" style="font-weight:400">(기본: 오늘)</span></label><input id="base" type="date" class="input" min="1900-01-01" max="2100-12-31"></div>
+    </div>
+    <div id="result" style="margin-top:16px" aria-live="polite">
+      <p class="empty" id="empty" style="margin:0">생년월일을 입력하면 바로 계산해 드려요.</p>
+      <div id="out" hidden>
+        <div class="stats">
+          <div class="stat main"><div class="k">만 나이</div><div class="v"><span id="v-age"></span><small>세</small></div><div class="s" id="s-age"></div></div>
+          <div class="stat"><div class="k">연 나이</div><div class="v"><span id="v-year"></span><small>세</small></div><div class="s">기준 연도 − 출생 연도</div></div>
+          <div class="stat"><div class="k">세는 나이</div><div class="v"><span id="v-korean"></span><small>세</small></div><div class="s">연 나이 + 1</div></div>
+        </div>
+        <div class="rows" style="margin-top:12px">
+          <div class="row"><span>띠</span><span id="d-zodiac"></span></div>
+          <div class="row"><span>다음 생일</span><span id="d-next"></span></div>
+          <div class="row"><span>태어난 지</span><span id="d-days"></span></div>
+        </div>
+      </div>
+      <p class="empty msg-over" id="err" style="margin:0" hidden></p>
+    </div>
+  </section>

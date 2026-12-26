@@ -1,0 +1,27 @@
+<div class="layout">
+    <section class="box tool main-col" aria-label="룰렛">
+      <div class="wheel-wrap"><canvas id="wheel" width="880" height="880" role="img" aria-label="룰렛 판"></canvas><div class="wheel-pin" aria-hidden="true"></div></div>
+      <div class="toolbar" style="justify-content:center">
+        <button type="button" class="btn btn-primary btn-lg" id="spin">돌리기</button>
+      </div>
+      <p id="result" aria-live="polite" style="text-align:center;font-size:22px;font-weight:700;min-height:34px;margin:10px 0 0"></p>
+    </section>
+    <div class="side">
+      <section class="box panel" aria-labelledby="items-h">
+        <h2 id="items-h">항목 <span class="muted" id="cnt" style="font-weight:400;font-size:14px"></span></h2>
+        <label for="items" class="sr-only">룰렛 항목, 한 줄에 하나씩</label>
+        <textarea id="items" class="ta" style="min-height:260px" placeholder="한 줄에 하나씩 입력하세요"></textarea>
+        <div class="checks" style="margin-top:10px">
+          <label class="check"><input type="checkbox" id="remove">뽑힌 항목 빼기</label>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn" id="shuffle">섞기</button>
+          <button type="button" class="btn" id="sample">예시 넣기</button>
+        </div>
+        <div id="history-box" hidden>
+          <h2 style="margin-top:16px">뽑힌 순서</h2>
+          <ol id="history" style="margin:0;padding-left:22px;font-size:15px;line-height:1.8"></ol>
+        </div>
+      </section>
+    </div>
+  </div>

@@ -1,0 +1,17 @@
+<section class="box tool" aria-label="한영 오타 변환">
+    <div class="seg" role="group" aria-label="변환 방향" id="dir" style="max-width:520px">
+      <button type="button" data-dir="auto" aria-pressed="true">자동</button>
+      <button type="button" data-dir="toKo" aria-pressed="false">영문 → 한글</button>
+      <button type="button" data-dir="toEn" aria-pressed="false">한글 → 영문</button>
+    </div>
+    <label for="in" class="sr-only">잘못 친 글</label>
+    <textarea id="in" class="ta" style="min-height:160px" placeholder="잘못 친 글을 붙여넣으세요. 예: dkssudgktpdy 또는 ㅗ디ㅣㅐ" spellcheck="false" autocapitalize="off"></textarea>
+    <p class="note" id="detected"></p>
+    <label for="out" class="sr-only">변환 결과</label>
+    <textarea id="out" class="ta" style="min-height:160px;margin-top:12px" readonly placeholder="바뀐 글이 여기에 나와요"></textarea>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="copy">결과 복사</button>
+      <span class="spacer"></span>
+      <span class="status">두벌식 표준 자판 기준 · 입력한 글은 저장되지 않아요</span>
+    </div>
+  </section>

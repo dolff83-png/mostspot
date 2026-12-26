@@ -1,0 +1,49 @@
+<section class="box tool" aria-label="D-day 계산기">
+    <div class="seg" role="tablist" aria-label="계산 종류" id="tabs" style="max-width:520px">
+      <button type="button" role="tab" data-tab="dday" aria-selected="true">D-day</button>
+      <button type="button" role="tab" data-tab="anniv" aria-selected="false">기념일</button>
+      <button type="button" role="tab" data-tab="add" aria-selected="false">날짜 더하기</button>
+    </div>
+
+    <div data-panel="dday">
+      <div class="fields">
+        <div class="field"><label for="target">목표일</label><input id="target" type="date" class="input"></div>
+        <div class="field"><label for="title">이름 <span class="muted" style="font-weight:400">(선택)</span></label><input id="title" class="input" placeholder="예: 수능, 전역, 여행" maxlength="30"></div>
+      </div>
+      <div class="stats" style="margin-top:16px" aria-live="polite">
+        <div class="stat main"><div class="k" id="dd-k">D-day</div><div class="v" id="dd-v">-</div><div class="s" id="dd-s">목표일을 입력하세요</div></div>
+        <div class="stat"><div class="k">주 단위</div><div class="v" id="dd-w" style="font-size:22px">-</div></div>
+      </div>
+    </div>
+
+    <div data-panel="anniv" hidden>
+      <div class="fields">
+        <div class="field"><label for="start">시작일</label><input id="start" type="date" class="input"></div>
+        <div class="field"><span class="label">세는 방식</span><label class="check" style="height:48px"><input type="checkbox" id="first" checked>시작일을 1일로 세기</label></div>
+      </div>
+      <div class="stats" style="margin-top:16px" aria-live="polite">
+        <div class="stat main"><div class="k">오늘은</div><div class="v" id="an-v">-</div><div class="s" id="an-s">시작일을 입력하세요</div></div>
+      </div>
+      <table class="table" style="margin-top:12px" id="an-table" hidden>
+        <thead><tr><th>기념일</th><th>날짜</th><th class="num">남은 날</th></tr></thead>
+        <tbody id="an-body"></tbody>
+      </table>
+    </div>
+
+    <div data-panel="add" hidden>
+      <div class="fields">
+        <div class="field"><label for="from">기준일</label><input id="from" type="date" class="input"></div>
+        <div class="field"><label for="days">더할 날 수 <span class="muted" style="font-weight:400">(빼려면 −)</span></label><div class="unit-input"><input id="days" inputmode="numeric" placeholder="예: 30 또는 -14"><span>일</span></div></div>
+      </div>
+      <div class="toolbar" id="quick">
+        <button type="button" class="btn" data-add="7">+7일</button>
+        <button type="button" class="btn" data-add="30">+30일</button>
+        <button type="button" class="btn" data-add="90">+90일</button>
+        <button type="button" class="btn" data-add="100">+100일</button>
+        <button type="button" class="btn" data-add="365">+365일</button>
+      </div>
+      <div class="stats" style="margin-top:16px" aria-live="polite">
+        <div class="stat main"><div class="k">결과 날짜</div><div class="v" id="ad-v" style="font-size:22px">-</div><div class="s" id="ad-s"></div></div>
+      </div>
+    </div>
+  </section>

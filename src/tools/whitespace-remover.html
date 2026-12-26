@@ -1,0 +1,20 @@
+<section class="box tool" aria-label="공백·줄바꿈 제거">
+    <label for="in" class="sr-only">정리할 글</label>
+    <textarea id="in" class="ta" style="min-height:200px" placeholder="정리할 글을 붙여넣으세요. PDF에서 복사해 줄이 끊긴 글도 괜찮아요." spellcheck="false"></textarea>
+    <div class="checks" style="margin-top:12px" id="opts">
+      <label class="check"><input type="checkbox" value="trim" checked>앞뒤 공백 제거</label>
+      <label class="check"><input type="checkbox" value="collapse" checked>연속 공백을 하나로</label>
+      <label class="check"><input type="checkbox" value="invisible" checked>보이지 않는 문자 제거</label>
+      <label class="check"><input type="checkbox" value="blank">빈 줄 제거</label>
+      <label class="check"><input type="checkbox" value="joinPara">문단은 남기고 줄바꿈만 합치기</label>
+      <label class="check"><input type="checkbox" value="oneline">모든 줄바꿈 제거</label>
+      <label class="check"><input type="checkbox" value="nospace">모든 공백 제거</label>
+    </div>
+    <label for="out" class="sr-only">정리 결과</label>
+    <textarea id="out" class="ta" style="min-height:200px;margin-top:12px" readonly placeholder="정리된 글이 여기에 나와요"></textarea>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="copy">결과 복사</button>
+      <span class="spacer"></span>
+      <span class="status" id="diff"></span>
+    </div>
+  </section>

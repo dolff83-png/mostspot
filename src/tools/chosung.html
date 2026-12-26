@@ -1,0 +1,16 @@
+<section class="box tool" aria-label="초성 추출">
+    <label for="in" class="sr-only">초성을 뽑을 글</label>
+    <textarea id="in" class="ta" style="min-height:160px" placeholder="초성을 뽑을 단어나 문장을 입력하세요. 여러 줄도 돼요.&#10;예: 대한민국&#10;오늘 점심 뭐 먹지" spellcheck="false"></textarea>
+    <div class="checks" style="margin-top:12px" id="opts">
+      <label class="check"><input type="checkbox" value="space" checked>띄어쓰기 유지</label>
+      <label class="check"><input type="checkbox" value="other" checked>영문·숫자·기호 유지</label>
+      <label class="check"><input type="checkbox" value="number">줄마다 번호 붙이기</label>
+    </div>
+    <label for="out" class="sr-only">초성 결과</label>
+    <textarea id="out" class="ta" style="min-height:160px;margin-top:12px;font-size:20px;letter-spacing:.08em" readonly placeholder="ㅊㅅ ㄱㄱ"></textarea>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="copy">결과 복사</button>
+      <span class="spacer"></span>
+      <span class="status">입력한 글은 저장되지 않아요</span>
+    </div>
+  </section>
