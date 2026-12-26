@@ -19,7 +19,7 @@ module.exports = {
   //          넣으면 모든 페이지 <head>에 애드센스 코드가, 루트에 ads.txt가 만들어집니다.
   //  slots : 승인 후 만든 광고 단위 ID. 비어 있으면 해당 위치에 광고 자리를 아예 만들지 않습니다.
   ads: {
-    client: "",
+    client: "ca-pub-1491223620328127",
     slots: {
       toolTop: "", // 도구 바로 아래
       toolBottom: "", // 설명 글 아래
