@@ -130,9 +130,6 @@
   ["select", "keyup", "mouseup", "blur"].forEach((ev) => ta.addEventListener(ev, renderSelection));
 
   $("btn-copy").addEventListener("click", () => copy(ta.value));
-  $("btn-tidy").addEventListener("click", () =>
-    setText(ta.value.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/[ \t]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n").trim()));
-  $("btn-oneline").addEventListener("click", () => setText(ta.value.replace(/\s*\r?\n\s*/g, " ").trim()));
   $("btn-clear").addEventListener("click", () => {
     if (ta.value) { setText(""); toast("지웠어요 · 되돌리기를 누르면 복구돼요"); }
     ta.focus();
