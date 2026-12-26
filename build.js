@@ -94,6 +94,10 @@ function adUnit(slotKey) {
   return `<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="${site.ads.client}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>`;
 }
 
+// 헤더 검색용 도구 목록 (처음 검색창을 쓸 때만 내려받음)
+const SEARCH_JSON = JSON.stringify(tools.map((t) => ({ n: t.name, d: t.desc, k: t.keywords || "", c: catOf(t.cat).name, b: t.badge, u: toolUrl(t) })));
+const SEARCH_URL = `/search.json?v=${crypto.createHash("md5").update(SEARCH_JSON).digest("hex").slice(0, 8)}`;
+
 /* ───────── 레이아웃 ───────── */
 function header(activeCat, withSearch = true) {
   const logo = `<a href="/" class="logo"><span class="logo-mark" aria-hidden="true">m</span><span class="logo-text">${esc(site.name)}</span></a>`;
@@ -111,10 +115,11 @@ function header(activeCat, withSearch = true) {
   return `<header class="header">
   <div class="wrap">
     ${logo}
-    ${withSearch ? `<form class="hsearch" role="search" action="/" method="get">
+    ${withSearch ? `<form class="hsearch" id="hsearch" role="search" action="/" method="get" data-index="${SEARCH_URL}">
       ${SEARCH_ICON(18)}
       <label for="hq" class="sr-only">도구 검색</label>
-      <input id="hq" name="q" type="search" placeholder="도구 검색" autocomplete="off">
+      <input id="hq" name="q" type="search" placeholder="도구 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hs-list" aria-autocomplete="list">
+      <div class="hs-list" id="hs-list" role="listbox" aria-label="검색 결과" hidden></div>
     </form>` : ""}
     <nav class="gnav" aria-label="카테고리">
       ${cats.map((c) => `<a href="/${c.id}/"${c.id === activeCat ? ' aria-current="page"' : ""}>${esc(c.name)}</a>`).join("")}
@@ -378,6 +383,7 @@ function build() {
 ${out.filter((o) => o[2]).map(([u, , , m]) => `  <url><loc>${abs(u)}</loc>${m ? `<lastmod>${m}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
+  write("search.json", SEARCH_JSON);
   write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
   if (pubId) write("ads.txt", `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`);
 

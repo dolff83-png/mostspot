@@ -73,5 +73,64 @@
     if (el) copy(el.dataset.copy || el.textContent.trim());
   });
 
+  // 상단 검색창: 입력하는 즉시 도구 목록을 펼쳐 보여 줌
+  const form = $("hsearch");
+  if (form) {
+    const input = $("hq"), list = $("hs-list");
+    const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "");
+    const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    let index = null, loading = null, hits = [], active = -1;
+
+    const load = () => loading || (loading = fetch(form.dataset.index)
+      .then((r) => r.json()).then((d) => (index = d)).catch(() => (index = [])));
+    const find = (q) => (q ? (index || []).filter((t) => norm(t.n + t.d + t.k + t.c).includes(q)) : []);
+
+    function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
+    function paint() {
+      list.querySelectorAll(".hs-item").forEach((el, i) => el.setAttribute("aria-selected", String(i === active)));
+    }
+    async function show() {
+      const q = norm(input.value);
+      if (!q) return close();
+      await load();
+      if (norm(input.value) !== q) return; // 그 사이 입력이 바뀌었으면 무시
+      hits = find(q);
+      active = -1;
+      list.innerHTML = hits.length
+        ? hits.slice(0, 8).map((t, i) => `<a href="${t.u}" class="hs-item" role="option" id="hs-${i}" aria-selected="false"><span class="hs-badge" aria-hidden="true">${esc(t.b)}</span><span><b>${esc(t.n)}</b><small>${esc(t.c)} · ${esc(t.d)}</small></span></a>`).join("")
+        : `<p class="hs-empty">"${esc(input.value.trim())}"에 맞는 도구가 없어요. <a href="/contact/">필요한 도구 알려 주기</a></p>`;
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+    }
+
+    input.addEventListener("focus", load, { once: true });
+    input.addEventListener("input", show);
+    input.addEventListener("keydown", (e) => {
+      const items = list.querySelectorAll(".hs-item");
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (list.hidden || !items.length) return;
+        e.preventDefault();
+        active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        paint();
+        input.setAttribute("aria-activedescendant", "hs-" + active);
+      } else if (e.key === "Escape") {
+        close();
+      }
+    });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = norm(input.value);
+      if (!q) return input.focus();
+      await load();
+      const items = list.querySelectorAll(".hs-item");
+      const pick = active >= 0 && !list.hidden ? items[active] : null;
+      const res = find(q);
+      if (pick) location.href = pick.getAttribute("href");
+      else if (res.length === 1) location.href = res[0].u; // 결과가 하나면 바로 이동
+      else location.href = "/?q=" + encodeURIComponent(input.value.trim()); // 여러 개·없음: 메인 검색 결과로
+    });
+    document.addEventListener("click", (e) => { if (!form.contains(e.target)) close(); });
+  }
+
   window.MS = { $, fmt, toast, copy, store };
 })();
