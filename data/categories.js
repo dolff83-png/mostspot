@@ -44,6 +44,16 @@ module.exports = [
       "길이·무게·온도처럼 단위가 다른 값을 바꾸거나, 순서나 당번을 공정하게 정해야 할 때 쓰는 도구입니다.",
   },
   {
+    id: "coding",
+    name: "코딩",
+    icon: "code",
+    soft: "#E3FAFC",
+    ink: "#0B7285",
+    title: "코딩 도구 · RGB 색상표, Base64 인코딩·디코딩",
+    intro:
+      "웹 페이지나 앱을 만들 때 자주 쓰는 도구를 모았습니다. 원하는 색의 RGB·HEX·HSL 코드를 찾거나, 글과 이미지를 Base64로 바꾸고 되돌릴 수 있습니다.",
+  },
+  {
     id: "test",
     name: "테스트",
     icon: "test",

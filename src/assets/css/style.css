@@ -200,6 +200,42 @@ textarea.ta[readonly]{background:var(--bg-subtle)}
 .preview{display:flex;justify-content:center;align-items:center;min-height:200px;max-height:420px;padding:12px;border-radius:14px;background:repeating-conic-gradient(#F1F3F5 0 25%,#fff 0 50%) 0 0/20px 20px;overflow:hidden}
 .preview img{max-width:100%;max-height:396px;object-fit:contain}
 
+/* RGB 색상표 */
+.cp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 28px}
+.cp-pick,.cp-vals{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cp-sv{position:relative;height:240px;border-radius:14px;cursor:crosshair;touch-action:none;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent)}
+.cp-thumb{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.3)}
+.cp-range{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:16px;margin:4px 0;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(20,22,27,.12);cursor:pointer}
+.cp-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border:3px solid #fff;border-radius:50%;background:var(--text);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 5px rgba(0,0,0,.25)}
+.cp-range::-moz-range-thumb{width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:var(--text);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 2px 5px rgba(0,0,0,.25)}
+.cp-hue{background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.cp-now{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.cp-now .field{flex:1 1 150px}
+.cp-now .btn{height:48px}
+.cp-now [aria-invalid="true"]{border-color:var(--danger)}
+.cp-preview{flex:none;width:74px;height:74px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(20,22,27,.12)}
+.cp-ch{display:grid;grid-template-columns:56px 1fr 84px;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--text-2)}
+.cp-ch .input{height:44px;padding:0 8px 0 12px}
+.cp-code{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--bg-subtle);font-size:13px;color:var(--muted)}
+.cp-code output{min-width:0;font-size:16px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.sw-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.sw-head h2{margin:0}
+.sw-head p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.sw-head .seg{margin:0}
+.sw-group h3{margin:22px 0 10px;font-size:15px}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.sw{display:flex;flex-direction:column;min-width:0;padding:0 0 10px;border:1px solid var(--border);border-radius:12px;background:#fff;text-align:left;overflow:hidden;line-height:1.4}
+.sw:hover{border-color:var(--primary);box-shadow:0 4px 14px rgba(36,87,245,.10)}
+.sw i{display:block;height:56px;margin-bottom:8px;border-bottom:1px solid var(--divider)}
+.sw b,.sw small,.sw span{padding:0 10px;overflow-wrap:anywhere}
+.sw b{font-size:14px}
+.sw small{margin-bottom:auto;padding-bottom:4px;font-size:12px;color:var(--muted)}
+.sw span{font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+
+/* Base64 */
+.b64-code{font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;word-break:break-all}
+@media (max-width:640px){.b64-modes{display:grid;grid-template-columns:1fr 1fr}}
+
 /* 룰렛 · 반응속도 */
 .wheel-wrap{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1}
 .wheel-wrap canvas{width:100%;height:100%;display:block}
