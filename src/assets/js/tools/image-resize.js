@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { $, toast } = window.MS;
+  const { $, T, toast } = window.MS;
   const I = window.MSImg;
   const MAX = 10000; // 브라우저 캔버스 한계를 넘지 않도록
   let cur = null, blob = null, previewUrl = null, timer;
@@ -11,7 +11,7 @@
   async function render() {
     if (!cur) return;
     const w = num($("w")), h = num($("h"));
-    if (!w || !h) { $("info").textContent = "가로와 세로를 입력하세요"; return; }
+    if (!w || !h) { $("info").textContent = T("가로와 세로를 입력하세요", "Enter a width and height"); return; }
     clearTimeout(timer);
     timer = setTimeout(async () => {
       try {
@@ -20,7 +20,7 @@
         if (previewUrl) URL.revokeObjectURL(previewUrl);
         previewUrl = URL.createObjectURL(blob);
         $("preview").src = previewUrl;
-        $("info").textContent = `${w}×${h}px · ${I.ext(type).toUpperCase()} · ${I.size(blob.size)}${w > cur.w ? " · 원본보다 커서 흐릿할 수 있어요" : ""}`;
+        $("info").textContent = `${w}×${h}px · ${I.ext(type).toUpperCase()} · ${I.size(blob.size)}${w > cur.w ? T(" · 원본보다 커서 흐릿할 수 있어요", " · Larger than the original, so it may look blurry") : ""}`;
       } catch (e) { $("info").textContent = e.message; }
     }, 200);
   }
@@ -31,7 +31,7 @@
     try {
       if (cur) URL.revokeObjectURL(cur.url);
       cur = Object.assign({ file }, await I.load(file));
-      $("orig").textContent = `원본: ${file.name} · ${cur.w}×${cur.h}px · ${I.size(file.size)}`;
+      $("orig").textContent = `${T("원본", "Original")}: ${file.name} · ${cur.w}×${cur.h}px · ${I.size(file.size)}`;
       $("editor").hidden = false;
       setSize(cur.w, cur.h);
     } catch (e) { toast(e.message); }

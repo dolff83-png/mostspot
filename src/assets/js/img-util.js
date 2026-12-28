@@ -1,6 +1,7 @@
 /* 이미지 도구 공통: 파일 선택·끌어놓기, 불러오기, 다시 저장 */
 (() => {
   "use strict";
+  const { T } = window.MS;
   const I = {
     size(b) {
       return b < 1024 ? b + "B" : b < 1048576 ? (b / 1024).toFixed(1) + "KB" : (b / 1048576).toFixed(2) + "MB";
@@ -10,7 +11,7 @@
       const pick = (list) => {
         const files = [...list].filter((f) => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name));
         if (files.length) onFiles(files);
-        else window.MS.toast("이미지 파일을 골라 주세요");
+        else window.MS.toast(T("이미지 파일을 골라 주세요", "Please choose an image file"));
       };
       input.addEventListener("change", () => { pick(input.files); input.value = ""; });
       ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("drag"); }));
@@ -27,7 +28,7 @@
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => resolve({ img, url, w: img.naturalWidth, h: img.naturalHeight });
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("이 브라우저에서 열 수 없는 이미지예요")); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(T("이 브라우저에서 열 수 없는 이미지예요", "This browser cannot open that image"))); };
         img.src = url;
       });
     },
@@ -41,7 +42,7 @@
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, 0, 0, c.width, c.height);
       return new Promise((resolve, reject) =>
-        c.toBlob((b) => (b ? resolve(b) : reject(new Error("저장하지 못했어요"))), type, quality));
+        c.toBlob((b) => (b ? resolve(b) : reject(new Error(T("저장하지 못했어요", "Could not save the image")))), type, quality));
     },
     ext: (type) => ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[type] || "jpg"),
     rename: (name, type, suffix = "") => name.replace(/\.[^.]+$/, "") + suffix + "." + I.ext(type),

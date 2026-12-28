@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { $, copy, toast } = window.MS;
+  const { $, T, copy, toast } = window.MS;
   const I = window.MSImg;
   const MAX_FILE = 10 * 1024 * 1024;
   const MAX_SHOW = 200000; // 이보다 긴 결과는 화면이 느려지지 않게 앞부분만 보여 줌
@@ -41,14 +41,14 @@
       return;
     }
     const bytes = toBytes(v.trim().replace(/^data:[^,]*;base64,/i, ""));
-    if (!bytes) return status("status", "올바른 Base64가 아니에요. 빠지거나 잘못 들어간 글자가 있는지 확인해 주세요", true);
+    if (!bytes) return status("status", T("올바른 Base64가 아니에요. 빠지거나 잘못 들어간 글자가 있는지 확인해 주세요", "This is not valid Base64. Check for missing or extra characters"), true);
     try {
       $("out").value = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
       status("status", `${I.size(bytes.length)}`);
     } catch (e) {
       status("status", sniff(bytes)
-        ? "이미지 데이터예요. 'Base64 → 이미지'에서 변환해 주세요"
-        : "UTF-8 텍스트가 아니에요. 다른 인코딩의 글이거나 파일 데이터일 수 있어요", true);
+        ? T("이미지 데이터예요. 'Base64 → 이미지'에서 변환해 주세요", "This is image data. Use 'Base64 → Image' instead")
+        : T("UTF-8 텍스트가 아니에요. 다른 인코딩의 글이거나 파일 데이터일 수 있어요", "This is not UTF-8 text. It may use another encoding or be file data"), true);
     }
   }
 
@@ -67,18 +67,18 @@
     }[$("wrap").value];
     const long = encResult.length > MAX_SHOW;
     $("enc-out").value = long ? encResult.slice(0, MAX_SHOW) + "…" : encResult;
-    status("enc-status", `${encResult.length.toLocaleString("ko-KR")}자${long ? " · 길어서 앞부분만 보여요. 복사하면 전체가 복사돼요" : ""}`);
+    status("enc-status", encResult.length.toLocaleString("ko-KR") + T("자", " characters") + (long ? T(" · 길어서 앞부분만 보여요. 복사하면 전체가 복사돼요", " · Only the beginning is shown. Copying copies all of it") : ""));
   }
 
   async function addFile([file]) {
     if (mode !== "img-enc") return; // 다른 탭에서 붙여넣은 파일은 무시
-    if (file.size > MAX_FILE) return toast("10MB 이하 이미지만 변환할 수 있어요");
+    if (file.size > MAX_FILE) return toast(T("10MB 이하 이미지만 변환할 수 있어요", "Images can be up to 10 MB"));
     const my = ++job;
     let bytes;
     try {
       bytes = new Uint8Array(await file.arrayBuffer());
     } catch (e) {
-      return toast("파일을 읽지 못했어요");
+      return toast(T("파일을 읽지 못했어요", "Could not read the file"));
     }
     if (my !== job) return; // 그 사이 다른 파일을 골랐음
     const type = file.type || sniff(bytes) || "image/heic"; // 형식을 못 알아내는 건 확장자로만 통과한 HEIC
@@ -88,7 +88,7 @@
     const info = `${type} · ${I.size(file.size)} → ${I.size(enc.b64.length)}`;
     const img = $("enc-img");
     img.onload = () => { $("enc-info").textContent = info + (img.naturalWidth ? ` · ${img.naturalWidth}×${img.naturalHeight}` : ""); };
-    img.onerror = () => { $("enc-info").textContent = info + " · 이 브라우저에서는 표시할 수 없는 형식이에요"; };
+    img.onerror = () => { $("enc-info").textContent = info + T(" · 이 브라우저에서는 표시할 수 없는 형식이에요", " · This browser cannot display this format"); };
     $("enc-name").textContent = file.name;
     $("enc-info").textContent = info;
     img.src = encUrl;
@@ -123,9 +123,9 @@
     // <img> 태그나 CSS 코드를 통째로 붙여넣어도 data: 부분만 골라냄
     const m = v.match(/data:([\w.+-]+\/[\w.+-]+)?[^,"')]*;base64,([A-Za-z0-9+/=_\s-]+)/i);
     const bytes = toBytes(m ? m[2] : v);
-    if (!bytes || !bytes.length) return status("dec-status", "올바른 Base64가 아니에요. 문자열이 중간에 잘리지 않았는지 확인해 주세요", true);
+    if (!bytes || !bytes.length) return status("dec-status", T("올바른 Base64가 아니에요. 문자열이 중간에 잘리지 않았는지 확인해 주세요", "This is not valid Base64. Check that the string is not cut off"), true);
     const type = sniff(bytes) || (m && /^image\//i.test(m[1] || "") ? m[1].toLowerCase() : null);
-    if (!type) return status("dec-status", "이미지 데이터가 아니에요. 글이라면 'Base64 → 텍스트'에서 변환해 주세요", true);
+    if (!type) return status("dec-status", T("이미지 데이터가 아니에요. 글이라면 'Base64 → 텍스트'에서 변환해 주세요", "This is not image data. If it is text, use 'Base64 → Text'"), true);
     const blob = new Blob([bytes], { type });
     const url = (decUrl = URL.createObjectURL(blob));
     const img = $("dec-img");
@@ -136,7 +136,7 @@
       status("dec-status", `${type} · ${I.size(blob.size)}${img.naturalWidth ? ` · ${img.naturalWidth}×${img.naturalHeight}` : ""}`);
     };
     img.onerror = () => {
-      if (url === decUrl) status("dec-status", "이미지를 열 수 없어요. 데이터가 손상됐거나 이 브라우저가 지원하지 않는 형식이에요", true);
+      if (url === decUrl) status("dec-status", T("이미지를 열 수 없어요. 데이터가 손상됐거나 이 브라우저가 지원하지 않는 형식이에요", "Could not open the image. The data may be damaged or in a format this browser does not support"), true);
     };
     img.src = url;
   }
@@ -151,7 +151,9 @@
     $("pane-img-dec").hidden = mode !== "img-dec";
     if (!text) return;
     $("safe-wrap").hidden = mode !== "enc";
-    $("in").placeholder = mode === "enc" ? "Base64로 바꿀 글을 입력하세요. 예: 안녕하세요" : "텍스트로 되돌릴 Base64를 붙여넣으세요. 예: 7JWI64WV7ZWY7IS47JqU";
+    $("in").placeholder = mode === "enc"
+      ? T("Base64로 바꿀 글을 입력하세요. 예: 안녕하세요", "Enter text to convert to Base64, e.g. Hello")
+      : T("텍스트로 되돌릴 Base64를 붙여넣으세요. 예: 7JWI64WV7ZWY7IS47JqU", "Paste Base64 to turn back into text, e.g. SGVsbG8=");
     renderText();
   }
   $("modes").addEventListener("click", (e) => {
@@ -162,7 +164,7 @@
   $("safe").addEventListener("change", renderText);
   $("copy").addEventListener("click", () => copy($("out").value));
   $("swap").addEventListener("click", () => {
-    if (!$("out").value) return toast("변환된 결과가 없어요");
+    if (!$("out").value) return toast(T("변환된 결과가 없어요", "There is no result yet"));
     $("in").value = $("out").value;
     setMode(mode === "enc" ? "dec" : "enc");
   });

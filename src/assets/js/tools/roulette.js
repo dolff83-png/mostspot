@@ -1,8 +1,9 @@
 (() => {
   "use strict";
-  const { $, toast, store } = window.MS;
+  const { $, T, toast, store } = window.MS;
   const COLORS = ["#2457F5", "#F59F00", "#2B8A3E", "#E03131", "#7048E8", "#1098AD", "#D9480F", "#C2255C", "#5C940D", "#1864AB"];
-  const SAMPLE = "김치찌개\n돈가스\n짜장면\n쌀국수\n초밥\n햄버거";
+  const SAMPLES = ["김치찌개\n돈가스\n짜장면\n쌀국수\n초밥\n햄버거", "Pizza\nBurger\nSushi\nPasta\nTacos\nSalad"];
+  const SAMPLE = T(...SAMPLES);
   const MAX = 30;
   const cv = $("wheel"), ctx = cv.getContext("2d");
   let angle = 0, spinning = false;
@@ -18,7 +19,7 @@
     if (!list.length) {
       ctx.fillStyle = "#F1F3F5"; ctx.beginPath(); ctx.arc(c, c, R, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#5B6270"; ctx.font = "500 40px 'IBM Plex Sans KR', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("항목을 입력하세요", c, c);
+      ctx.fillText(T("항목을 입력하세요", "Enter your options"), c, c);
       return;
     }
     const step = (Math.PI * 2) / list.length;
@@ -44,7 +45,7 @@
   function spin() {
     const list = items();
     if (spinning) return;
-    if (list.length < 2) return toast("항목을 2개 이상 입력하세요");
+    if (list.length < 2) return toast(T("항목을 2개 이상 입력하세요", "Enter at least 2 options"));
     spinning = true;
     $("spin").disabled = true;
     $("result").textContent = "";
@@ -84,12 +85,13 @@
 
   function save() {
     const list = items();
-    $("cnt").textContent = `${list.length}개${list.length >= MAX ? " (최대)" : ""}`;
+    $("cnt").textContent = list.length + T("개", "") + (list.length >= MAX ? T(" (최대)", " (max)") : "");
     store.set("roulette", { items: $("items").value, remove: $("remove").checked });
   }
 
   const saved = store.get("roulette");
-  $("items").value = saved?.items ?? SAMPLE;
+  // 손대지 않은 예시는 저장된 언어와 상관없이 지금 페이지 언어의 예시로 보여 줌
+  $("items").value = saved && !SAMPLES.includes(saved.items) ? saved.items : SAMPLE;
   $("remove").checked = !!saved?.remove;
   $("items").addEventListener("input", () => { if (!spinning) draw(); save(); });
   $("remove").addEventListener("change", save);

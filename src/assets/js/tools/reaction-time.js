@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { $, store } = window.MS;
+  const { $, T, store } = window.MS;
   const ROUNDS = 5;
   const area = $("area");
   let state = "idle", timer = null, goAt = 0, times = [];
@@ -9,15 +9,15 @@
   const showRecord = () => { const r = store.get("reaction-best"); $("record").textContent = r ? r : "-"; };
 
   function wait() {
-    set("wait", "기다리세요…", "초록색으로 바뀌면 누르세요");
+    set("wait", T("기다리세요…", "Wait…"), T("초록색으로 바뀌면 누르세요", "Press when it turns green"));
     timer = setTimeout(() => {
-      set("go", "지금 누르세요!", "");
+      set("go", T("지금 누르세요!", "Press now!"), "");
       goAt = performance.now();
     }, 1500 + Math.random() * 3000);
   }
 
   function update() {
-    $("rounds").textContent = times.length ? `기록: ${times.map((t) => t + "ms").join(" · ")}` : "기록: -";
+    $("rounds").textContent = T("기록: ", "Times: ") + (times.length ? times.map((t) => t + "ms").join(" · ") : "-");
     $("avg").textContent = times.length ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) : "-";
     $("best").textContent = times.length ? Math.min(...times) : "-";
   }
@@ -30,7 +30,7 @@
     }
     if (state === "wait") {
       clearTimeout(timer);
-      return set("early", "너무 빨라요!", "초록색이 된 다음 눌러야 해요. 눌러서 이번 회를 다시 하세요");
+      return set("early", T("너무 빨라요!", "Too soon!"), T("초록색이 된 다음 눌러야 해요. 눌러서 이번 회를 다시 하세요", "Wait until it turns green. Press to repeat this round"));
     }
     if (state === "go") {
       const ms = Math.round(performance.now() - goAt);
@@ -40,9 +40,9 @@
       if (!best || ms < best) { store.set("reaction-best", ms); showRecord(); }
       if (times.length >= ROUNDS) {
         const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
-        return set("result", `평균 ${avg}ms`, "눌러서 다시 하기");
+        return set("result", T(`평균 ${avg}ms`, `Average ${avg}ms`), T("눌러서 다시 하기", "Press to try again"));
       }
-      set("idle", `${ms}ms`, `${times.length} / ${ROUNDS}회 · 눌러서 다음 회`);
+      set("idle", `${ms}ms`, `${times.length} / ${ROUNDS}${T("회 · 눌러서 다음 회", " · Press for the next round")}`);
     }
   }
 
@@ -52,7 +52,7 @@
   area.addEventListener("click", (e) => e.preventDefault());
   $("reset").addEventListener("click", () => {
     store.remove("reaction-best"); times = []; clearTimeout(timer);
-    set("idle", "눌러서 시작", "화면이 초록색으로 바뀌면 최대한 빨리 누르세요 · 5회 측정");
+    set("idle", T("눌러서 시작", "Press to start"), T("화면이 초록색으로 바뀌면 최대한 빨리 누르세요 · 5회 측정", "Press as fast as you can when it turns green · 5 rounds"));
     update(); showRecord();
   });
   showRecord();

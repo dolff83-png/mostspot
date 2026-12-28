@@ -65,13 +65,13 @@
 
   if (typeof module !== "undefined") { module.exports = { toKorean, toEnglish }; return; }
 
-  const { $, copy } = window.MS;
+  const { $, T, copy } = window.MS;
   let dir = "auto";
   function render() {
     const src = $("in").value;
     const d = dir === "auto" ? (/[ㄱ-ㅣ가-힣]/.test(src) ? "toEn" : "toKo") : dir;
     $("out").value = src ? (d === "toKo" ? toKorean(src) : toEnglish(src)) : "";
-    $("detected").textContent = src && dir === "auto" ? (d === "toKo" ? "한글이 없어 영문 → 한글로 바꿨어요." : "한글이 있어 한글 → 영문으로 바꿨어요.") : "";
+    $("detected").textContent = src && dir === "auto" ? (d === "toKo" ? T("한글이 없어 영문 → 한글로 바꿨어요.", "No Korean found, so it was converted English → Korean.") : T("한글이 있어 한글 → 영문으로 바꿨어요.", "Korean found, so it was converted Korean → English.")) : "";
     document.querySelectorAll("[data-dir]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dir === dir)));
   }
   $("dir").addEventListener("click", (e) => {

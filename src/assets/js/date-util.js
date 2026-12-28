@@ -1,8 +1,10 @@
 /* 날짜 계산 공통 (시간대·서머타임 영향 없이 날짜만 계산) */
 (() => {
   "use strict";
+  const { T } = window.MS;
   const DAY = 86400000;
-  const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  const WEEK = T(["일", "월", "화", "수", "목", "금", "토"], ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+  const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const D = {
     // "YYYY-MM-DD" → UTC 기준 일 번호
     parse(s) {
@@ -27,7 +29,7 @@
     },
     label(day) {
       const p = D.parts(day);
-      return `${p.y}년 ${p.m}월 ${p.d}일 (${WEEK[p.w]})`;
+      return T(`${p.y}년 ${p.m}월 ${p.d}일`, `${MONTH[p.m - 1]} ${p.d}, ${p.y}`) + ` (${WEEK[p.w]})`;
     },
     isLeap: (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0,
     lastDay: (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate(),

@@ -15,6 +15,7 @@
     // 원 단위 한글 표시: 123456789 → 1억 2,345만 6,789원
     won(n) {
       if (!Number.isFinite(n)) return "";
+      if (document.documentElement.lang === "en") return (n < 0 ? "−" : "") + "₩" + Math.abs(Math.round(n)).toLocaleString("en-US");
       const neg = n < 0;
       n = Math.abs(Math.round(n));
       if (n === 0) return "0원";

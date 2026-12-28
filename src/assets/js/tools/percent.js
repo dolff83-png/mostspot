@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const { T } = window.MS;
   const N = window.MSNum;
   const show = (n) => N.show(Math.round(n * 1e4) / 1e4);
 
@@ -9,9 +10,9 @@
     change: (a, b) => {
       if (a === 0) return null;
       const p = (b - a) / Math.abs(a) * 100;
-      return [Math.abs(p), "%", p > 0 ? "증가" : p < 0 ? "감소" : "변화 없음", `차이 ${show(b - a)}`];
+      return [Math.abs(p), "%", p > 0 ? T("증가", "increase") : p < 0 ? T("감소", "decrease") : T("변화 없음", "no change"), `${T("차이", "Difference")} ${show(b - a)}`];
     },
-    discount: (a, b) => [a * (1 - b / 100), "", "", `할인액 ${show(a * b / 100)}`],
+    discount: (a, b) => [a * (1 - b / 100), "", "", `${T("할인액", "You save")} ${show(a * b / 100)}`],
   };
 
   document.querySelectorAll(".pc").forEach((box) => {

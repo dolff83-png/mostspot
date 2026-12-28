@@ -1,7 +1,8 @@
-/* 모든 페이지 공통: 토스트, 복사, 저장소, 최근 사용한 도구 기록 */
+/* 모든 페이지 공통: 언어, 토스트, 복사, 저장소, 화면 밝기, 최근 사용한 도구 기록 */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
+  const T = (ko, en) => (document.documentElement.lang === "en" ? en : ko); // 페이지 언어에 맞는 문구 고르기
   const fmt = (n, max = 4) =>
     Number.isFinite(n) ? n.toLocaleString("ko-KR", { maximumFractionDigits: max }) : "-";
 
@@ -19,8 +20,8 @@
     toastTimer = setTimeout(() => (toastEl.hidden = true), 1600);
   }
 
-  async function copy(text, done = "복사했어요") {
-    if (!text) return toast("복사할 내용이 없어요");
+  async function copy(text, done = T("복사했어요", "Copied")) {
+    if (!text) return toast(T("복사할 내용이 없어요", "Nothing to copy"));
     try {
       await navigator.clipboard.writeText(text);
     } catch (e) {
@@ -58,6 +59,20 @@
       try { localStorage.removeItem("mostspot:" + key); } catch (e) { /* 무시 */ }
     },
   };
+
+  // 화면 밝기: 처음 값은 <head> 의 스크립트가 정함(저장한 값 → 기기 설정). 버튼을 누르면 바꾸고 저장
+  const themeBtn = $("theme-toggle"), root = document.documentElement;
+  function labelTheme() {
+    const label = root.dataset.theme === "dark" ? T("라이트 모드로 바꾸기", "Switch to light mode") : T("다크 모드로 바꾸기", "Switch to dark mode");
+    themeBtn.setAttribute("aria-label", label);
+    themeBtn.title = label;
+  }
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    store.set("theme", root.dataset.theme);
+    labelTheme();
+  });
+  labelTheme();
 
   // 최근 사용한 도구 (도구 페이지에서만 기록)
   const slug = document.body.dataset.tool;
@@ -98,7 +113,8 @@
       active = -1;
       list.innerHTML = hits.length
         ? hits.slice(0, 8).map((t, i) => `<a href="${t.u}" class="hs-item" role="option" id="hs-${i}" aria-selected="false"><span class="hs-badge" aria-hidden="true">${esc(t.b)}</span><span><b>${esc(t.n)}</b><small>${esc(t.c)} · ${esc(t.d)}</small></span></a>`).join("")
-        : `<p class="hs-empty">"${esc(input.value.trim())}"에 맞는 도구가 없어요. <a href="/contact/">필요한 도구 알려 주기</a></p>`;
+        : T(`<p class="hs-empty">"${esc(input.value.trim())}"에 맞는 도구가 없어요. <a href="/contact/">필요한 도구 알려 주기</a></p>`,
+          `<p class="hs-empty">No tools match "${esc(input.value.trim())}". <a href="/en/contact/">Suggest a tool</a></p>`);
       list.hidden = false;
       input.setAttribute("aria-expanded", "true");
     }
@@ -109,7 +125,7 @@
       if (!panel) return;
       panel.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "검색 닫기" : "도구 검색");
+      toggle.setAttribute("aria-label", open ? T("검색 닫기", "Close search") : T("도구 검색", "Search tools"));
       $("header").classList.toggle("is-open", open);
       if (open) { load(); input.focus(); } else { close(); }
     }
@@ -145,10 +161,10 @@
       const res = find(q);
       if (pick) location.href = pick.getAttribute("href");
       else if (res.length === 1) location.href = res[0].u; // 결과가 하나면 바로 이동
-      else location.href = "/?q=" + encodeURIComponent(input.value.trim()); // 여러 개·없음: 메인 검색 결과로
+      else location.href = T("/", "/en/") + "?q=" + encodeURIComponent(input.value.trim()); // 여러 개·없음: 메인 검색 결과로
     });
     document.addEventListener("click", (e) => { if (!form.contains(e.target)) close(); });
   }
 
-  window.MS = { $, fmt, toast, copy, store };
+  window.MS = { $, T, fmt, toast, copy, store };
 })();

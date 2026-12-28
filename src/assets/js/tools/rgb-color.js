@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { $, copy, store } = window.MS;
+  const { $, T, copy, store } = window.MS;
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
   const CH = ["r", "g", "b"];
   // h: 0~359, s·v: 0~1. 무채색이 되어도 고르던 색조를 잃지 않도록 rgb 와 따로 보관
@@ -61,7 +61,7 @@
     $("thumb").style.top = (1 - c.v) * 100 + "%";
     $("thumb").style.background = hex;
     $("thumb").setAttribute("aria-valuenow", Math.round(c.s * 100));
-    $("thumb").setAttribute("aria-valuetext", `채도 ${Math.round(c.s * 100)}%, 밝기 ${Math.round(c.v * 100)}%`);
+    $("thumb").setAttribute("aria-valuetext", `${T("채도", "Saturation")} ${Math.round(c.s * 100)}%, ${T("밝기", "brightness")} ${Math.round(c.v * 100)}%`);
     $("hue").value = Math.round(c.h) % 360;
     $("preview").style.background = hex;
     // 입력 중인 칸은 덮어쓰지 않음
@@ -141,7 +141,7 @@
     setRgb(...parse(sw.dataset.hex));
     save();
     const text = fmt === "hex" ? hexText(c) : rgbText(c);
-    copy(text, `${text} 복사했어요`);
+    copy(text, T(`${text} 복사했어요`, `Copied ${text}`));
   });
 
   const paintFmt = () => document.querySelectorAll("[data-fmt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fmt === fmt)));

@@ -1,8 +1,9 @@
 (() => {
   "use strict";
-  const { $, fmt, store } = window.MS;
+  const { $, T, fmt, store } = window.MS;
   const D = window.MSDate;
-  const ANIMALS = ["원숭이", "닭", "개", "돼지", "쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양"];
+  const ANIMALS = T(["원숭이", "닭", "개", "돼지", "쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양"],
+    ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Sheep"]);
   const GANJI = ["신", "유", "술", "해", "자", "축", "인", "묘", "진", "사", "오", "미"];
 
   // 해당 연도의 생일 (2월 29일생은 평년에 3월 1일)
@@ -16,7 +17,7 @@
     if (!birth) return;
     if (birth > base) {
       $("err").hidden = false;
-      $("err").textContent = "생년월일이 기준일보다 뒤에 있어요. 날짜를 확인해 주세요.";
+      $("err").textContent = T("생년월일이 기준일보다 뒤에 있어요. 날짜를 확인해 주세요.", "The date of birth is after the reference date. Please check the dates.");
       return;
     }
     store.set("age", $("birth").value);
@@ -31,12 +32,12 @@
     const left = next - base;
 
     $("v-age").textContent = age;
-    $("s-age").textContent = isToday ? "오늘이 생일이에요 🎉" : `${D.label(base).replace(/ \(.\)$/, "")} 기준`;
+    $("s-age").textContent = isToday ? T("오늘이 생일이에요 🎉", "It's the birthday 🎉") : T("", "As of ") + D.label(base).replace(/ \([^)]+\)$/, "") + T(" 기준", "");
     $("v-year").textContent = t.y - b.y;
     $("v-korean").textContent = t.y - b.y + 1;
-    $("d-zodiac").textContent = `${ANIMALS[b.y % 12]}띠 (${GANJI[b.y % 12]}년)`;
-    $("d-next").textContent = isToday ? `오늘 · 만 ${age}세` : `${D.label(next)} · ${fmt(left)}일 남음 · 만 ${nextAge}세`;
-    $("d-days").textContent = `${fmt(base - birth + 1)}일째`;
+    $("d-zodiac").textContent = T(`${ANIMALS[b.y % 12]}띠 (${GANJI[b.y % 12]}년)`, ANIMALS[b.y % 12]);
+    $("d-next").textContent = isToday ? T(`오늘 · 만 ${age}세`, `Today · turns ${age}`) : `${D.label(next)} · ` + T(`${fmt(left)}일 남음 · 만 ${nextAge}세`, `${fmt(left)} ${left === 1 ? "day" : "days"} left · turns ${nextAge}`);
+    $("d-days").textContent = T(`${fmt(base - birth + 1)}일째`, `Day ${fmt(base - birth + 1)}`);
     $("out").hidden = false;
   }
 

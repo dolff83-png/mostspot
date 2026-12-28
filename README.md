@@ -20,6 +20,7 @@ data/
   categories.js    카테고리 (도구가 없는 카테고리는 자동으로 숨김)
   tools.js         도구 목록 + 각 도구의 설명 글·사용법·FAQ  ← 메인·검색·사이트맵이 모두 이 파일을 씀
   pages.js         소개·개인정보처리방침·이용약관·문의
+  en/              영어 번역 (site·tools·pages, ui = 도구 화면 문구)
 src/
   tools/<slug>.html          도구 화면
   assets/js/tools/<slug>.js  도구 동작
@@ -35,7 +36,8 @@ build.js           사이트 생성기
 
 1. `data/tools.js`에 항목을 추가합니다. 설명 글(sections)은 2~3개, FAQ는 2개 이상 씁니다.
 2. `src/tools/<slug>.html`(화면)과 `src/assets/js/tools/<slug>.js`(동작)를 만듭니다.
-3. `node build.js`를 실행합니다. 파일이 빠졌거나 slug가 겹치면 빌드가 멈추고 알려 줍니다.
+3. 영어 번역을 넣습니다. 설명 글은 `data/en/tools.js`, 화면 문구는 `data/en/ui.js`에, 스크립트 안의 문구는 `T("한국어", "English")`로 씁니다.
+4. `node build.js`를 실행합니다. 영어 번역이 빠져도 빌드가 멈춥니다. 파일이 빠졌거나 slug가 겹치면 빌드가 멈추고 알려 줍니다.
 
 **완성되지 않은 도구는 목록에 넣지 않습니다.** 눌렀을 때 동작하지 않는 링크는 애드센스 거절 사유가 됩니다.
 

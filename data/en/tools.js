@@ -1,0 +1,658 @@
+/*
+ * 도구 설명 영어 번역. data/tools.js 의 같은 slug 항목 위에 덮어씁니다.
+ * (cat, pop, updated, related, scripts 는 한국어 데이터의 값을 그대로 씀)
+ * 새 도구를 추가하면 여기에도 같은 slug 를 넣어야 빌드가 됩니다. 도구 화면 문구는 ui.js 에 있습니다.
+ */
+module.exports = {
+  "char-count": {
+    name: "Character Counter",
+    badge: "Ab",
+    desc: "With or without spaces, plus bytes",
+    keywords: "character count letter count word count byte counter essay length text length",
+    title: "Character Counter: With or Without Spaces, Words and Bytes",
+    lead: "Paste your text to count characters, words and bytes instantly",
+    metaDesc:
+      "Count characters with and without spaces, bytes, words and lines as you type. Set a target length and see how much room you have left.",
+    howto: [
+      "Paste or type your text in the box. The numbers update as you type.",
+      "Under <b>Target length</b>, choose what to count (with spaces, without spaces or bytes) and enter the limit. You will see how much is left or how far over you are.",
+      "Select part of the text to see the count for just that part.",
+      "<b>Copy all</b> copies the whole text and <b>Clear all</b> empties the box. If you cleared it by mistake, press <b>Undo</b>. To tidy up spaces or line breaks, use the <a href=\"/en/text/whitespace-remover/\">Whitespace Remover</a>.",
+    ],
+    sections: [
+      {
+        h: "How characters are counted",
+        html: `<ul>
+<li><b>With spaces</b>: every space and line break counts as one character.</li>
+<li><b>Without spaces</b>: spaces, tabs and line breaks are left out.</li>
+<li><b>Korean 2-byte</b>: Korean and Chinese characters count as 2 bytes, English letters, digits and spaces as 1 byte, and a line break as 2 bytes. Older Korean text messages (EUC-KR family) used this method.</li>
+<li><b>UTF-8</b>: the most common encoding on the web. English letters and digits take 1 byte and a Korean character takes 3 bytes.</li>
+<li>Emoji and combined characters count as one character, just as they appear on screen.</li>
+</ul>`,
+      },
+      {
+        h: "Fitting a character limit",
+        html: `<p>Application forms do not all count the same way. Text that fits comfortably within "1,000 characters including spaces" can be far over "1,000 bytes" if it is written in Korean, because each Korean character takes 2 or 3 bytes.</p>
+<p>Look for a note such as "including spaces" or "bytes" next to the field, and set the target here to match. If there is no note, counting with spaces is usually the safer choice.</p>
+<p>It also helps to leave a little room. Some sites count a line break as two characters, so text that fits exactly may run over once you paste it.</p>`,
+      },
+      {
+        h: "Word and manuscript page counts are estimates",
+        html: `<p>Words are counted as chunks of text separated by spaces. Manuscript pages (<i>wongoji</i>) are the sheets of 200 squares used for Korean writing. The figure here is the character count with spaces divided by 200 and rounded up, so a real manuscript that follows indentation and punctuation rules may need slightly more pages.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Should I count with or without spaces?", a: "It depends on where you are submitting. Check the instructions next to the field and use the same setting here. If nothing is stated, counting with spaces is safer." },
+      { q: "Another site shows a different count.", a: "Sites differ in whether a line break counts as one or two characters and in how they count bytes. Follow the site you are submitting to and leave a little room." },
+      { q: "Is my text stored on a server?", a: "No. Everything is calculated in your browser, and your draft is saved only in this browser. Clear all also removes the saved draft." },
+      { q: "Is the manuscript page count exact?", a: "It is an estimate based on 200 characters per page, including spaces. Real manuscript paper has layout rules that can add a little more." },
+    ],
+  },
+  "case-converter": {
+    name: "Case Converter",
+    badge: "Aa",
+    desc: "UPPERCASE, lowercase and more",
+    keywords: "uppercase lowercase title case sentence case camelCase snake_case kebab-case capitalize",
+    title: "Case Converter: Uppercase, Lowercase, Title Case, camelCase",
+    lead: "Switch text between uppercase, lowercase, title case and code styles",
+    metaDesc:
+      "Convert text to uppercase, lowercase, title case or sentence case, or to camelCase, PascalCase, snake_case and kebab-case for code.",
+    howto: [
+      "Paste the text you want to change in the top box.",
+      "Press a conversion button and the result appears below. Digits and Korean characters stay as they are.",
+      "Press <b>Copy result</b> and paste it where you need it.",
+    ],
+    sections: [
+      {
+        h: "Conversion styles at a glance",
+        html: `<ul>
+<li><b>UPPERCASE</b>: hello world → HELLO WORLD</li>
+<li><b>lowercase</b>: Hello World → hello world</li>
+<li><b>Title Case</b>: hello world → Hello World. Used for titles and names.</li>
+<li><b>Sentence case</b>: HELLO. NICE TO MEET YOU → Hello. Nice to meet you</li>
+<li><b>camelCase</b>: user name → userName. Common for JavaScript variables.</li>
+<li><b>PascalCase</b>: user name → UserName. Common for class names.</li>
+<li><b>snake_case</b>: user name → user_name. Common for Python variables and database columns.</li>
+<li><b>kebab-case</b>: user name → user-name. Common in URLs and CSS class names.</li>
+</ul>`,
+      },
+      {
+        h: "Before you use Title Case for a heading",
+        html: `<p>Style guides such as APA and Chicago keep short articles and prepositions like a, an, the, of and in lowercase unless they come first. This tool capitalizes every word, so check those words again if the title is for a paper or publication.</p>
+<p>Names with fixed capitalization, such as iPhone, McDonald or NASA, may also change and need correcting.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Can the text include other languages?", a: "Yes. Korean text, digits and symbols are left alone. Code styles such as camelCase remove the spaces and symbols that separate words." },
+      { q: "Can I fix text typed with Caps Lock on?", a: "Yes. Press <b>Swap case</b> to turn uppercase into lowercase and the reverse, so hELLO becomes Hello." },
+      { q: "Is my text saved?", a: "No. The conversion happens in your browser and the text is gone when you close the page." },
+    ],
+  },
+  "whitespace-remover": {
+    name: "Whitespace Remover",
+    badge: "¶",
+    desc: "Clean up line breaks and spaces",
+    keywords: "remove line breaks remove spaces extra spaces blank lines pdf copy text cleaner newline",
+    title: "Whitespace and Line Break Remover: Clean Up Text Copied from PDFs",
+    lead: "Fix odd line breaks and spaces in text copied from a PDF or web page",
+    metaDesc:
+      "Clean up broken lines, repeated spaces, blank lines and tabs in text copied from a PDF or web page. Choose only the cleanup options you need.",
+    howto: [
+      "Paste the text you want to clean up.",
+      "Tick the options you want. The result updates each time you change one.",
+      "Check the result and how much shorter it is, then press <b>Copy result</b>.",
+    ],
+    sections: [
+      {
+        h: "Why does text copied from a PDF break into lines?",
+        html: `<p>A PDF often stores text by the line on the page rather than by the sentence. When you copy it, a sentence is cut wherever the line ended on the page. <b>Join lines, keep paragraphs</b> keeps paragraphs that are separated by a blank line and replaces the line breaks inside them with spaces.</p>
+<p>If a word was split at the end of a line, a space or hyphen may be left in the middle of it. Read through the result once to check.</p>`,
+      },
+      {
+        h: "What each option does",
+        html: `<ul>
+<li><b>Trim each line</b>: removes spaces at the start and end of every line.</li>
+<li><b>Collapse repeated spaces</b>: reduces two or more spaces to one. Tabs also become spaces.</li>
+<li><b>Remove blank lines</b>: deletes every empty line.</li>
+<li><b>Remove all line breaks</b>: joins everything into one line, for a spreadsheet cell or a single-line field.</li>
+<li><b>Remove all spaces</b>: deletes every space, which is useful for account or phone numbers.</li>
+<li><b>Remove invisible characters</b>: cleans up non-breaking spaces (NBSP) and zero-width spaces that come along with web text. You cannot see them, but they can break searches and comparisons.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: "Can I keep my paragraphs?", a: "Yes. Use <b>Join lines, keep paragraphs</b>. Paragraphs separated by a blank line stay, and only the line breaks inside them are joined." },
+      { q: "Can I get the original back?", a: "The text in the input box never changes. Untick every option and the result matches the original." },
+      { q: "Is my text sent to a server?", a: "No. Everything is processed in your browser." },
+    ],
+  },
+  "korean-english-typo": {
+    name: "Korean Keyboard Typo Fixer",
+    badge: "한",
+    desc: "Turn dkssud into 안녕",
+    keywords: "korean english keyboard converter hangul typo dkssud qwerty to hangul dubeolsik 2-set layout",
+    title: "Korean Keyboard Typo Fixer: dkssud → 안녕, ㅗ디ㅣㅐ → hello",
+    lead: "Recover text typed with the wrong Korean/English keyboard mode",
+    metaDesc:
+      "Forgot to switch keyboards? Turn Korean typed in English mode (dkssudgktpdy → 안녕하세요) or English typed in Korean mode (ㅗ디ㅣㅐ → hello) back to what you meant.",
+    howto: [
+      "Paste the mistyped text.",
+      "With <b>Auto</b>, text that contains Korean is converted to English and anything else is converted to Korean. You can also choose the direction yourself.",
+      "Check the result and press <b>Copy result</b>.",
+    ],
+    sections: [
+      {
+        h: "How it works",
+        html: `<p>On the <b>standard 2-set (dubeolsik) layout</b>, the most common keyboard in Korea, each letter key also has a Korean letter. For example, d is ㅇ, k is ㅏ and s is ㄴ, so typing 안녕 ("hello") in English mode gives dkssud. This tool maps each English letter to the Korean letter on the same key, then combines them into syllables the way a Korean input method does.</p>
+<p>In the other direction, typing hello in Korean mode gives ㅗ디ㅣㅐ. Each syllable is split into its letters, and each letter is replaced with the English letter on the same key.</p>`,
+      },
+      {
+        h: "Good to know",
+        html: `<ul>
+<li>The double consonants (ㄲ, ㄸ, ㅃ, ㅆ, ㅉ) and ㅒ, ㅖ need Shift, so they match the capitals R, E, Q, T, W, O and P. Other capitals are treated like lowercase when converting to Korean.</li>
+<li>Results will be wrong for text typed on a 3-set or other layout.</li>
+<li>If real English words are mixed in, they are converted too. Paste only the part you need to fix.</li>
+<li>Korean text has no upper or lower case, so converted English comes out in lowercase, except for letters that came from double consonants.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: "Are numbers and symbols changed?", a: "No. Numbers, spaces and symbols stay as they are. Only letters are converted." },
+      { q: "The result looks jumbled.", a: "The original probably had a typo or contained real English words. Try pasting only the mistyped part." },
+      { q: "Is my text saved?", a: "No. The conversion happens in your browser." },
+    ],
+  },
+  age: {
+    name: "Korean Age Calculator",
+    badge: "Age",
+    desc: "International age, Korean age, zodiac",
+    keywords: "korean age international age man nai counting age year age zodiac birthday age calculator",
+    title: "Korean Age Calculator: International Age, Korean Age and Zodiac",
+    lead: "Enter a date of birth to see your international age, Korean age and zodiac animal",
+    metaDesc:
+      "Enter your date of birth to get your international age, year age and traditional Korean age, plus your zodiac animal and the days until your next birthday.",
+    howto: [
+      "Enter a date of birth.",
+      "The reference date is today. Change it to find an age on another date, such as a contract or exam date.",
+      "You will see the international age, year age, Korean age, zodiac animal and the days until the next birthday.",
+    ],
+    sections: [
+      {
+        h: "How international age is calculated",
+        html: `<p>International age (<i>man-nai</i> in Korean) starts at 0 on the day you are born and goes up by one on each birthday. The formula is <b>reference year − birth year</b>, minus 1 if the birthday has not come yet that year.</p>
+<p>For example, someone born on August 15, 2000 is 25 on August 14, 2026 and turns 26 on August 15.</p>
+<p>People born on February 29 have no birthday in common years. Under the rule for calculating periods in Korea's Civil Act (Article 160), a year is complete at the end of February 28, so this calculator adds a year from March 1 in common years.</p>`,
+      },
+      {
+        h: "International age, year age and Korean age",
+        html: `<ul>
+<li><b>International age</b>: based on your birthday. Since June 28, 2023, ages in Korean laws, contracts and official documents mean international age unless stated otherwise.</li>
+<li><b>Year age</b>: current year − birth year. Everyone gains a year on January 1. Some Korean laws, such as the Military Service Act and the Youth Protection Act, still use it.</li>
+<li><b>Korean age</b>: you are 1 at birth and gain a year every New Year. It equals year age plus 1 and is the age traditionally used in everyday conversation in Korea.</li>
+</ul>
+<p>If you are not sure which one applies, check the document or law in question.</p>`,
+      },
+      {
+        h: "How the zodiac animal is decided",
+        html: `<p>The animal follows a 12-year cycle: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Sheep, Monkey, Rooster, Dog and Pig. This calculator uses the solar calendar year of birth. Traditionally the year changes at Lunar New Year or at <i>ipchun</i> (around February 4), so people born in January or early February are sometimes given the animal of the previous year.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Which age should I use in Korea?", a: "Laws, contracts and official documents use international age unless they say otherwise. Year age applies where a law sets it, such as military service and the legal age for buying alcohol or tobacco." },
+      { q: "Does my age change on my birthday itself?", a: "Yes. Your international age goes up at midnight at the start of your birthday." },
+      { q: "Can I use a lunar birthday?", a: "This calculator uses the solar calendar. Convert a lunar birthday to the solar date for that year first." },
+    ],
+  },
+  dday: {
+    name: "D-Day Calculator",
+    badge: "D",
+    desc: "Count days until or since a date",
+    keywords: "d-day countdown days until days since date calculator anniversary 100 days add days",
+    title: "D-Day Calculator: Countdown, Days Since, Anniversaries, Add Days",
+    lead: "Count the days to a date, the days since one, and find 100-day and yearly anniversaries",
+    metaDesc:
+      "Find out how many days are left until an exam or trip, or how many have passed since a start date. Also lists 100-day and yearly anniversaries and adds days to a date.",
+    howto: [
+      "On the <b>D-day</b> tab, enter a target date to see the countdown from today.",
+      "On the <b>Anniversary</b> tab, enter a start date to see which day today is, along with dates such as day 100, day 200 and the first anniversary.",
+      "On the <b>Add days</b> tab, find the date a number of days after (or before) another date.",
+    ],
+    sections: [
+      {
+        h: "How D-day is counted",
+        html: `<p>D-day is the difference in days between today and the target date. The target date itself is <b>D-Day</b>, the day before is <b>D-1</b>, and the day after is <b>D+1</b>. Only dates are compared, so the result is the same all day long.</p>`,
+      },
+      {
+        h: "Anniversaries count the first day as day 1",
+        html: `<p>In Korea, couples celebrate their 100th day together and families celebrate a baby's 100th day. The starting day is normally counted as <b>day 1</b>, so day 100 falls 99 days after the start. For example, if you start on January 1, 2026, day 100 is April 10.</p>
+<p>If you only need the difference between dates (such as 30 days after signing a contract), the start should count as day 0. Turn off <b>Count the start date as day 1</b> to use that method.</p>
+<p>Yearly anniversaries use the same month and day. If the start date is February 29, common years show February 28.</p>`,
+      },
+      {
+        h: "Legal deadlines may work differently",
+        html: `<p>Under Korea's Civil Act, a period set in days generally does not include the first day, and a period that ends on a public holiday runs to the following day. Other countries have their own rules. For lawsuits, tax filings or contract deadlines, treat this calculator as a guide and check with the relevant authority.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Is the target date D-0 or D-1?", a: "The target date is D-Day (D-0). The day before is D-1." },
+      { q: "Is day 100 exactly 100 days after the start?", a: "Usually the start date counts as day 1, so day 100 is 99 days later. Turn off 'Count the start date as day 1' to count from 0." },
+      { q: "Are my dates saved?", a: "Only in this browser, so they are there when you come back. They are not sent to a server." },
+    ],
+  },
+  pyeong: {
+    name: "Pyeong Converter",
+    badge: "㎡",
+    desc: "Convert ㎡ and Korean pyeong",
+    keywords: "pyeong to square meters sqm to pyeong korean area unit apartment size pyung m2",
+    title: "Pyeong Converter: ㎡ to Pyeong and Korean Apartment Sizes",
+    lead: "Convert between square meters (㎡) and pyeong, the Korean unit of floor area",
+    metaDesc:
+      "Convert ㎡ to pyeong and back. 1 pyeong is about 3.3058 ㎡. Includes common Korean apartment sizes (59 ㎡, 84 ㎡) and the difference between exclusive and supply area.",
+    howto: [
+      "Enter the value you know in the ㎡ or pyeong box. The other box updates right away.",
+      "The table below lists common sizes. Select a row to put its value in the box above.",
+    ],
+    sections: [
+      {
+        h: "How big is 1 pyeong?",
+        html: `<p>One pyeong is a square with sides of 6 <i>ja</i> (1 ja = 10/33 m), which is <b>400/121 ㎡ ≈ 3.3058 ㎡</b> (about 35.6 square feet). In the other direction, 1 ㎡ is <b>0.3025 pyeong</b>.</p>
+<ul>
+<li>㎡ → pyeong: ㎡ × 0.3025 (or ÷ 3.3058)</li>
+<li>pyeong → ㎡: pyeong × 3.3058</li>
+</ul>
+<p>For a quick estimate, multiply ㎡ by 0.3. An 84 ㎡ home is about 25 pyeong.</p>`,
+      },
+      {
+        h: "Exclusive area, supply area and apartment types",
+        html: `<p>A "34-pyeong" apartment in a Korean listing is not 34 pyeong inside.</p>
+<ul>
+<li><b>Exclusive area</b> (<i>jeonyong</i>): the space inside your front door that only your household uses. This is the figure on the property register and sales contract. Balconies are not included.</li>
+<li><b>Shared residential area</b>: stairs, hallways and elevators shared with others in the building.</li>
+<li><b>Supply area</b> (<i>gonggeup</i>): exclusive area plus shared residential area. The "pyeong type" people mention is usually the supply area converted to pyeong.</li>
+</ul>
+<p>That is why an apartment with 84 ㎡ of exclusive area (about 25.4 pyeong) is often called a 33- or 34-pyeong type. The share of common space varies by complex, so check the sales notice or building register for exact figures.</p>`,
+      },
+      {
+        h: "Official documents use ㎡",
+        html: `<p>Since July 2007, Korean law on units of measurement has required ㎡ instead of pyeong in official commerce, including property sales and advertising. Registers, contracts and sales notices are written in ㎡, but many people still think in pyeong.</p>`,
+      },
+    ],
+    faq: [
+      { q: "How many pyeong is 84 ㎡?", a: "84 × 0.3025 = about 25.41 pyeong. An apartment with 84 ㎡ of exclusive area is commonly called a 33- or 34-pyeong type, based on its supply area." },
+      { q: "How many pyeong is a 20 ㎡ studio?", a: "About 6.05 pyeong." },
+      { q: "Does an extended balcony count?", a: "No. A balcony is 'service area' and is not part of the exclusive area. Extending it does not change the exclusive area on paper." },
+    ],
+  },
+  percent: {
+    name: "Percentage Calculator",
+    badge: "%",
+    desc: "Discounts, changes and ratios",
+    keywords: "percentage calculator percent discount percent change increase decrease ratio",
+    title: "Percentage Calculator: Ratio, Discount and Percent Change",
+    lead: "Work out percentages, sale prices and how much a value has changed",
+    metaDesc:
+      "Find B% of A, what percent A is of B, the percent change from A to B, and the price after a discount, all on one screen. Also explains percent vs percentage points.",
+    howto: [
+      "Find the calculation you need and fill in the blanks. The result appears as you type.",
+      "You can use all four at the same time. Select a result to copy it.",
+    ],
+    sections: [
+      {
+        h: "Common percentage formulas",
+        html: `<ul>
+<li><b>B% of A</b> = A × B ÷ 100. Example: 15% of 50,000 = 7,500</li>
+<li><b>A as a percent of B</b> = A ÷ B × 100. Example: 68 correct out of 80 = 85%</li>
+<li><b>Percent change</b> = (new − old) ÷ old × 100. Example: 200 → 250 is a 25% increase</li>
+<li><b>Sale price</b> = price × (1 − discount ÷ 100). Example: 30% off 39,000 = 27,300</li>
+</ul>`,
+      },
+      {
+        h: "Percent and percentage points are different",
+        html: `<p>If an interest rate goes from 2% to 3%, it rose by 1 percentage point. As a percent change, that is (3 − 2) ÷ 2 × 100 = 50%. Use percentage points for the difference between two percentages, and percent for how much the value itself changed. Knowing this makes news about polls, unemployment and interest rates easier to read.</p>`,
+      },
+      {
+        h: "What do two discounts add up to?",
+        html: `<p>30% off followed by another 20% off is not 50% off. A 10,000 item drops to 7,000 and then to 5,600, so the real discount is 44%. Discounts multiply rather than add: (1 − 0.3) × (1 − 0.2) = 0.56.</p>
+<p>In the same way, rising and falling by the same percent does not bring you back. 100 plus 50% is 150, and 150 minus 50% is 75.</p>`,
+      },
+    ],
+    faq: [
+      { q: "How many decimal places are shown?", a: "Up to four, with trailing zeros removed." },
+      { q: "Do negative numbers work?", a: "Yes. If the value went down, the change is shown as a decrease." },
+    ],
+  },
+  vat: {
+    name: "Korean VAT Calculator",
+    badge: "₩",
+    desc: "Supply value, 10% VAT and total",
+    keywords: "vat calculator korea value added tax 10% supply value total tax invoice net gross",
+    title: "Korean VAT Calculator: Supply Value, 10% VAT and Total",
+    lead: "Get the total from the supply value, or split a total into supply value and VAT",
+    metaDesc:
+      "Calculate Korea's 10% VAT in either direction: supply value to total, or a VAT-inclusive total to supply value and VAT. Choose how amounts below 1 won are rounded.",
+    howto: [
+      "Choose whether your amount is the <b>supply value</b> (VAT excluded) or the <b>total</b> (VAT included).",
+      "Enter the amount to see the supply value, VAT and total together.",
+      "Choose how to handle amounts below 1 won: round down, round to nearest or round up. The default is round down.",
+    ],
+    sections: [
+      {
+        h: "VAT formulas",
+        html: `<p>The VAT rate for general taxpayers in Korea is 10%.</p>
+<ul>
+<li><b>If you know the supply value</b>: VAT = supply value × 0.1, total = supply value × 1.1</li>
+<li><b>If you know the total</b>: supply value = total ÷ 1.1, VAT = total − supply value</li>
+</ul>
+<p>For example, a VAT-inclusive price of ₩110,000 has a supply value of ₩100,000 and VAT of ₩10,000. Multiplying the total by 0.1 (₩11,000) gives the wrong answer.</p>`,
+      },
+      {
+        h: "What the terms mean",
+        html: `<ul>
+<li><b>Supply value</b> (<i>gonggeup-gaaek</i>): the price of the goods or service without VAT. It has its own field on Korean tax invoices.</li>
+<li><b>VAT</b>: the tax added to the supply value. The seller collects it and pays it to the government.</li>
+<li><b>Total</b>: supply value + VAT, the amount the customer actually pays.</li>
+</ul>
+<p>If a quote says "VAT excluded", the amount shown is the supply value and you will pay 10% more.</p>`,
+      },
+      {
+        h: "Amounts below 1 won",
+        html: `<p>Dividing a total by 1.1 often leaves a fraction of a won. On tax invoices, the fraction of the VAT is usually dropped and the supply value is set to the total minus VAT. Clients and accounting software may do this differently, so you can switch to rounding to nearest or up.</p>
+<p>Simplified taxpayers calculate their tax differently, using a value-added rate for each industry. This calculator only covers amounts at the 10% rate. For the tax you need to report, check the National Tax Service's Hometax site.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Can I just subtract 10% from the VAT-inclusive price?", a: "No. ₩110,000 minus 10% is ₩99,000, but the real supply value is 110,000 ÷ 1.1 = ₩100,000. Always divide by 1.1." },
+      { q: "What about VAT-exempt items?", a: "Exempt items, such as unprocessed farm, livestock and fishery products, have no VAT, so you do not need this calculator for them." },
+    ],
+  },
+  "image-compress": {
+    name: "Image Compressor",
+    badge: "↓",
+    desc: "Smaller files, good quality",
+    keywords: "compress image reduce photo size jpg png webp shrink file size upload limit",
+    title: "Image Compressor: Reduce JPG, PNG and WebP File Size",
+    lead: "Shrink photos that are over an upload limit, right in your browser",
+    metaDesc:
+      "Compress JPG, PNG and WebP photos in your browser without uploading them. Set the quality and maximum width, shrink several at once and see how much you saved.",
+    howto: [
+      "Press <b>Choose photos</b> or drag photos in. You can add several at once.",
+      "Choose the format, quality and maximum width. Photos are compressed again when you change a setting.",
+      "Check the new sizes, then press <b>Save</b> on each photo or <b>Save all</b>.",
+    ],
+    sections: [
+      {
+        h: "What reduces file size the most",
+        html: `<p>File size depends mainly on the <b>number of pixels</b> and the <b>compression quality</b>. Photos from recent phones are often more than 4,000 pixels wide, while 1,600 to 2,000 pixels looks sharp enough on websites and in messengers. Reducing the maximum width saves a lot without lowering the quality much.</p>
+<p>At around 80% quality, the difference is often hard to see. Below 60%, blotches start to appear in even areas such as sky and skin.</p>`,
+      },
+      {
+        h: "JPG, PNG or WebP?",
+        html: `<ul>
+<li><b>JPG</b>: good for photos and opens almost everywhere. Transparent areas become white.</li>
+<li><b>WebP</b>: often smaller than JPG at the same quality, and supports transparency. Some older programs and sites do not accept it.</li>
+<li><b>PNG</b>: lossless, so the quality setting does not apply. Photos can even get larger as PNG. It suits screenshots with text and logos.</li>
+</ul>`,
+      },
+      {
+        h: "Your photos are not uploaded",
+        html: `<p>This tool saves photos again on your own device using the browser's canvas feature. Nothing is sent over the internet, so it is safe for photos of personal documents too. Metadata (EXIF) such as location and device details is removed along the way.</p>`,
+      },
+    ],
+    faq: [
+      { q: "The file got bigger after compressing.", a: "This can happen when the photo was already well compressed or when you save as PNG. If the original is already the smaller one, the tool says so and saves the original." },
+      { q: "Do iPhone HEIC photos work?", a: "Only in browsers that can open HEIC, such as Safari. Otherwise, choose Most Compatible under Settings > Camera > Formats on your iPhone to take photos as JPG." },
+      { q: "How many photos can I add at once?", a: "There is no fixed limit, but photos use your device's memory. Batches of about 20 are more reliable." },
+    ],
+  },
+  "image-resize": {
+    name: "Image Resizer",
+    badge: "⤢",
+    desc: "Set width and height in pixels",
+    keywords: "resize image change photo size pixels resolution width height scale",
+    title: "Image Resizer: Change Photo Width and Height in Pixels",
+    lead: "Change a photo's width and height to the size you need",
+    metaDesc:
+      "Resize a photo by pixels or percentage and save it. Keep the aspect ratio and choose the output format. Photos are never sent to a server.",
+    howto: [
+      "Press <b>Choose photo</b> or drag a photo in.",
+      "Enter a width or height, or press 75%, 50% or 25%. With <b>Keep aspect ratio</b> on, the other side adjusts by itself.",
+      "Check the preview and press <b>Save</b>.",
+    ],
+    sections: [
+      {
+        h: "Why the aspect ratio matters",
+        html: `<p>If you change the width and height by different amounts, the photo looks stretched or squashed. If you need a specific size such as 1080 × 1080 and the original has a different ratio, crop it to that ratio before resizing.</p>`,
+      },
+      {
+        h: "Common image sizes",
+        html: `<ul>
+<li><b>Instagram square post</b>: 1080 × 1080 pixels</li>
+<li><b>Instagram portrait post</b>: 1080 × 1350 pixels (4:5)</li>
+<li><b>YouTube thumbnail</b>: 1280 × 720 pixels (16:9)</li>
+<li><b>Full HD screen</b>: 1920 × 1080 pixels</li>
+</ul>
+<p>Recommended sizes can change, so check each service's guide before uploading.</p>`,
+      },
+      {
+        h: "What happens when you enlarge a small photo?",
+        html: `<p>Enlarging fills in missing pixels with nearby colors, so the photo gets blurry rather than sharper. If quality matters, stay at or below the original size. Print resolution (DPI) depends on the pixel count and the printed size, so ask the print shop how many pixels it needs.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Does the file size get smaller too?", a: "Usually, because there are fewer pixels. To reduce it further, lower the quality in the Image Compressor." },
+      { q: "Is my photo uploaded?", a: "No. All conversion happens in the browser on your device." },
+    ],
+  },
+  "unit-converter": {
+    name: "Unit Converter",
+    badge: "⇄",
+    desc: "Length, weight, temperature, data",
+    keywords: "unit converter inches cm feet pounds kg fahrenheit celsius gallon liter geun don mb gb",
+    title: "Unit Converter: Length, Weight, Temperature, Volume and Data",
+    lead: "Convert inches, feet, pounds, Fahrenheit, gallons and traditional Korean units at once",
+    metaDesc:
+      "Convert cm and inches, kg and pounds, °C and °F, liters and gallons, MB and GB. Also covers traditional Korean units such as geun, don and ja.",
+    howto: [
+      "Choose length, weight, temperature, volume or data from the tabs.",
+      "Enter a value and unit. The table shows it in every other unit at once.",
+      "Select a value in the table to copy it.",
+    ],
+    sections: [
+      {
+        h: "Common conversions",
+        html: `<ul>
+<li><b>1 inch</b> = 2.54 cm (exact, by international agreement)</li>
+<li><b>1 foot</b> = 12 inches = 30.48 cm, <b>1 yard</b> = 3 feet = 91.44 cm</li>
+<li><b>1 mile</b> = 1,609.344 m</li>
+<li><b>1 pound (lb)</b> = 0.45359237 kg, <b>1 ounce (oz)</b> = about 28.35 g</li>
+<li><b>1 US gallon</b> = 3.785411784 L</li>
+<li><b>Fahrenheit (°F)</b> = Celsius (°C) × 9/5 + 32. So 0 °C is 32 °F and 100 °C is 212 °F.</li>
+</ul>`,
+      },
+      {
+        h: "Traditional Korean units",
+        html: `<p>Official trade in Korea uses metric units, but traditional ones are still common in daily life.</p>
+<ul>
+<li><b>1 don</b> = 3.75 g. Used for the weight of gold and silver.</li>
+<li><b>1 geun</b> = 600 g. This is the figure for meat. For vegetables and fruit, 1 geun is sometimes 375 g. This converter uses 600 g.</li>
+<li><b>1 gwan</b> = 3.75 kg</li>
+<li><b>1 ja</b> = 10/33 m ≈ 30.3 cm</li>
+</ul>`,
+      },
+      {
+        h: "Is 1 GB 1,000 MB or 1,024 MB?",
+        html: `<p>Both are used. In the International System of Units (SI), giga means one billion, so 1 GB = 1,000 MB, and storage makers label capacity this way. Operating systems such as Windows count in 1,024s but still write GB, so a 500 GB drive shows up as about 465 GB. The precise names for the 1,024-based units are KiB, MiB and GiB. This converter shows both.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Are UK and US gallons different?", a: "Yes. A UK gallon is about 4.546 L and a US gallon is about 3.785 L. This converter uses the US gallon." },
+      { q: "How many digits are shown?", a: "Results are shortened to a readable number of digits. Select a value to copy it." },
+    ],
+  },
+  roulette: {
+    name: "Spin the Wheel",
+    badge: "◎",
+    desc: "Add options and spin to decide",
+    keywords: "spin the wheel roulette random picker name picker decision maker draw lunch",
+    title: "Spin the Wheel: Random Picker for Names, Lunch and Turns",
+    lead: "Add your options and spin to choose a meal, a turn or a name fairly",
+    metaDesc:
+      "Let a wheel decide what to eat, who goes first or whose turn it is. Enter one option per line and spin. You can also remove picked options and spin again.",
+    howto: [
+      "Enter one option per line, up to 30.",
+      "Press <b>Spin</b>. When the wheel stops, the option under the arrow at the top is the result.",
+      "Turn on <b>Remove picked option</b> to take each result off the list, which is handy for deciding an order.",
+    ],
+    sections: [
+      {
+        h: "How the result is chosen",
+        html: `<p>The moment you press the button, the browser's cryptographic random number generator (<code>crypto.getRandomValues</code>) picks the result, and the wheel turns until it stops there. Every option takes up the same space and has the same chance. Earlier results do not affect later ones.</p>`,
+      },
+      {
+        h: "Ways to use it",
+        html: `<ul>
+<li><b>Choosing lunch</b>: add the candidates and spin.</li>
+<li><b>Order of presentations or chores</b>: add every name, turn on Remove picked option and keep spinning.</li>
+<li><b>Party games</b>: spin on a shared screen so everyone sees the result.</li>
+</ul>
+<p>Your list is saved in this browser and will be there next time.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Does entering an option twice raise its chances?", a: "Yes. Two lines give it two slices, so it is twice as likely to be picked." },
+      { q: "Can the result be rigged?", a: "No. It is picked at random when you press the button, and there is no setting to favor an option." },
+    ],
+  },
+  "rgb-color": {
+    name: "RGB Color Chart",
+    badge: "RGB",
+    desc: "Pick a color and copy its code",
+    keywords: "rgb color chart color code color picker hex hsl css color names palette eyedropper converter",
+    title: "RGB Color Chart: Color Picker with HEX and HSL Codes",
+    lead: "Pick a color to get its RGB, HEX and HSL codes",
+    metaDesc:
+      "Pick any color and copy its RGB, HEX or HSL code. Includes a chart of basic colors and CSS color names grouped by color family.",
+    howto: [
+      "Click or drag in the color area at the top and use the rainbow bar to change the hue. You can also use the R, G and B sliders or type numbers.",
+      "If you already have a code, enter it like <code>#2457F5</code> or <code>rgb(36, 87, 245)</code>. The other formats update right away.",
+      "Press <b>Copy</b> next to RGB, HEX or HSL.",
+      "Select a color in the chart below to copy its code and load it into the picker. Choose the format with <b>Copy RGB</b> or <b>Copy HEX</b> above the chart.",
+    ],
+    sections: [
+      {
+        h: "What is the difference between RGB, HEX and HSL?",
+        html: `<ul>
+<li><b>RGB</b>: the strength of red, green and blue light, each from 0 to 255. All zeros is black and all 255 is white. That makes 256 × 256 × 256 = 16,777,216 colors.</li>
+<li><b>HEX</b>: the same RGB values written as two hexadecimal digits each. 255 is FF, so <code>rgb(255, 0, 0)</code> is <code>#FF0000</code>. When each pair repeats, it can be shortened to three digits, like <code>#F00</code>.</li>
+<li><b>HSL</b>: hue (0 to 360 degrees), saturation and lightness. You can keep the hue and change only the lightness, which makes lighter and darker versions of a color easy.</li>
+</ul>
+<p>HSL values here are rounded to whole numbers, so converting back to RGB may be off by 1 or 2. Use RGB or HEX when you need the exact color.</p>`,
+      },
+      {
+        h: "CSS color names that are easy to mix up",
+        html: `<ul>
+<li><code>green</code> is <code>rgb(0, 128, 0)</code>, not <code>rgb(0, 255, 0)</code>. The brightest green is <code>lime</code>.</li>
+<li><code>darkgray</code> (169) is lighter than <code>gray</code> (128), despite its name.</li>
+<li><code>aqua</code> and <code>cyan</code> are the same color, and so are <code>fuchsia</code> and <code>magenta</code>.</li>
+<li>Names with <code>gray</code> also work spelled <code>grey</code>.</li>
+</ul>
+<p>The names in the chart are defined in the CSS standard, so you can use them directly, as in <code>color: tomato;</code>.</p>`,
+      },
+      {
+        h: "Choosing text and background colors",
+        html: `<p>Text is hard to read when it is about as bright as its background. The web accessibility guidelines (WCAG) at level AA call for a contrast ratio of at least 4.5:1 for normal-size text. Yellow text on white, for example, falls far short.</p>
+<p>The same code can look slightly different depending on the monitor and its color settings. Print uses CMYK rather than RGB, so printed colors may differ from the screen.</p>`,
+      },
+    ],
+    faq: [
+      { q: "How do I convert RGB to HEX?", a: "Enter the RGB values, such as <code>255, 99, 71</code>, and the HEX code <code>#FF6347</code> appears. It works from HEX to RGB too." },
+      { q: "Can I pick a color from my screen?", a: "In browsers with an eyedropper, such as Chrome and Edge on a computer, a <b>Pick from screen</b> button appears. Press it and click anywhere. The button is hidden in browsers that do not support it." },
+      { q: "Can I set transparency?", a: "This tool only handles solid colors. In CSS, add a fourth value from 0 (transparent) to 1 (solid), as in <code>rgba(36, 87, 245, 0.5)</code>." },
+    ],
+  },
+  base64: {
+    name: "Base64 Encoder & Decoder",
+    badge: "64",
+    desc: "Convert text and images",
+    keywords: "base64 encode decode encoder decoder image to base64 data uri url text string",
+    title: "Base64 Encoder and Decoder: Text and Images",
+    lead: "Convert text and images to Base64 and back again",
+    metaDesc:
+      "Encode text or images to Base64 and decode Base64 back. Works with emoji and any language, and copies images as a Data URI, HTML or CSS.",
+    howto: [
+      "Choose a conversion at the top. Text and images both work in either direction.",
+      "<b>Text</b> is converted as you type. Press <b>Convert result back</b> to check that it returns to the original.",
+      "For <b>Image → Base64</b>, choose an image or drag one in, pick an output format (Data URI, string only, HTML or CSS) and copy it. You can also paste a screenshot with Ctrl+V.",
+      "For <b>Base64 → Image</b>, paste the string to see a preview, then press <b>Save image</b> to download it.",
+    ],
+    sections: [
+      {
+        h: "What is Base64 and when is it used?",
+        html: `<p>Base64 writes data using 64 characters: upper and lowercase letters, digits, <code>+</code> and <code>/</code>. Every 3 bytes become 4 characters, and <code>=</code> is added at the end when the length is not a multiple of 3. It lets you put data such as images in places that only accept text.</p>
+<ul>
+<li>Placing small icons directly in HTML or CSS (Data URI)</li>
+<li>Sending files through a JSON API</li>
+<li>Sending email attachments</li>
+<li>Reading HTTP Basic authentication headers or the contents of a JWT</li>
+</ul>`,
+      },
+      {
+        h: "Before you embed an image as Base64",
+        html: `<p>Base64 makes data about 33% larger, so a 30 KB image becomes a string of about 40 KB. An image embedded in HTML or CSS is also not cached separately, so it is downloaded again whenever that file changes.</p>
+<p>It is convenient for icons of a few KB or less, but larger images such as photos are generally better kept as files. If you must embed one, shrink it first with the <a href="/en/image/image-compress/">Image Compressor</a>.</p>`,
+      },
+      {
+        h: "Base64 is not encryption",
+        html: `<p>It looks unreadable, but anyone can turn it straight back into the original. Do not use it to hide passwords or personal information.</p>`,
+      },
+      {
+        h: "Standard Base64 and URL-safe Base64",
+        html: `<p>The characters <code>+</code>, <code>/</code> and <code>=</code> have other meanings in web addresses. URL-safe Base64 (Base64URL) uses <code>-</code> instead of <code>+</code> and <code>_</code> instead of <code>/</code>, and usually drops <code>=</code>. The decoder reads both formats automatically.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Does it work with other languages and emoji?", a: "Yes. Text is converted as UTF-8, so everything comes back intact. Base64 made from another encoding, such as EUC-KR, may show a message that it is not UTF-8." },
+      { q: "Which image formats can I use?", a: "PNG, JPG, GIF, WebP, SVG and other image files are converted as they are, with no recompression and no loss of quality. One image at a time, up to 10 MB." },
+      { q: "Decoding does not work.", a: "The string is often cut off or has other characters mixed in. Line breaks, spaces and a missing <code>=</code> at the end are handled automatically." },
+      { q: "Is what I enter sent to a server?", a: "No. Text and images are converted in your browser and are not stored." },
+    ],
+  },
+  "reaction-time": {
+    name: "Reaction Time Test",
+    badge: "⚡",
+    desc: "How many ms is your reaction?",
+    keywords: "reaction time test reflex speed ms click test game",
+    title: "Reaction Time Test: Click When the Screen Changes",
+    lead: "Press as soon as the screen turns green to measure your reaction time",
+    metaDesc:
+      "Click or tap the moment the screen turns green to measure your reaction time in milliseconds. Shows your average and best over five rounds.",
+    howto: [
+      "Press the large area to start. When it turns red, wait.",
+      "Press as fast as you can the moment it turns <b>green</b>. If you press too early, you repeat that round.",
+      "After five rounds you will see your average and best times. You can also use the space bar.",
+    ],
+    sections: [
+      {
+        h: "What is a typical reaction time?",
+        html: `<p>Simple visual reaction time, pressing a button when you see a light, is generally reported as 200 to 300 ms (0.2 to 0.3 seconds) for adults. This test also includes display delay, mouse or touchscreen delay and browser processing time, so the same person can get results that differ by tens of milliseconds on different devices.</p>`,
+      },
+      {
+        h: "Getting a more accurate result",
+        html: `<ul>
+<li>Measure several times on the same device in the same position and compare averages.</li>
+<li>A wired mouse and a monitor with a high refresh rate (120 Hz or more) generally have less delay.</li>
+<li>Phones often give slower results than computers because of touch delay.</li>
+<li>Tiredness, lack of sleep and concentration also make a difference.</li>
+</ul>`,
+      },
+      {
+        h: "This is not a medical test",
+        html: `<p>It is for fun and for comparing with your own results. A slow time does not mean there is something wrong with your health. If you have a medical concern, talk to a doctor.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Is my best time saved?", a: "Only in this browser. You will not see it on another device or in another browser." },
+      { q: "What happens if I press too early?", a: "You will see 'Too soon!' and that round is not recorded. Press again to repeat it." },
+    ],
+  },
+};

@@ -1,7 +1,7 @@
 /* 메인: 카테고리 탭, 검색, 최근 사용한 도구 */
 (() => {
   "use strict";
-  const { $, store } = window.MS;
+  const { $, store, T } = window.MS;
   const { cats, tools, limit } = window.MS_DATA;
   const state = { q: "", cat: "pop" };
   const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -9,7 +9,7 @@
 
   const card = (t) => {
     const m = cats[t.c];
-    return `<a href="${t.u}" class="card"><span class="badge" aria-hidden="true" style="background:${m.soft};color:${m.ink}">${esc(t.b)}</span><span class="card-body"><span class="card-title">${esc(t.n)}</span><span class="card-desc">${esc(t.d)}</span></span></a>`;
+    return `<a href="${t.u}" class="card"><span class="badge" aria-hidden="true" style="--soft:${m.soft};--ink:${m.ink}">${esc(t.b)}</span><span class="card-body"><span class="card-title">${esc(t.n)}</span><span class="card-desc">${esc(t.d)}</span></span></a>`;
   };
 
   function render() {
@@ -23,14 +23,14 @@
     $("grid").innerHTML = shown.map(card).join("");
     $("empty").hidden = matched.length > 0;
 
-    $("heading").textContent = q ? `"${state.q.trim()}" 검색 결과` : state.cat === "pop" ? "지금 많이 쓰는 도구" : cats[state.cat].name + " 도구";
-    $("count").textContent = q ? matched.length + "개" : state.cat === "pop" ? "TOP " + shown.length : matched.length + "개 도구";
+    $("heading").textContent = q ? T(`"${state.q.trim()}" 검색 결과`, `Results for "${state.q.trim()}"`) : state.cat === "pop" ? T("지금 많이 쓰는 도구", "Popular tools") : cats[state.cat].full;
+    $("count").textContent = q ? T(`${matched.length}개`, `${matched.length} found`) : state.cat === "pop" ? "TOP " + shown.length : T(`${matched.length}개 도구`, `${matched.length} ${matched.length === 1 ? "tool" : "tools"}`);
 
     const hasMore = !q && state.cat !== "pop" && matched.length > limit;
     $("all-wrap").hidden = !hasMore;
     if (hasMore) {
-      $("all-link").href = `/${state.cat}/`;
-      $("all-link").textContent = `${cats[state.cat].name} 도구 ${matched.length}개 전체 보기 →`;
+      $("all-link").href = T("/", "/en/") + `${state.cat}/`;
+      $("all-link").textContent = T(`${cats[state.cat].full} ${matched.length}개 전체 보기 →`, `View all ${matched.length} ${cats[state.cat].full.toLowerCase()} →`);
     }
     // 검색 중에는 어떤 탭도 선택되지 않은 상태로 표시
     document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(!q && b.dataset.cat === state.cat)));
@@ -78,13 +78,6 @@
     }, { rootMargin: `-${$("header").offsetHeight}px 0px 0px 0px`, threshold: 0 });
     io.observe($("tabs"));
   }
-  $("hot").addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
-    if (!b) return;
-    state.q = b.textContent;
-    $("q").value = state.q;
-    render();
-  });
   $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
   $("q").closest("form").addEventListener("submit", (e) => {
     e.preventDefault();

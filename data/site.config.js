@@ -5,7 +5,7 @@
 module.exports = {
   name: "mostspot",
   url: "https://www.mostspot.com", // 끝에 / 없이
-  tagline: "설치·회원가입 없이 바로 쓰는 무료 온라인 도구 모음",
+  tagline: "회원가입 없이 바로 쓰는 무료 온라인 도구 모음",
   description:
     "글자수 세기, 만 나이 계산기, 평수 변환, 이미지 용량 줄이기까지. 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 온라인 도구 모음입니다.",
 
@@ -28,5 +28,5 @@ module.exports = {
 
   // 구글 서치 콘솔 HTML 태그 인증값 (content="..." 안의 값만). DNS로 인증했다면 비워 두세요.
   googleSiteVerification: "",
-  naverSiteVerification: "",
+  naverSiteVerification: "25297c6fda5ab2c7729b7842920822156cb6e67b",
 };
