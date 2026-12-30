@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * mostspot 정적 사이트 생성기 (외부 패키지 없음, Node 18 이상)
+ * mostTool 정적 사이트 생성기 (외부 패키지 없음, Node 18 이상)
  *   node build.js        → dist/ 에 전체 사이트 생성 (Cloudflare Pages 출력 폴더)
  *   node build.js serve  → 생성 후 http://localhost:4000 에서 미리보기
  *
@@ -276,7 +276,7 @@ function homePage() {
   };
   const main = `<main>
   <section class="hero">
-    <h1>${T("필요한 도구, 검색 한 번이면 끝", "The tool you need, one search away")}</h1>
+    <h1>${T("무료 온라인 도구 모음", "Free Online Tools")}</h1>
     <p>${esc(tagline)}</p>
     <form class="search" role="search" action="${P}/" method="get">
       ${SEARCH_ICON(22)}

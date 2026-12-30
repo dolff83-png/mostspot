@@ -3,14 +3,14 @@
  * 빈칸("")으로 남은 항목은 빌드할 때 경고가 뜹니다. 애드센스 신청 전에 꼭 채우세요.
  */
 module.exports = {
-  name: "mostspot",
+  name: "mostTool",
   url: "https://www.mostspot.com", // 끝에 / 없이
-  tagline: "회원가입 없이 바로 쓰는 무료 온라인 도구 모음",
+  tagline: "설치·회원가입 없이 브라우저에서 바로 쓰세요",
   description:
     "글자수 세기, 만 나이 계산기, 평수 변환, 이미지 용량 줄이기까지. 설치·회원가입 없이 브라우저에서 바로 쓰는 무료 온라인 도구 모음입니다.",
 
   // 문의 페이지·개인정보처리방침에 공개할 운영자 정보
-  operator: "mostspot", // 운영자 이름 또는 상호명
+  operator: "mostTool", // 운영자 이름 또는 상호명
   contactEmail: "mostjay83@naver.com",
   policyDate: "2026-12-26", // 개인정보처리방침·이용약관 시행일
 

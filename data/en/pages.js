@@ -5,10 +5,10 @@ const edate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", 
 module.exports = [
   {
     slug: "about",
-    title: "About mostspot",
-    desc: "mostspot is a collection of free online tools that run in your browser with no installation or sign-up. Read about how we run the site and build our tools.",
+    title: "About mostTool",
+    desc: "mostTool is a collection of free online tools that run in your browser with no installation or sign-up. Read about how we run the site and build our tools.",
     body: (s, tools, cats) => `
-<p>mostspot is a collection of free online tools for everyday calculations and conversions, with <b>no installation or sign-up</b>. It is made for short, frequent jobs: fitting a character limit, checking an age for a form, or shrinking a photo to meet an upload limit.</p>
+<p>mostTool is a collection of free online tools for everyday calculations and conversions, with <b>no installation or sign-up</b>. It is made for short, frequent jobs: fitting a character limit, checking an age for a form, or shrinking a photo to meet an upload limit.</p>
 
 <h2>How we run the site</h2>
 <ul>
@@ -38,7 +38,7 @@ ${cats.map((c) => `<li><a href="/en/${c.id}/"><b>${c.full}</b></a>: ${tools.filt
   {
     slug: "privacy",
     title: "Privacy Policy",
-    desc: "The mostspot privacy policy: what information is handled, how cookies and ads work, and how browser storage is used.",
+    desc: "The mostTool privacy policy: what information is handled, how cookies and ads work, and how browser storage is used.",
     body: (s) => `
 <p>${s.name} (the "Site", ${s.url.replace("https://", "")}) values your privacy and complies with applicable laws, including Korea's Personal Information Protection Act. This policy explains what information the Site handles and how.</p>
 <p class="muted">This is an English translation provided for convenience. If it differs from the <a href="/privacy/" hreflang="ko">Korean version</a>, the Korean version applies.</p>
@@ -91,7 +91,7 @@ ${cats.map((c) => `<li><a href="/en/${c.id}/"><b>${c.full}</b></a>: ${tools.filt
   {
     slug: "terms",
     title: "Terms of Use",
-    desc: "The mostspot terms of use: conditions for using the service and responsibility for the use of results.",
+    desc: "The mostTool terms of use: conditions for using the service and responsibility for the use of results.",
     body: (s) => `
 <p class="muted">This is an English translation provided for convenience. If it differs from the <a href="/terms/" hreflang="ko">Korean version</a>, the Korean version applies.</p>
 
@@ -129,7 +129,7 @@ ${cats.map((c) => `<li><a href="/en/${c.id}/"><b>${c.full}</b></a>: ${tools.filt
   {
     slug: "contact",
     title: "Contact",
-    desc: "How to report a problem, suggest a tool or ask mostspot about advertising and partnerships.",
+    desc: "How to report a problem, suggest a tool or ask mostTool about advertising and partnerships.",
     body: (s) => `
 <p>If a result or explanation is wrong, or there is a tool you would like to see, please email us at the address below. We will look into it, reply, and correct the tool or its explanation if needed.</p>
 

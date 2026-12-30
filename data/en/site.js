@@ -1,6 +1,6 @@
 /* 영어 페이지(/en/)의 사이트 문구와 카테고리. 구조·색상은 한국어 데이터를 그대로 씁니다. */
 module.exports = {
-  tagline: "Free online tools you can use right away, no sign-up needed",
+  tagline: "Use them right in your browser, no sign-up needed",
   description:
     "Character counter, Korean age calculator, pyeong converter, image compressor and more. Free online tools that run in your browser with no sign-up.",
   // full: 제목·문장에 쓰는 이름 (한국어의 "텍스트 도구"에 해당)
