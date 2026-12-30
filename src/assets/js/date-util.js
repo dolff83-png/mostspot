@@ -33,6 +33,11 @@
     },
     isLeap: (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0,
     lastDay: (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate(),
+    // n개월을 채운 다음 날. 그 달에 같은 날이 없으면(1/31 → 2월) 다음 달 1일
+    monthsAfter(day, n) {
+      const p = D.parts(day), i = p.y * 12 + p.m - 1 + n, y = Math.floor(i / 12), m = (i % 12) + 1;
+      return p.d <= D.lastDay(y, m) ? D.make(y, m, p.d) : D.make(y, m, D.lastDay(y, m)) + 1;
+    },
   };
   window.MSDate = D;
 })();

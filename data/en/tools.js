@@ -698,6 +698,101 @@ ${salaryTable(["Annual salary", "Gross monthly", "Deductions", "Take-home"], (a)
       { q: "Does parental leave count as attendance?", a: "Yes. Parental leave, maternity leave and time off for a work injury or illness count as days worked when the attendance rate is calculated." },
     ],
   },
+  "military-discharge": {
+    name: "Korean Military Discharge Calculator",
+    badge: "ETS",
+    desc: "Discharge date, progress, ranks",
+    keywords: "korean military service discharge date calculator army navy air force marine enlistment jeonyeok kpop idol days left",
+    title: "Korean Military Discharge Date Calculator: Days Left and Ranks",
+    lead: "Enter an enlistment date to see the discharge date, days left and progress",
+    metaDesc:
+      "Calculate a Korean military discharge date from the enlistment date and branch. See days left, service progress and estimated promotion dates.",
+    howto: [
+      "Enter the enlistment date, or the call-up date for social service.",
+      "Choose the type of service. If it is not listed, choose <b>Custom</b> and enter the months.",
+      "If service was extended, for example by disciplinary training, enter the <b>extra days</b>.",
+      "The dates are saved in this browser, so the result is ready next time.",
+    ],
+    sections: [
+      {
+        h: "Length of service",
+        html: `<div style="overflow-x:auto"><table class="table"><thead><tr><th>Type</th><th>Length</th></tr></thead><tbody>
+<tr><td>Army, Marine Corps, full-time reserve</td><td>18 months</td></tr>
+<tr><td>Navy</td><td>20 months</td></tr>
+<tr><td>Air Force</td><td>21 months</td></tr>
+<tr><td>Social service</td><td>21 months</td></tr>
+<tr><td>Industrial technical personnel</td><td>34 months (active duty), 23 months (supplementary)</td></tr>
+<tr><td>Technical research personnel</td><td>36 months</td></tr>
+</tbody></table></div>
+<p>The discharge date is <b>one day before</b> the date you get by adding the months. Someone who joins the Army on October 14, 2026 is discharged on April 13, 2028. Basic training is included.</p>`,
+      },
+      {
+        h: "How promotion dates are estimated",
+        html: `<p>The minimum time before promotion is 2 months as a private, 6 as a private first class and 6 as a corporal. Promotions take effect on the first of a month, and months are usually counted from the first of the month after enlistment.</p>
+<p>For enlistment on October 14, 2026, that means private first class on January 1, 2027, corporal on July 1 and sergeant on January 1, 2028.</p>
+<p>Promotion is not automatic: there is a review, and it can come early or late. Someone who enlists on the first of a month may be promoted a month earlier.</p>`,
+      },
+      {
+        h: "When the real date differs",
+        html: `<ul>
+<li>Days of disciplinary training or absence without leave do not count, so discharge is later.</li>
+<li>Using saved leave at the end means leaving the base earlier, but the discharge date stays the same.</li>
+<li>The government can change the length of service. The unit or the Military Manpower Administration confirms the final date.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: "Which option is right for KATUSA?", a: "KATUSA soldiers serve 18 months like the rest of the Army, so choose the first option." },
+      { q: "How is progress calculated?", a: "The enlistment date is day 1. Days served so far are divided by total days. The figure is rounded down so it does not show 100% too early." },
+      { q: "Can I save more than one person?", a: "Only one. For others, find the discharge date here and add it to the <a href=\"/en/calc/dday/\">D-day calculator</a>." },
+    ],
+  },
+  pregnancy: {
+    name: "Pregnancy Week and Due Date Calculator",
+    badge: "Due",
+    desc: "Current week, due date, test dates",
+    keywords: "pregnancy calculator due date weeks pregnant last period ivf embryo transfer gestational age trimester",
+    title: "Pregnancy Week Calculator: Due Date and Test Dates",
+    lead: "Find out how many weeks pregnant you are from your last period or due date",
+    metaDesc:
+      "Calculate pregnancy weeks and a due date from your last period, a due date from your clinic, or an embryo transfer date, with date ranges for common prenatal tests.",
+    howto: [
+      "Choose the date you know: <b>Last period</b>, <b>Due date</b> or <b>Embryo transfer</b>. If your clinic gave you a due date, that is the most accurate option.",
+      "Enter the date. For your last period, use the day it <b>started</b>.",
+      "Change the cycle length if yours is not 28 days.",
+      "Change the reference date to see the week on another day, such as an appointment or trip.",
+    ],
+    sections: [
+      {
+        h: "How weeks and the due date are calculated",
+        html: `<ul>
+<li><b>Last period</b>: the due date is 280 days (40 weeks) after the first day. It moves later for cycles longer than 28 days and earlier for shorter ones.</li>
+<li><b>Embryo transfer</b>: 261 days after transfer for a day-5 embryo, or 263 days for a day-3 embryo.</li>
+<li><b>Due date</b>: the current week is found by counting back 280 days.</li>
+</ul>
+<p>Weeks are counted from the last period, about two weeks before conception. That is why many people are already 4 to 5 weeks along when they find out. In Korea, a month of pregnancy means four weeks.</p>`,
+      },
+      {
+        h: "Why your due date may change",
+        html: `<p>If your cycle is irregular or you ovulated late, the week based on your last period may be off. Clinics measure the baby by ultrasound in early pregnancy to set or correct the due date. If you have a date from your clinic, use the <b>Due date</b> option.</p>
+<p>A due date marks 40 weeks, not the exact day of birth. Many babies are born between 37 weeks and just before 42 weeks.</p>`,
+      },
+      {
+        h: "What to plan for in Korea",
+        html: `<ul>
+<li><b>Tests</b>: the nuchal translucency scan is usually done from 11 weeks to 13 weeks 6 days, the detailed ultrasound at 20 to 24 weeks and the gestational diabetes test at 24 to 28 weeks. Timing varies by clinic and health.</li>
+<li><b>Shorter working hours</b>: employees can ask for up to two fewer hours a day without a pay cut within the first 12 weeks and after 32 weeks.</li>
+<li><b>Maternity leave</b>: 90 days, with at least 45 after the birth. For twins or more, it is 120 days with at least 60 after the birth.</li>
+</ul>
+<p>Contact a doctor right away, whatever the week, if you have bleeding, severe abdominal pain or feel the baby moving less.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Is 12 weeks 3 days the 13th week?", a: "Yes. You have completed 12 weeks and are 3 days into the 13th. Clinics usually say completed weeks, as in \"12 weeks 3 days\"." },
+      { q: "What if I do not remember my last period?", a: "Have the week checked by ultrasound, then enter the date you are given under <b>Due date</b>." },
+      { q: "Are my dates saved?", a: "No. Everything is calculated in your browser and is gone when you close the page." },
+    ],
+  },
   gpa: {
     name: "Korean GPA Converter",
     badge: "GPA",

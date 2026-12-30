@@ -1,0 +1,28 @@
+<section class="box tool" aria-label="전역일 계산기">
+    <div class="fields">
+      <div class="field"><label for="enlist">입대일 (소집일)</label><input id="enlist" type="date" class="input"></div>
+      <div class="field"><label for="type">복무 유형</label><select id="type" class="input">
+        <option value="army">육군·해병대·상근예비역 (18개월)</option>
+        <option value="navy">해군 (20개월)</option>
+        <option value="air">공군 (21개월)</option>
+        <option value="social">사회복무요원 (21개월)</option>
+        <option value="industry">산업기능요원 현역 (34개월)</option>
+        <option value="industry2">산업기능요원 보충역 (23개월)</option>
+        <option value="research">전문연구요원 (36개월)</option>
+        <option value="custom">직접 입력</option>
+      </select></div>
+      <div class="field" id="custom-wrap" hidden><label for="custom">복무 개월 수</label><div class="unit-input"><input id="custom" inputmode="numeric" placeholder="예: 36" autocomplete="off"><span>개월</span></div></div>
+      <div class="field"><label for="extra">늘어난 날 수 (선택)</label><div class="unit-input"><input id="extra" inputmode="numeric" placeholder="없으면 비워 두세요" autocomplete="off"><span>일</span></div></div>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">전역 예정일</div><div class="v" id="v-end">-</div><div class="s" id="s-end">입대일을 입력하세요</div></div>
+      <div class="stat"><div class="k">남은 날</div><div class="v" id="v-left">-</div><div class="s" id="s-left"></div></div>
+      <div class="stat"><div class="k">복무율</div><div class="v" id="v-rate">-</div><div class="s" id="s-rate"></div></div>
+    </div>
+    <div class="meter" id="meter" role="progressbar" aria-label="복무율" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+    <table class="table" style="margin-top:16px" id="table" hidden>
+      <thead><tr><th>일정</th><th>날짜</th><th style="text-align:right">남은 날</th></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+    <p class="note">진급일은 최저복무기간으로 계산한 예상일이에요. 입력한 날짜는 이 브라우저에만 저장돼요.</p>
+  </section>

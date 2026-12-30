@@ -333,3 +333,8 @@ details p{margin:8px 0 0 !important;font-size:15px !important}
 .nm-row:last-child{border-bottom:0}
 .nm-row > b{flex:none;min-width:44px;font-size:18px}
 .nm-row > div{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 진행률 막대 (전역일 · 임신 주수) */
+.meter{height:12px;margin-top:14px;border-radius:999px;background:var(--divider);overflow:hidden}
+.meter i{display:block;width:0;height:100%;border-radius:999px;background:var(--primary)}
+.table tr.now td{background:var(--primary-soft);font-weight:700}

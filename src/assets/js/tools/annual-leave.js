@@ -5,11 +5,7 @@
   let basis = "join";
   const dd = (n) => T(`${N.show(n, 1)}일`, `${N.show(n, 1)} ${n === 1 ? "day" : "days"}`);
 
-  // n개월을 채운 다음 날. 그 달에 같은 날이 없으면(1/31 → 2월) 다음 달 1일
-  function monthsAfter(day, n) {
-    const p = D.parts(day), i = p.y * 12 + p.m - 1 + n, y = Math.floor(i / 12), m = (i % 12) + 1;
-    return p.d <= D.lastDay(y, m) ? D.make(y, m, p.d) : D.make(y, m, D.lastDay(y, m)) + 1;
-  }
+  const { monthsAfter } = D;
   const byYears = (y) => Math.min(25, 15 + Math.floor((y - 1) / 2)); // y: 채운 근속연수
 
   // 발생 내역 [{ day, n, name }] (until 까지, 그 뒤 첫 발생분 하나 포함)
