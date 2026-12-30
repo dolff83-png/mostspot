@@ -8,9 +8,9 @@ module.exports = {
     text: {
       name: "Text",
       full: "Text tools",
-      title: "Text Tools: Character Counter, Case Converter, Whitespace Remover",
+      title: "Text Tools: Character Counter, Special Characters, Korean Names",
       intro:
-        "Check a character limit, clean up line breaks in copied text, or recover Korean typed with the wrong keyboard layout. Your text is processed in your browser and never sent to a server.",
+        "Check a character limit, copy special characters, or write Korean names and amounts for official documents. Your text is processed in your browser and never sent to a server.",
     },
     calc: {
       name: "Calculators",

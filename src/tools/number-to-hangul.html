@@ -1,0 +1,24 @@
+<section class="box tool" aria-label="숫자 한글 금액 변환">
+    <div class="field"><label for="num">금액 (숫자)</label><div class="unit-input"><input id="num" inputmode="numeric" placeholder="예: 1,000,000" autocomplete="off"><span>원</span></div></div>
+    <div class="toolbar" id="quick" role="group" aria-label="금액 더하기">
+      <button type="button" class="btn" data-add="100000000">+1억</button>
+      <button type="button" class="btn" data-add="10000000">+1,000만</button>
+      <button type="button" class="btn" data-add="1000000">+100만</button>
+      <button type="button" class="btn" data-add="100000">+10만</button>
+      <button type="button" class="btn" data-add="10000">+1만</button>
+      <button type="button" class="btn" data-add="0">지우기</button>
+      <label class="check"><input type="checkbox" id="space">만 단위로 띄어쓰기</label>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">계약서·영수증용</div><div class="v copyable" data-copy id="v-doc">-</div></div>
+    </div>
+    <div class="rows" style="margin-top:12px">
+      <div class="row"><span>숫자와 함께</span><span class="copyable" data-copy id="v-both">-</span></div>
+      <div class="row"><span>한글만</span><span class="copyable" data-copy id="v-ko">-</span></div>
+      <div class="row"><span>한자 (갖은자)</span><span class="copyable" data-copy id="v-hanja">-</span></div>
+      <div class="row"><span>읽기 쉽게</span><span class="copyable" data-copy id="v-mix">-</span></div>
+      <div class="row"><span>영어</span><span class="copyable" data-copy id="v-en">-</span></div>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <p class="note">결과를 누르면 복사돼요. 입력한 금액은 저장하지 않아요.</p>
+  </section>

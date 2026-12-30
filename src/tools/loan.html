@@ -1,0 +1,41 @@
+<section class="box tool" aria-label="대출 이자 계산기">
+    <div class="seg" role="group" aria-label="상환 방식" id="method" style="max-width:620px">
+      <button type="button" data-method="annuity" aria-pressed="true">원리금균등</button>
+      <button type="button" data-method="principal" aria-pressed="false">원금균등</button>
+      <button type="button" data-method="bullet" aria-pressed="false">만기일시</button>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="amount">대출 금액</label><div class="unit-input"><input id="amount" inputmode="numeric" placeholder="예: 100,000,000" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="rate">연 이자율</label><div class="unit-input"><input id="rate" inputmode="decimal" placeholder="예: 4.5" autocomplete="off"><span>%</span></div></div>
+      <div class="field"><label for="months">대출 기간 (거치 기간 포함)</label><div class="unit-input"><input id="months" inputmode="numeric" placeholder="예: 120" autocomplete="off"><span>개월</span></div></div>
+      <div class="field" id="grace-wrap"><label for="grace">거치 기간 (이자만 내는 기간)</label><div class="unit-input"><input id="grace" inputmode="numeric" placeholder="없으면 비워 두세요" autocomplete="off"><span>개월</span></div></div>
+    </div>
+    <div class="toolbar" id="quick" role="group" aria-label="대출 기간 고르기">
+      <button type="button" class="btn" data-m="12">1년</button>
+      <button type="button" class="btn" data-m="36">3년</button>
+      <button type="button" class="btn" data-m="60">5년</button>
+      <button type="button" class="btn" data-m="120">10년</button>
+      <button type="button" class="btn" data-m="240">20년</button>
+      <button type="button" class="btn" data-m="360">30년</button>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k" id="k-pay">월 상환금</div><div class="v copyable" data-copy id="v-pay">-</div><div class="s" id="s-pay"></div></div>
+      <div class="stat"><div class="k">총 이자</div><div class="v" id="v-int">-</div><div class="s" id="s-int"></div></div>
+      <div class="stat"><div class="k">총 상환금액</div><div class="v" id="v-sum">-</div><div class="s" id="s-sum"></div></div>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <div id="more" hidden>
+      <h2 style="margin-top:20px">상환 방식 비교</h2>
+      <div style="overflow-x:auto"><table class="table">
+        <thead><tr><th>상환 방식</th><th style="text-align:right">첫 달</th><th style="text-align:right">마지막 달</th><th style="text-align:right">총 이자</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table></div>
+      <h2 style="margin-top:24px">월별 상환표</h2>
+      <div style="overflow-x:auto"><table class="table">
+        <thead><tr><th>회차</th><th style="text-align:right">상환금</th><th style="text-align:right">원금</th><th style="text-align:right">이자</th><th style="text-align:right">남은 원금</th></tr></thead>
+        <tbody id="body"></tbody>
+      </table></div>
+      <div class="toolbar"><button type="button" class="btn" id="all">전체 보기</button></div>
+    </div>
+    <p class="note">금리가 끝까지 같다고 가정한 예상 금액이에요. 입력한 내용은 저장하지 않아요.</p>
+  </section>

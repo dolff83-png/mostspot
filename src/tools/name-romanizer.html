@@ -1,0 +1,20 @@
+<section class="box tool" aria-label="영문 이름 변환기">
+    <div class="fields" style="align-items:end">
+      <div class="field"><label for="name">한글 이름</label><input id="name" class="input" placeholder="예: 홍길동" autocomplete="off" spellcheck="false" maxlength="20"></div>
+      <div class="field"><span class="label">성</span><label class="check" style="height:48px"><input type="checkbox" id="double">성이 두 글자예요</label></div>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">여권 표기 (붙여쓰기)</div><div class="v copyable" data-copy id="v-pass">-</div><div class="s" id="s-pass"></div></div>
+    </div>
+    <div class="rows" style="margin-top:12px">
+      <div class="row"><span>붙임표를 넣은 표기</span><span class="copyable" data-copy id="v-hyphen">-</span></div>
+      <div class="row"><span>이름을 먼저 쓰는 표기</span><span class="copyable" data-copy id="v-west">-</span></div>
+      <div class="row"><span>로마자 표기법 그대로</span><span class="copyable" data-copy id="v-std">-</span></div>
+    </div>
+    <div id="picks" hidden>
+      <h2 style="margin-top:20px">글자별 표기 고르기</h2>
+      <div id="rows"></div>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <p class="note">결과를 누르면 복사돼요. 입력한 이름은 저장하거나 전송하지 않아요.</p>
+  </section>

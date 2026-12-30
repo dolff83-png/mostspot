@@ -164,6 +164,156 @@ module.exports = {
       { q: "Is my text saved?", a: "No. The conversion happens in your browser." },
     ],
   },
+  "special-characters": {
+    name: "Special Characters",
+    badge: "★",
+    desc: "Press any symbol to copy it",
+    keywords: "special characters symbols copy paste star heart arrow check mark circled numbers roman numerals units math currency",
+    title: "Special Characters to Copy and Paste: Stars, Hearts, Arrows",
+    lead: "Press a symbol to copy it",
+    metaDesc:
+      "Copy special characters with one press: stars, hearts, arrows, check marks, circled numbers, Roman numerals, units, math and currency symbols, sorted by type.",
+    howto: [
+      "Choose a type to narrow the list, or <b>All</b> to see everything.",
+      "Press a character to copy it, then paste it where you need it.",
+      "To use several, keep pressing. They collect in the box at the top, and <b>Copy all</b> copies them together. You can also type in the box.",
+      "Your last 20 characters are saved in this browser and shown first next time.",
+    ],
+    sections: [
+      {
+        h: "Typing symbols from the keyboard",
+        html: `<ul>
+<li><b>Windows</b>: press the Windows key + period (.) to open the emoji and symbol panel.</li>
+<li><b>Windows with a Korean keyboard</b>: type a single consonant and press the Hanja key. ㅁ lists shapes and arrows, ㄹ units, ㅇ circled letters and numbers, and ㅈ Roman numerals.</li>
+<li><b>Mac</b>: press Control + Command + Space.</li>
+<li><b>Phones</b>: hold down some keys on the symbol keyboard to see related characters.</li>
+</ul>`,
+      },
+      {
+        h: "When a character looks different or shows as a box",
+        html: `<p>These are text characters, not images, so their look depends on the reader's device and font. Some, such as ♥ and ☀, may appear as color emoji on phones.</p>
+<p>A box (□) or question mark means the font does not have that character. In documents many people will open, common ones such as ● ■ → ① are safer.</p>`,
+      },
+      {
+        h: "Where to be careful",
+        html: `<ul>
+<li><b>File names</b>: Windows does not allow \\ / : * ? " &lt; &gt; |</li>
+<li><b>User names and passwords</b>: each service allows different characters. A password with symbols you cannot type may lock you out on another device.</li>
+<li><b>Online forms</b>: check the preview, because some characters may not display or may count differently.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: "Where is the square meter sign (㎡)?", a: "Under <b>Units</b>, with ㎥, ㎝ and ℃. For just a small 2, use ² under <b>Superscript and subscript</b>." },
+      { q: "Can I use these commercially?", a: "They are characters in Unicode, the worldwide text standard, so you do not need permission to use them. The design belongs to the font, so check the font's license for logos and print." },
+      { q: "Will my recent characters appear on other devices?", a: "No. They are saved only in this browser and disappear if you clear its site data." },
+    ],
+  },
+  "name-romanizer": {
+    name: "Korean Name Romanizer",
+    badge: "NAME",
+    desc: "Hangul names to passport spelling",
+    keywords: "korean name romanization hangul to english name converter passport spelling surname kim lee park revised romanization",
+    title: "Korean Name Romanizer: Hangul to Passport Spelling",
+    lead: "Convert a Korean name in Hangul to the letters used in passports",
+    metaDesc:
+      "Convert a Korean name from Hangul to the Roman letters used in Korean passports. Compare common surname spellings with the official romanization and choose each syllable.",
+    howto: [
+      "Enter the name in Hangul, family name first. Most two-syllable surnames are detected. If not, turn on <b>Two-syllable surname</b>.",
+      "The top result is written as in a passport. The surname uses the most common spelling and the given name follows the official system.",
+      "Under <b>Choose a spelling for each syllable</b>, press another spelling to change the result.",
+      "Press a result to copy it.",
+    ],
+    sections: [
+      {
+        h: "How names are written in Korean passports",
+        html: `<ul>
+<li>The Hangul name in the family register is written <b>syllable by syllable</b> by sound, following the official romanization. For example, 김빛나 is KIM BITNA.</li>
+<li>The given name is normally <b>written as one word</b> (GILDONG). A hyphen (GIL-DONG) or a space is also allowed.</li>
+<li>If the Korean name sounds the same as a foreign name, the foreign spelling can be used, such as KIM ESTHER for 김에스더.</li>
+</ul>
+<p>With a space, the second syllable may be mistaken for a middle name abroad, so one word is safer.</p>`,
+      },
+      {
+        h: "It is hard to change later",
+        html: `<p>A new passport must keep the spelling of the old one unless there is a reason allowed by law. Before the first application, check:</p>
+<ul>
+<li>that family members spell the surname the same way</li>
+<li>that it matches existing foreign documents, language test results and bank cards</li>
+<li>that flight tickets use exactly the same spelling as the passport</li>
+</ul>`,
+      },
+      {
+        h: "Surnames often differ from the official system",
+        html: `<p>By the official system, 김 is Gim, 이 is I and 박 is Bak, but most passports use other spellings. Some surnames have several common ones.</p>
+<div style="overflow-x:auto"><table class="table"><thead><tr><th>Surname</th><th>Common</th><th>Official system</th></tr></thead><tbody>
+<tr><td>김</td><td>KIM</td><td>GIM</td></tr>
+<tr><td>이</td><td>LEE</td><td>I</td></tr>
+<tr><td>박</td><td>PARK</td><td>BAK</td></tr>
+<tr><td>최</td><td>CHOI</td><td>CHOE</td></tr>
+<tr><td>정</td><td>JUNG, JEONG</td><td>JEONG</td></tr>
+<tr><td>조</td><td>CHO, JO</td><td>JO</td></tr>
+<tr><td>윤</td><td>YOON, YUN</td><td>YUN</td></tr>
+<tr><td>유</td><td>YOO, YU, YOU</td><td>YU</td></tr>
+<tr><td>임</td><td>LIM, IM</td><td>IM</td></tr>
+</tbody></table></div>`,
+      },
+    ],
+    faq: [
+      { q: "Can I use this result for a passport?", a: "Use it as a reference. The office that accepts the application confirms the final spelling. See the <a href=\"https://www.passport.go.kr/home/kor/contents.do?menuPos=37\" target=\"_blank\" rel=\"noopener\">Ministry of Foreign Affairs passport site</a> (in Korean) for the rules." },
+      { q: "Why does the spelling differ from the pronunciation?", a: "Sound changes between the syllables of a name are not written. 빛나 is pronounced [binna] but spelled BITNA." },
+      { q: "Which part is the first name?", a: "Koreans write the family name first. For 홍길동, the first (given) name is GILDONG and the last name (surname) is HONG." },
+    ],
+  },
+  "number-to-hangul": {
+    name: "Number to Korean Amount",
+    badge: "₩ 일",
+    desc: "1,000,000 → 일금 일백만원정",
+    keywords: "number to korean hangul amount in words won contract receipt hanja numerals korean money converter",
+    title: "Number to Korean Words: Won Amounts for Contracts and Receipts",
+    lead: "Turn a number into the Korean wording used on contracts and receipts",
+    metaDesc:
+      "Write won amounts in Korean words for contracts and receipts, such as 일금 일백만원정 for 1,000,000. Also gives Hanja, mixed and English versions to copy.",
+    howto: [
+      "Enter the amount in won. Commas are added for you.",
+      "You can also add amounts with buttons such as <b>+1M</b>.",
+      "Press the format you need to copy it.",
+      "Turn on <b>Space every four digits</b> to make the Korean easier to read.",
+    ],
+    sections: [
+      {
+        h: "Why Korean contracts spell out amounts",
+        html: `<p>Digits are easy to alter, so contracts, loan notes and receipts in Korea give the amount in words as well.</p>
+<ul>
+<li><b>일금</b> (<i>ilgeum</i>, "the sum of") goes before the amount and <b>원정</b> (<i>wonjeong</i>, "won exactly") after it, so nothing can be added at either end.</li>
+<li>The words are written <b>without spaces</b>, so nothing can be inserted.</li>
+<li>One million is written <b>일백만</b>, with 일 (one) in front, instead of the everyday 백만.</li>
+</ul>
+<p>Compare the words with the digits once more before you sign.</p>`,
+      },
+      {
+        h: "Common amounts",
+        html: `<div style="overflow-x:auto"><table class="table"><thead><tr><th>Number</th><th>Korean</th><th>Hanja</th></tr></thead><tbody>
+<tr><td>₩100,000</td><td>일금 일십만원정</td><td>金 壹拾萬원整</td></tr>
+<tr><td>₩500,000</td><td>일금 오십만원정</td><td>金 五拾萬원整</td></tr>
+<tr><td>₩1,000,000</td><td>일금 일백만원정</td><td>金 壹百萬원整</td></tr>
+<tr><td>₩5,500,000</td><td>일금 오백오십만원정</td><td>金 五百五拾萬원整</td></tr>
+<tr><td>₩10,000,000</td><td>일금 일천만원정</td><td>金 壹千萬원整</td></tr>
+<tr><td>₩100,000,000</td><td>일금 일억원정</td><td>金 壹億원整</td></tr>
+</tbody></table></div>`,
+      },
+      {
+        h: "Reading Korean numbers",
+        html: `<p>Korean groups large numbers by four digits, not three: 만 is 10,000, 억 is 100 million and 조 is one trillion. So 12,345,678 is read as 1,234만 5,678. The <b>Easy to read</b> format shows this grouping.</p>
+<p>In the Hanja version, 壹, 貳, 參 and 拾 replace the simple characters for 1, 2, 3 and 10, which are easy to alter.</p>`,
+      },
+    ],
+    faq: [
+      { q: "What is the difference between 원 and 원정?", a: "정 means that nothing follows the amount. 원 is enough in ordinary text, and 원정 is common on contracts and receipts." },
+      { q: "Can I use it on a gift envelope?", a: "Yes. For weddings and funerals, people write the amount inside the envelope, such as 금 오만원정 for 50,000 won. Many now use digits only." },
+      { q: "How large can the number be?", a: "Up to 20 digits. Decimals and negative numbers are not supported." },
+    ],
+  },
   age: {
     name: "Korean Age Calculator",
     badge: "Age",
@@ -546,6 +696,156 @@ ${salaryTable(["Annual salary", "Gross monthly", "Deductions", "Take-home"], (a)
       { q: "How is unused leave paid?", a: "Usually as ordinary daily wage × days left. For a 40-hour week, the ordinary daily wage is the monthly ordinary wage ÷ 209 × 8. Company rules may use the average wage instead." },
       { q: "Is all unused leave paid out?", a: "In principle, yes. But if the employer followed the legal procedure to urge you to use your leave and you did not, it does not have to pay." },
       { q: "Does parental leave count as attendance?", a: "Yes. Parental leave, maternity leave and time off for a work injury or illness count as days worked when the attendance rate is calculated." },
+    ],
+  },
+  gpa: {
+    name: "Korean GPA Converter",
+    badge: "GPA",
+    desc: "4.5 ↔ 4.3 ↔ 4.0 ↔ 100 points",
+    keywords: "gpa converter korea 4.5 scale 4.3 scale 4.0 scale percentage convert korean gpa university transcript",
+    title: "Korean GPA Converter: 4.5, 4.3 and 4.0 Scales to 100 Points",
+    lead: "Convert a GPA between Korean scales, the 4.0 scale and 100 points",
+    metaDesc:
+      "Convert a Korean GPA between the 4.5, 4.3 and 4.0 scales and a 100-point score. Compare the simple ratio method with matching by letter grade.",
+    howto: [
+      "Check your transcript and choose the maximum of your GPA scale.",
+      "Enter your average GPA to see it on the other scales.",
+      "Choose <b>By ratio</b> or <b>By grade</b> to match the instructions you were given. If there are none, see the notes below.",
+      "Press a score to copy it.",
+    ],
+    sections: [
+      {
+        h: "By ratio or by grade",
+        html: `<ul>
+<li><b>By ratio</b>: your GPA ÷ its maximum × the new maximum. It is simple and common on Korean job applications.</li>
+<li><b>By grade</b>: A0 is matched with A0, B+ with B+ and so on. For 100 points, a GPA on the 4.5 scale is multiplied by 10 and 55 is added (4.5 → 100, 4.0 → 95). Some Korean universities use tables like this.</li>
+</ul>
+<p>The two methods give different results for a GPA on the 4.5 scale:</p>
+<div style="overflow-x:auto"><table class="table"><thead><tr><th>4.5 scale</th><th style="text-align:right">4.3 (ratio)</th><th style="text-align:right">4.3 (grade)</th><th style="text-align:right">100 (ratio)</th><th style="text-align:right">100 (grade)</th></tr></thead><tbody>
+<tr><td>4.3</td><td class="num">4.11</td><td class="num">4.18</td><td class="num">95.56</td><td class="num">98</td></tr>
+<tr><td>4.0</td><td class="num">3.82</td><td class="num">4.00</td><td class="num">88.89</td><td class="num">95</td></tr>
+<tr><td>3.8</td><td class="num">3.63</td><td class="num">3.72</td><td class="num">84.44</td><td class="num">93</td></tr>
+<tr><td>3.5</td><td class="num">3.34</td><td class="num">3.30</td><td class="num">77.78</td><td class="num">90</td></tr>
+<tr><td>3.0</td><td class="num">2.87</td><td class="num">3.00</td><td class="num">66.67</td><td class="num">85</td></tr>
+</tbody></table></div>`,
+      },
+      {
+        h: "Which score should I use?",
+        html: `<p>No single official conversion is shared by all Korean universities and employers. Check in this order:</p>
+<ol>
+<li><b>Instructions from the school or employer</b>: if they give a method, follow it.</li>
+<li><b>A field for the scale</b>: if you can choose the maximum, enter the GPA and scale on your transcript without converting.</li>
+<li><b>Your university's own conversion</b>: use the percentage on your transcript or your university's table if there is one.</li>
+<li>If none of these apply, use the ratio method and ask the recruiter if you are unsure.</li>
+</ol>
+<p>Your GPA may be checked against your transcript later, so use a score you can explain.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Is a 100-point score the same as a percentile?", a: "No. The 100-point score is your GPA on a different scale, while a percentile shows your position among all students. Korean forms sometimes use the word for percentile to mean the converted score, so check the instructions." },
+      { q: "Can I round my GPA?", a: "Follow the instructions you were given. This converter rounds to two decimal places." },
+      { q: "Can I use this for a university abroad?", a: "Only as a reference. Many universities ask for your original GPA and scale, convert grades course by course, or require an evaluation from a service such as WES." },
+    ],
+  },
+  loan: {
+    name: "Loan Interest Calculator",
+    badge: "Loan",
+    desc: "Payments, total interest, schedule",
+    keywords: "loan calculator interest monthly payment mortgage amortization schedule equal principal interest only korea",
+    title: "Loan Calculator: Monthly Payment, Total Interest and Schedule",
+    lead: "Enter an amount, interest rate and term to see your payments and total interest",
+    metaDesc:
+      "Calculate monthly loan payments and total interest. Compare equal payments, equal principal and interest-only loans, add an interest-only period and view the schedule.",
+    howto: [
+      "Choose a repayment type. If you have not decided, pick any: all three are compared below the result.",
+      "Enter the loan amount in won, the yearly interest rate and the term in months, or use a term button.",
+      "If you pay only interest at first, enter that <b>interest-only period</b>. It counts as part of the term.",
+      "Check the <b>payment schedule</b> for the principal, interest and balance each month.",
+    ],
+    sections: [
+      {
+        h: "Three ways to repay",
+        html: `<ul>
+<li><b>Equal payments</b>: you pay the same amount every month. Interest makes up more of it at first, principal more of it later.</li>
+<li><b>Equal principal</b>: you repay the same principal each month plus interest. Payments start higher and fall, and total interest is the lowest.</li>
+<li><b>Interest only</b>: you pay interest each month and all the principal at the end. Monthly payments are low, but total interest is the highest.</li>
+</ul>
+<p>For 100 million won at 4% a year over 10 years (120 months):</p>
+<div style="overflow-x:auto"><table class="table"><thead><tr><th>Repayment</th><th style="text-align:right">First month</th><th style="text-align:right">Total interest</th></tr></thead><tbody>
+<tr><td>Equal payments</td><td class="num">about ₩1.01M</td><td class="num">about ₩21.49M</td></tr>
+<tr><td>Equal principal</td><td class="num">about ₩1.17M</td><td class="num">about ₩20.17M</td></tr>
+<tr><td>Interest only</td><td class="num">about ₩0.33M</td><td class="num">about ₩40.00M</td></tr>
+</tbody></table></div>`,
+      },
+      {
+        h: "Formulas",
+        html: `<ul>
+<li><b>Monthly interest</b> = balance × yearly rate ÷ 12</li>
+<li><b>Equal payment</b> = loan × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)<br>r is the monthly rate (yearly rate ÷ 12) and n is the number of months in which you repay principal.</li>
+<li><b>Equal principal per month</b> = loan ÷ n</li>
+</ul>
+<p>Fractions of a won in the interest are dropped, and the last payment clears the balance. Banks may charge interest by the actual number of days, so amounts can differ slightly.</p>`,
+      },
+      {
+        h: "What else to compare",
+        html: `<ul>
+<li><b>Rate type</b>: with a variable rate, your payment changes. Try a rate 1 to 2 percentage points higher to see what you would pay if rates rise.</li>
+<li><b>Early repayment fee</b>: a charge for paying the loan off early. In Korea it usually ends three years after you borrow.</li>
+<li><b>Other costs</b>: stamp duty, guarantee fees and similar costs are not included.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: "Does an interest-only period cost more?", a: "Yes. The principal does not go down during that time, so total interest rises. Payments afterward are also higher because the principal is repaid over fewer months." },
+      { q: "Which type is best at the same rate?", a: "Equal principal has the lowest total interest. Its first payments are the highest, so check that you can afford them." },
+      { q: "Which one fits a jeonse loan?", a: "Choose interest only if you pay interest monthly and repay the principal at the end. Some jeonse loans repay principal over time, so check your contract." },
+    ],
+  },
+  savings: {
+    name: "Savings and Deposit Interest Calculator",
+    badge: "Save",
+    desc: "Interest after tax and final amount",
+    keywords: "savings calculator korea installment savings jeokgeum deposit yegeum interest simple compound tax 15.4% maturity",
+    title: "Korean Savings Calculator: Interest After Tax at Maturity",
+    lead: "See the interest after tax and the amount you receive at maturity",
+    metaDesc:
+      "Calculate what a Korean installment savings account or time deposit pays at maturity, with simple or monthly compound interest and 15.4% tax or tax-free options.",
+    howto: [
+      "Choose <b>Installment savings</b> if you pay in every month, or <b>Time deposit</b> if you put in one amount.",
+      "Enter the amount in won, the yearly interest rate and the term in months. Add any bonus rate you will get.",
+      "Choose how interest is calculated. Most Korean products use simple interest unless they say monthly compound.",
+      "Change the tax option if the product is tax-free or has a different rate.",
+    ],
+    sections: [
+      {
+        h: "Why installment savings pay less than you expect",
+        html: `<p>The yearly rate applies to money kept for <b>a full year</b>. Your first deposit earns 12 months of interest, but your last earns only one.</p>
+<p>Compare 500,000 won a month for 12 months with 6 million won deposited at the start, both at 4% simple interest:</p>
+<div style="overflow-x:auto"><table class="table"><thead><tr><th>Product</th><th style="text-align:right">Before tax</th><th style="text-align:right">After tax</th></tr></thead><tbody>
+<tr><td>Installment savings</td><td class="num">₩130,000</td><td class="num">₩109,980</td></tr>
+<tr><td>Time deposit</td><td class="num">₩240,000</td><td class="num">₩203,040</td></tr>
+</tbody></table></div>
+<p>A one-year installment account earns a little over half the interest of a deposit at the same rate. If you already have the money, a deposit can be better even when its rate looks lower.</p>`,
+      },
+      {
+        h: "Formulas",
+        html: `<ul>
+<li><b>Installment, simple</b>: monthly deposit × yearly rate ÷ 12 × n(n + 1) ÷ 2, where n is the number of months</li>
+<li><b>Deposit, simple</b>: amount × yearly rate × months ÷ 12</li>
+<li><b>Monthly compound</b>: each month's interest is added to the balance before the next month's is calculated.</li>
+</ul>
+<p>Over a short term the difference is small. For 6 million won at 4% for one year, it is about 4,400 won before tax.</p>`,
+      },
+      {
+        h: "Tax on interest",
+        html: `<p>Banks in Korea withhold <b>15.4%</b> of the interest: 14% income tax and 1.4% local income tax. The principal is not taxed.</p>
+<p>Tax-free savings for eligible people and deposits at mutual finance cooperatives have different rates. Conditions can change, so check with the institution and enter the rate under <b>Custom</b>. If your interest and dividends total more than 20 million won a year, comprehensive taxation may apply. Non-residents may be taxed at a different rate.</p>`,
+      },
+    ],
+    faq: [
+      { q: "What if I close the account early?", a: "A much lower early-termination rate applies. It depends on the product and how long you kept it, so check the terms." },
+      { q: "Should I include bonus rates?", a: "Add them if you are sure you will meet every condition. Otherwise, start with the base rate." },
+      { q: "Why is the bank's figure slightly different?", a: "Banks often count the exact days from each deposit to maturity. This calculator works in whole months." },
     ],
   },
   "image-compress": {

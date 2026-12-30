@@ -1,0 +1,27 @@
+<section class="box tool" aria-label="학점 변환기">
+    <div class="fields" style="align-items:end">
+      <div class="field"><span class="label">내 학점의 만점</span>
+        <div class="seg" role="group" aria-label="내 학점의 만점" id="scale" style="margin:0">
+          <button type="button" data-scale="4.5" aria-pressed="true">4.5</button>
+          <button type="button" data-scale="4.3" aria-pressed="false">4.3</button>
+          <button type="button" data-scale="4" aria-pressed="false">4.0</button>
+          <button type="button" data-scale="100" aria-pressed="false">100</button>
+        </div>
+      </div>
+      <div class="field"><label for="gpa">내 학점</label><input id="gpa" class="input" inputmode="decimal" placeholder="예: 3.8" autocomplete="off"></div>
+      <div class="field"><span class="label">변환 방식</span>
+        <div class="seg" role="group" aria-label="변환 방식" id="method" style="margin:0">
+          <button type="button" data-method="ratio" aria-pressed="true">비율 기준</button>
+          <button type="button" data-method="grade" aria-pressed="false">등급 기준</button>
+        </div>
+      </div>
+    </div>
+    <div class="stats" style="margin-top:16px" id="out" aria-live="polite">
+      <div class="stat"><div class="k">4.5 만점</div><div class="v copyable" data-copy id="v-45">-</div></div>
+      <div class="stat"><div class="k">4.3 만점</div><div class="v copyable" data-copy id="v-43">-</div></div>
+      <div class="stat"><div class="k">4.0 만점</div><div class="v copyable" data-copy id="v-40">-</div></div>
+      <div class="stat"><div class="k">100점 만점</div><div class="v copyable" data-copy id="v-100">-</div></div>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <p class="note">숫자를 누르면 복사돼요. 소수 셋째 자리에서 반올림해요.</p>
+  </section>

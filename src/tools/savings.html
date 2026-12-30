@@ -1,0 +1,38 @@
+<section class="box tool" aria-label="적금·예금 이자 계산기">
+    <div class="seg" role="tablist" aria-label="상품 종류" id="tabs" style="max-width:520px">
+      <button type="button" role="tab" data-tab="monthly" aria-selected="true">적금 (매달 넣기)</button>
+      <button type="button" role="tab" data-tab="lump" aria-selected="false">예금 (한 번에 넣기)</button>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="amount" id="amount-label">매달 넣는 금액</label><div class="unit-input"><input id="amount" inputmode="numeric" placeholder="예: 500,000" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="rate">연 이자율 (세전)</label><div class="unit-input"><input id="rate" inputmode="decimal" placeholder="예: 4" autocomplete="off"><span>%</span></div></div>
+      <div class="field"><label for="months">기간</label><div class="unit-input"><input id="months" inputmode="numeric" value="12" autocomplete="off"><span>개월</span></div></div>
+    </div>
+    <div class="fields" style="margin-top:14px;align-items:end">
+      <div class="field"><span class="label">이자 계산 방식</span>
+        <div class="seg" role="group" aria-label="이자 계산 방식" id="kind" style="margin:0">
+          <button type="button" data-kind="simple" aria-pressed="true">단리</button>
+          <button type="button" data-kind="compound" aria-pressed="false">월복리</button>
+        </div>
+      </div>
+      <div class="field"><span class="label">이자에 붙는 세금</span>
+        <div class="seg" role="group" aria-label="이자에 붙는 세금" id="tax" style="margin:0">
+          <button type="button" data-tax="normal" aria-pressed="true">일반 15.4%</button>
+          <button type="button" data-tax="free" aria-pressed="false">비과세</button>
+          <button type="button" data-tax="custom" aria-pressed="false">직접 입력</button>
+        </div>
+      </div>
+      <div class="field" id="custom-wrap" style="display:none"><label for="custom">세율</label><div class="unit-input"><input id="custom" inputmode="decimal" placeholder="예: 9.5" autocomplete="off"><span>%</span></div></div>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">만기에 받는 금액 (세후)</div><div class="v copyable" data-copy id="v-total">-</div><div class="s" id="s-total"></div></div>
+      <div class="stat"><div class="k">세후 이자</div><div class="v" id="v-net">-</div><div class="s" id="s-net"></div></div>
+    </div>
+    <div class="rows" style="margin-top:12px">
+      <div class="row"><span>넣은 원금</span><span id="r-principal">-</span></div>
+      <div class="row"><span>세전 이자</span><span id="r-interest">-</span></div>
+      <div class="row"><span>이자 세금</span><span id="r-tax">-</span></div>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <p class="note">매달 같은 날 넣는다고 가정한 예상 금액이에요. 은행은 날짜 수로 계산해 조금 다를 수 있어요.</p>
+  </section>
