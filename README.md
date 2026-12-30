@@ -30,6 +30,8 @@ src/
 build.js           사이트 생성기
 ```
 
+급여 요율: 해마다 `src/assets/js/pay-util.js`의 `YEARS`·`MIN_WAGE`와 화면·설명 글의 연도를 고치고, 간이세액표가 개정되면 `src/assets/js/tax-table.js`를 바꿉니다. 국민연금 상·하한은 7월에도 바뀝니다.
+
 주소 규칙: `/카테고리/slug/` (예: `/text/char-count/`)
 
 ## 도구 추가하기

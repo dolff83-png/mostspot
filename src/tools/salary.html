@@ -1,0 +1,44 @@
+<section class="box tool" aria-label="연봉 실수령액 계산기">
+    <div class="fields" style="align-items:end">
+      <div class="field"><span class="label">입력 금액</span>
+        <div class="seg" role="group" aria-label="입력 금액 종류" id="mode" style="margin:0">
+          <button type="button" data-mode="year" aria-pressed="true">연봉</button>
+          <button type="button" data-mode="month" aria-pressed="false">월급</button>
+        </div>
+      </div>
+      <div class="field"><span class="label">적용 요율</span>
+        <div class="seg" role="group" aria-label="적용 연도" id="year" style="margin:0">
+          <button type="button" data-year="2027" aria-pressed="true">2027년</button>
+          <button type="button" data-year="2026" aria-pressed="false">2026년</button>
+        </div>
+      </div>
+    </div>
+    <div class="fields" style="margin-top:14px">
+      <div class="field"><label for="amount" id="amount-label">연봉 (세전)</label><div class="unit-input"><input id="amount" inputmode="numeric" placeholder="예: 40,000,000" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="free">월 비과세액 (식대 등)</label><div class="unit-input"><input id="free" inputmode="numeric" value="200,000" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="family">부양가족 수 (본인 포함)</label><select id="family" class="input"></select></div>
+      <div class="field"><label for="kids">그중 8~20세 자녀 수</label><select id="kids" class="input"></select></div>
+    </div>
+    <div class="toolbar" id="quick" role="group" aria-label="금액 더하기">
+      <button type="button" class="btn" data-add="10000000">+1,000만</button>
+      <button type="button" class="btn" data-add="1000000">+100만</button>
+      <button type="button" class="btn" data-add="100000">+10만</button>
+      <button type="button" class="btn" data-add="0">지우기</button>
+      <label class="check" id="sev-wrap"><input type="checkbox" id="sev">연봉에 퇴직금 포함 (13으로 나눔)</label>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">월 예상 실수령액</div><div class="v copyable" data-copy id="v-net">-</div><div class="s" id="w-net"></div></div>
+      <div class="stat"><div class="k">월 공제 합계</div><div class="v" id="v-total">-</div><div class="s" id="w-total"></div></div>
+      <div class="stat"><div class="k">연 예상 실수령액</div><div class="v" id="v-year">-</div><div class="s" id="w-year"></div></div>
+    </div>
+    <div class="rows" style="margin-top:12px">
+      <div class="row"><span>세전 월급</span><span id="r-gross">-</span></div>
+      <div class="row"><span>국민연금</span><span id="r-pension">-</span></div>
+      <div class="row"><span>건강보험</span><span id="r-health">-</span></div>
+      <div class="row"><span>장기요양보험</span><span id="r-care">-</span></div>
+      <div class="row"><span>고용보험</span><span id="r-employ">-</span></div>
+      <div class="row"><span>소득세 (간이세액 100%)</span><span id="r-tax">-</span></div>
+      <div class="row"><span>지방소득세</span><span id="r-local">-</span></div>
+    </div>
+    <p class="note">입력한 금액은 저장하거나 전송하지 않아요. 연말정산 전 기준의 예상 금액이에요.</p>
+  </section>

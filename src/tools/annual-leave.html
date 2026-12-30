@@ -1,0 +1,28 @@
+<section class="box tool" aria-label="연차 계산기">
+    <div class="seg" role="group" aria-label="연차 부여 기준" id="basis" style="max-width:520px">
+      <button type="button" data-basis="join" aria-pressed="true">입사일 기준</button>
+      <button type="button" data-basis="fiscal" aria-pressed="false">회계연도 기준 (1월 1일)</button>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="join">입사일</label><input id="join" type="date" class="input"></div>
+      <div class="field"><label for="asof">기준일</label><input id="asof" type="date" class="input"></div>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">가장 최근에 생긴 연차</div><div class="v" id="v-now">-</div><div class="s" id="s-now">입사일을 입력하세요</div></div>
+      <div class="stat"><div class="k">입사 후 누적 발생</div><div class="v" id="v-sum">-</div><div class="s" id="s-sum"></div></div>
+      <div class="stat"><div class="k">다음 연차 발생</div><div class="v" id="v-next">-</div><div class="s" id="s-next"></div></div>
+    </div>
+    <table class="table" style="margin-top:12px" id="table" hidden>
+      <thead><tr><th>발생일</th><th>구분</th><th style="text-align:right">일수</th></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+    <h2 style="margin-top:24px">미사용 연차수당</h2>
+    <div class="fields">
+      <div class="field"><label for="ordinary">월 통상임금 (세전)</label><div class="unit-input"><input id="ordinary" inputmode="numeric" placeholder="예: 3,000,000" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="left">남은 연차</label><div class="unit-input"><input id="left" inputmode="decimal" placeholder="예: 5" autocomplete="off"><span>일</span></div></div>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">예상 연차수당 (세전)</div><div class="v copyable" data-copy id="v-pay">-</div><div class="s" id="s-pay"></div></div>
+    </div>
+    <p class="note">개근과 출근율 80% 이상을 가정한 결과예요. 연차수당은 주 40시간(월 209시간, 하루 8시간) 근무 기준이에요.</p>
+  </section>

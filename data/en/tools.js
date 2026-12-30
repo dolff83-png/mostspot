@@ -3,6 +3,8 @@
  * (cat, pop, updated, related, scripts 는 한국어 데이터의 값을 그대로 씀)
  * 새 도구를 추가하면 여기에도 같은 slug 를 넣어야 빌드가 됩니다. 도구 화면 문구는 ui.js 에 있습니다.
  */
+const salaryTable = require("../salary-table.js");
+
 module.exports = {
   "char-count": {
     name: "Character Counter",
@@ -363,6 +365,187 @@ module.exports = {
     faq: [
       { q: "Can I just subtract 10% from the VAT-inclusive price?", a: "No. ₩110,000 minus 10% is ₩99,000, but the real supply value is 110,000 ÷ 1.1 = ₩100,000. Always divide by 1.1." },
       { q: "What about VAT-exempt items?", a: "Exempt items, such as unprocessed farm, livestock and fishery products, have no VAT, so you do not need this calculator for them." },
+    ],
+  },
+  salary: {
+    name: "Korean Take-Home Pay Calculator",
+    badge: "Pay",
+    desc: "Net pay after insurance and tax",
+    keywords: "korea salary calculator take home pay net pay after tax income tax national pension health insurance annual salary 2027",
+    title: "Korean Salary Calculator 2027: Take-Home Pay After Tax",
+    lead: "Enter an annual salary or monthly pay to see what you receive after insurance and tax",
+    metaDesc:
+      "Estimate monthly take-home pay in Korea with 2027 rates for national pension, health and employment insurance, and income tax. Includes a net pay table by salary.",
+    howto: [
+      "Choose <b>Annual</b> or <b>Monthly</b> and enter the amount before tax.",
+      "Enter tax-free pay, such as a meal allowance, in <b>Monthly tax-free pay</b>. It starts at 200,000 won. Change it to 0 if you have none.",
+      "Choose the number of dependents including yourself, and how many of them are children aged 8 to 20.",
+      "If your contract salary includes severance pay, turn on <b>Salary includes severance</b>. The salary is then divided by 13 instead of 12.",
+    ],
+    sections: [
+      {
+        h: "Monthly take-home pay by salary, 2027",
+        html: `<p>Estimates in won, for 200,000 won of tax-free pay a month and one dependent (yourself).</p>
+${salaryTable(["Annual salary", "Gross monthly", "Deductions", "Take-home"], (a) => `₩${(a / 1000000).toLocaleString("en-US")}M`)}`,
+      },
+      {
+        h: "What is deducted (employee share, 2027)",
+        html: `<ul>
+<li><b>National pension, 5%</b>: up from 4.75% in 2026. It applies to monthly income up to 6.59 million won (through June 2027), so the contribution stops rising above that.</li>
+<li><b>Health insurance, 3.595%</b>: unchanged from 2026.</li>
+<li><b>Long-term care insurance</b>: 13.90% of the health insurance premium, up from 13.14%.</li>
+<li><b>Employment insurance, 1.0%</b>: up from 0.9%, as approved by the Cabinet on December 29, 2026.</li>
+<li><b>Income tax</b>: 100% of the amount in the National Tax Service's simplified withholding table (revised February 27, 2026).</li>
+<li><b>Local income tax</b>: 10% of the income tax.</li>
+</ul>
+<p>Insurance and tax are charged on pay after the tax-free amount is taken out.</p>`,
+      },
+      {
+        h: "Why your payslip may differ",
+        html: `<ul>
+<li>Pension and health insurance are based on the income your employer reported, which may not match this month's pay.</li>
+<li>You can choose to have 80%, 100% or 120% of the table amount withheld. This calculator uses 100%.</li>
+<li>Monthly income tax is a prepayment. It is settled in the year-end tax adjustment.</li>
+<li>The 19% flat tax option for foreign workers, social security agreements, tax reductions and bonuses are not included.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: "Do I count myself as a dependent?", a: "Yes. Choose 1 if you are single, or 2 if you also support a spouse with no income." },
+      { q: "What does \"severance included\" mean?", a: "The salary is split into 13 parts: 12 are paid as monthly wages and one is set aside as severance pay. Monthly pay is lower than at a company that pays severance separately." },
+      { q: "How much of a meal allowance is tax-free?", a: "Up to 200,000 won a month, if your employer does not also provide meals. Check the meal allowance on your payslip." },
+    ],
+  },
+  "holiday-pay": {
+    name: "Weekly Holiday Pay and Wage Converter",
+    badge: "₩/h",
+    desc: "Juhyu pay, hourly ↔ monthly",
+    keywords: "korea weekly holiday pay juhyu sudang minimum wage 2027 hourly to monthly wage part time 209 hours",
+    title: "Korean Weekly Holiday Pay Calculator: Hourly to Monthly Wage",
+    lead: "Get weekly holiday pay, weekly pay and monthly pay from your hourly wage and hours",
+    metaDesc:
+      "Calculate Korean weekly holiday pay (juhyu sudang), weekly pay and monthly pay from an hourly wage, or convert monthly pay to an hourly wage and check the minimum wage.",
+    howto: [
+      "Under <b>From hourly wage</b>, enter your wage and weekly hours, not counting breaks.",
+      "If you are paid monthly, choose <b>Monthly to hourly</b> to see your hourly wage.",
+      "<b>Use minimum wage</b> fills in this year's minimum. A message appears if your wage is below it.",
+    ],
+    sections: [
+      {
+        h: "Who gets weekly holiday pay and how it is calculated",
+        html: `<p>If your contract is for <b>15 hours a week or more</b> and you worked every scheduled day that week, you are owed one extra day of pay. This includes part-time workers and workplaces with fewer than five employees.</p>
+<ul>
+<li><b>40 hours a week or more</b>: 8 hours × hourly wage</li>
+<li><b>15 to under 40 hours</b>: (weekly hours ÷ 40) × 8 × hourly wage</li>
+</ul>
+<p>For example, 20 hours a week at 10,700 won gives 4 paid holiday hours, or 42,800 won.</p>`,
+      },
+      {
+        h: "Why monthly pay uses 209 hours",
+        html: `<p>For a 40-hour week, you are paid for 40 hours plus 8 holiday hours, or 48 hours. A month has about 4.345 weeks, and 48 × 4.345 is about 209. The 2027 minimum wage of 10,700 won × 209 hours is <b>2,236,300 won</b> a month.</p>
+<p>For other schedules, this calculator rounds (weekly hours + holiday hours) × 365 ÷ 7 ÷ 12 to the nearest hour. Some employers round up or use actual working days, so the result may differ slightly.</p>`,
+      },
+      {
+        h: "Minimum wage by year",
+        html: `<table class="table"><thead><tr><th>Year</th><th style="text-align:right">Hourly</th><th style="text-align:right">Monthly (40 h/week)</th></tr></thead><tbody>
+<tr><td>2027</td><td class="num">₩10,700</td><td class="num">₩2,236,300</td></tr>
+<tr><td>2026</td><td class="num">₩10,320</td><td class="num">₩2,156,880</td></tr>
+</tbody></table>
+<p>Workers with a contract of a year or more can be paid 90% of the minimum wage for up to three months of probation. This does not apply to simple manual jobs.</p>`,
+      },
+    ],
+    faq: [
+      { q: "What if I worked more hours than agreed?", a: "Weekly holiday pay is based on the hours in your contract, not on extra hours. Going over 15 hours once because of overtime does not create it." },
+      { q: "Do I lose it if I miss a day?", a: "Yes, for that week, if you are absent on a scheduled day. Arriving late or leaving early is not an absence." },
+      { q: "What if my wage \"includes\" weekly holiday pay?", a: "The wage without holiday pay must still meet the minimum. For a 40-hour week in 2027, an all-inclusive wage should be at least 12,840 won (10,700 × 1.2)." },
+    ],
+  },
+  severance: {
+    name: "Korean Severance Pay Calculator",
+    badge: "Exit",
+    desc: "Severance pay and tax estimate",
+    keywords: "korea severance pay calculator toejikgeum average wage ordinary wage retirement income tax quitting job",
+    title: "Korean Severance Pay Calculator: Average Wage, Tax and Net",
+    lead: "Enter your dates and pay to estimate your severance pay",
+    metaDesc:
+      "Estimate Korean severance pay from your start date, last working day and last three months of pay. Compares average and ordinary wages and estimates the tax.",
+    howto: [
+      "Choose your start date and the last day you will work.",
+      "Enter your average monthly pay before tax for the last three months. If it varies, divide the three-month total by 3.",
+      "Enter any bonuses and annual leave pay from the last year. Three twelfths of each is added to the average wage.",
+      "Enter your base salary plus fixed monthly allowances as the <b>monthly ordinary wage</b> to compare it with the average wage and use the higher one.",
+    ],
+    sections: [
+      {
+        h: "The formula",
+        html: `<p><b>Severance pay = average daily wage × 30 × (days employed ÷ 365)</b></p>
+<p>The average daily wage is your pay for the last three months divided by the number of <b>calendar days</b> in that period (89 to 92), not working days. Three twelfths of a year's bonuses and annual leave pay is added. Payment for unused leave that you receive because you are leaving is not included.</p>`,
+      },
+      {
+        h: "Why the ordinary wage matters",
+        html: `<p>By law, if the average wage is lower than the ordinary wage, the ordinary wage must be used. Suppose your monthly pay of 3 million won is all ordinary wage and the three months have 92 days:</p>
+<ul>
+<li>Average daily wage: 9,000,000 ÷ 92 = about 97,826 won</li>
+<li>Ordinary daily wage: 3,000,000 ÷ 209 hours × 8 hours = about 114,833 won</li>
+</ul>
+<p>Here the ordinary wage is higher, so it is used. Pay that changes every month, such as overtime, is not part of the ordinary wage.</p>`,
+      },
+      {
+        h: "Who qualifies and when it is paid",
+        html: `<ul>
+<li>You qualify after one year of continuous service if you work 15 hours a week or more on average. Contract and part-time workers are included.</li>
+<li>Your employer must pay within 14 days of the day you leave, unless you both agree to a later date.</li>
+<li>With a defined contribution (DC) pension, you receive the contributions and investment returns, so the amount will differ.</li>
+</ul>
+<p>The tax is an estimate that applies the service-year and converted-pay deductions. If severance is paid into an IRP account, the tax is deferred until you withdraw it.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Do I qualify if I work exactly one year?", a: "Yes. If you start on January 1, working through December 31 completes one year. Even one day less means no statutory severance pay." },
+      { q: "Does probation count?", a: "Yes. If you moved from probation or an internship without a break, count from your first day." },
+      { q: "What if I was on leave during the last three months?", a: "Some periods, such as parental leave or leave for a work injury, are left out of the average wage. This calculator does not handle that, so ask the Ministry of Employment and Labor (call 1350)." },
+    ],
+  },
+  "annual-leave": {
+    name: "Korean Annual Leave Calculator",
+    badge: "Off",
+    desc: "Leave days and unused leave pay",
+    keywords: "korea annual leave calculator yeoncha paid leave days unused leave pay hire date fiscal year first year",
+    title: "Korean Annual Leave Calculator: Days Earned and Unused Leave Pay",
+    lead: "Enter your start date to see the leave you have earned and when more is due",
+    metaDesc:
+      "See how many annual leave days you have earned in Korea and when, by hire date or fiscal year, including monthly leave in the first year and pay for unused leave.",
+    howto: [
+      "Choose how your company grants leave. If you are not sure, keep <b>By hire date</b>.",
+      "Enter your start date. The reference date is today, and you can change it to another day, such as your last day of employment.",
+      "Check the table to see when each day was earned.",
+      "To estimate pay for unused leave, enter your monthly ordinary wage and the days left.",
+    ],
+    sections: [
+      {
+        h: "How annual leave is earned",
+        html: `<ul>
+<li><b>First year</b>: 1 day for each full month without absence, up to 11 days.</li>
+<li><b>After one year</b>: 15 days if you worked at least 80% of the year.</li>
+<li><b>Three years or more</b>: 1 more day every two years, up to 25. You get 16 days after three years and 17 after five.</li>
+</ul>
+<p>These rules in the Labor Standards Act apply to workplaces with <b>five or more</b> employees, and not to contracts under 15 hours a week.</p>`,
+      },
+      {
+        h: "365 days and 366 days",
+        html: `<p>Leave is earned on the <b>day after</b> the period is completed. If you work exactly one year and leave, you have earned at most 11 days. If you are still employed on day 366, another 15 days are added, for up to 26. The Ministry of Employment and Labor has used this rule since December 2021, following a Supreme Court ruling.</p>
+<p>To see your leave when you quit, set the reference date to your last day of employment.</p>`,
+      },
+      {
+        h: "Hire date or fiscal year",
+        html: `<p>The law counts from each employee's hire date, but many companies grant leave to everyone on January 1. On the first January 1 after you join, you get a share of the 15 days for the days you worked in the first year. This calculator rounds that up to one decimal place. Some companies round up to half or full days.</p>
+<p>If the fiscal-year method gave you fewer days than the hire-date method, you can claim the difference when you leave. Compare the totals under both options.</p>`,
+      },
+    ],
+    faq: [
+      { q: "How is unused leave paid?", a: "Usually as ordinary daily wage × days left. For a 40-hour week, the ordinary daily wage is the monthly ordinary wage ÷ 209 × 8. Company rules may use the average wage instead." },
+      { q: "Is all unused leave paid out?", a: "In principle, yes. But if the employer followed the legal procedure to urge you to use your leave and you did not, it does not have to pay." },
+      { q: "Does parental leave count as attendance?", a: "Yes. Parental leave, maternity leave and time off for a work injury or illness count as days worked when the attendance rate is calculated." },
     ],
   },
   "image-compress": {

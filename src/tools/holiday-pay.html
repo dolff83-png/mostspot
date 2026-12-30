@@ -1,0 +1,24 @@
+<section class="box tool" aria-label="주휴수당·시급 월급 계산기">
+    <div class="seg" role="tablist" aria-label="계산 종류" id="tabs" style="max-width:520px">
+      <button type="button" role="tab" data-tab="hour" aria-selected="true">시급으로 계산</button>
+      <button type="button" role="tab" data-tab="month" aria-selected="false">월급을 시급으로</button>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="wage" id="wage-label">시급</label><div class="unit-input"><input id="wage" inputmode="numeric" placeholder="예: 10,700" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="hours">1주 근무시간 (휴게시간 제외)</label><div class="unit-input"><input id="hours" inputmode="decimal" placeholder="예: 20" autocomplete="off"><span>시간</span></div></div>
+    </div>
+    <div class="toolbar" id="quick">
+      <button type="button" class="btn" data-min>최저임금 넣기</button>
+      <button type="button" class="btn" data-h="15">주 15시간</button>
+      <button type="button" class="btn" data-h="20">주 20시간</button>
+      <button type="button" class="btn" data-h="40">주 40시간</button>
+      <label class="check"><input type="checkbox" id="holiday" checked>주휴수당 포함</label>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k" id="k-main">주휴수당 (1주)</div><div class="v copyable" data-copy id="v-main">-</div><div class="s" id="s-main"></div></div>
+      <div class="stat"><div class="k" id="k-a">주급</div><div class="v" id="v-a">-</div><div class="s" id="s-a"></div></div>
+      <div class="stat"><div class="k" id="k-b">월급</div><div class="v" id="v-b">-</div><div class="s" id="s-b"></div></div>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <p class="note">세금과 4대보험을 떼기 전 금액이에요. 연장·야간·휴일근로 가산수당은 포함하지 않아요.</p>
+  </section>

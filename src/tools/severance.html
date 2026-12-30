@@ -1,0 +1,23 @@
+<section class="box tool" aria-label="퇴직금 계산기">
+    <div class="fields">
+      <div class="field"><label for="join">입사일</label><input id="join" type="date" class="input"></div>
+      <div class="field"><label for="last">마지막 근무일</label><input id="last" type="date" class="input"></div>
+      <div class="field"><label for="pay">최근 3개월 월평균 급여 (세전)</label><div class="unit-input"><input id="pay" inputmode="numeric" placeholder="예: 3,000,000" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="bonus">최근 1년 상여금 합계</label><div class="unit-input"><input id="bonus" inputmode="numeric" placeholder="없으면 비워 두세요" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="leave">최근 1년 연차수당 합계</label><div class="unit-input"><input id="leave" inputmode="numeric" placeholder="없으면 비워 두세요" autocomplete="off"><span>원</span></div></div>
+      <div class="field"><label for="ordinary">월 통상임금 (선택)</label><div class="unit-input"><input id="ordinary" inputmode="numeric" placeholder="기본급 + 고정수당" autocomplete="off"><span>원</span></div></div>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k">예상 퇴직금 (세전)</div><div class="v copyable" data-copy id="v-pay">-</div><div class="s" id="w-pay"></div></div>
+      <div class="stat"><div class="k">예상 퇴직소득세</div><div class="v" id="v-tax">-</div><div class="s">지방소득세 포함</div></div>
+      <div class="stat"><div class="k">세후 예상액</div><div class="v" id="v-net">-</div><div class="s" id="w-net"></div></div>
+    </div>
+    <div class="rows" style="margin-top:12px">
+      <div class="row"><span>재직일수</span><span id="r-days">-</span></div>
+      <div class="row"><span>평균임금 산정 기간</span><span id="r-period">-</span></div>
+      <div class="row"><span>1일 평균임금</span><span id="r-avg">-</span></div>
+      <div class="row"><span>1일 통상임금</span><span id="r-ord">-</span></div>
+    </div>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <p class="note">1일 통상임금은 주 40시간(월 209시간, 하루 8시간) 근무 기준이에요. 입력한 내용은 저장하지 않아요.</p>
+  </section>

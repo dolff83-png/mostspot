@@ -15,9 +15,9 @@ module.exports = {
     calc: {
       name: "Calculators",
       full: "Calculators",
-      title: "Everyday Calculators: Korean Age, D-Day, Pyeong, Percentage, VAT",
+      title: "Everyday Calculators: Korean Salary, Severance, Age, Pyeong",
       intro:
-        "Calculations that come up when you fill in forms, look for a home or compare prices. Each page also explains how the result is worked out and which rules are easy to mix up.",
+        "Calculations that come up when you check your pay, fill in forms or look for a home. Each page also explains how the result is worked out and which rules are easy to mix up.",
     },
     image: {
       name: "Images",
