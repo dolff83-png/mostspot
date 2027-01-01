@@ -1,0 +1,26 @@
+<section class="box tool" aria-label="랜덤 닉네임 생성기">
+    <div class="seg" role="group" aria-label="닉네임 느낌" id="style" style="max-width:620px">
+      <button type="button" data-style="cute" aria-pressed="true">귀여운</button>
+      <button type="button" data-style="funny" aria-pressed="false">재미있는</button>
+      <button type="button" data-style="calm" aria-pressed="false">감성적인</button>
+      <button type="button" data-style="cool" aria-pressed="false">멋있는</button>
+      <button type="button" data-style="en" aria-pressed="false">영어</button>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="word">꼭 넣을 단어 (선택)</label><input id="word" class="input" placeholder="예: 토끼" maxlength="10" autocomplete="off"></div>
+      <div class="field"><label for="max">최대 글자 수</label><select id="max" class="input">
+        <option value="0">제한 없음</option>
+        <option value="6">6자</option>
+        <option value="8">8자</option>
+        <option value="10">10자</option>
+        <option value="12">12자</option>
+      </select></div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary btn-lg" id="go">새로 만들기</button>
+      <label class="check"><input type="checkbox" id="digits">뒤에 숫자 붙이기</label>
+    </div>
+    <div class="nick-grid" id="list" aria-live="polite"></div>
+    <p class="note" id="msg"></p>
+    <p class="note">닉네임을 누르면 복사돼요. 이미 다른 사람이 쓰고 있는지는 가입할 곳에서 확인하세요.</p>
+  </section>

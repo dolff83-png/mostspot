@@ -164,6 +164,126 @@ module.exports = {
       { q: "Is my text saved?", a: "No. The conversion happens in your browser." },
     ],
   },
+  "text-compare": {
+    name: "Text Compare",
+    badge: "A≠B",
+    desc: "Side by side, changes highlighted",
+    keywords: "text compare diff checker winmerge online side by side difference between two texts compare documents changes before after",
+    title: "Text Compare: Find the Differences Between Two Texts",
+    lead: "Paste two texts and see every change marked right where you typed",
+    metaDesc:
+      "Compare two texts side by side with changed lines and words highlighted as you type. Jump from one difference to the next. Your text never leaves your browser.",
+    howto: [
+      "Paste the original on the left and the changed text on the right. Differences are highlighted as soon as both are in and update as you edit.",
+      "Yellow lines have changed, with the exact parts in darker yellow. Red lines are only in the original and green lines only in the changed text.",
+      "Use <b>Next</b> (Alt + ↓) and <b>Previous</b> (Alt + ↑) to go through the differences. Both boxes scroll to the right place.",
+    ],
+    sections: [
+      {
+        h: "By word or by character",
+        html: `<ul>
+<li><b>By word</b>: if any part of a word differs, the whole word is marked. This is easier to read when sentences were rewritten.</li>
+<li><b>By character</b>: only the changed letters are marked. This is best for typos and small edits.</li>
+</ul>`,
+      },
+      {
+        h: "When to use it",
+        html: `<ul>
+<li>Checking what changed after you edited an essay or article</li>
+<li>Seeing whether the wording of a contract matches an earlier version</li>
+<li>Finding what a spelling checker corrected</li>
+<li>Comparing two versions of a settings file or code</li>
+</ul>
+<p>Text copied from PDF or Word often has different line breaks. In that case, clean up the line breaks in both texts with the <a href="/en/text/whitespace-remover/">whitespace remover</a> first. For important documents, check the originals too. Tables, images and formatting are not compared.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Is my text sent to a server?", a: "No. The comparison runs in your browser and nothing is saved. It is gone when you close the page." },
+      { q: "The texts look the same but are marked as different.", a: "They may contain invisible characters or different kinds of spaces. Clean them with the <a href=\"/en/text/whitespace-remover/\">whitespace remover</a> and compare again." },
+      { q: "How long can the texts be?", a: "There is no fixed limit, but very long texts with many differences may be marked as one block. Compare them in parts instead." },
+    ],
+  },
+  "line-sorter": {
+    name: "Remove Duplicate Lines and Sort",
+    badge: "A–Z",
+    desc: "Clean up and sort a list",
+    keywords: "remove duplicate lines sort lines alphabetically list cleaner dedupe emails shuffle random order",
+    title: "Remove Duplicate Lines and Sort a List Alphabetically",
+    lead: "Remove duplicates from a list with one item per line and sort it",
+    metaDesc:
+      "Paste a list to remove duplicate lines and sort it alphabetically, by number or by length. You can also show only the duplicates or shuffle the lines.",
+    howto: [
+      "Paste a list with one item per line. A column copied from a spreadsheet works too.",
+      "Under <b>Duplicate lines</b>, choose whether to keep one of each or show only repeated lines.",
+      "Choose an order under <b>Sort</b>.",
+      "Press <b>Copy result</b> and paste it where you need it.",
+    ],
+    sections: [
+      {
+        h: "Ways to sort",
+        html: `<ul>
+<li><b>A to Z</b>: dictionary order. Numbers are compared by size, so \"Item 2\" comes before \"Item 10\".</li>
+<li><b>By number</b>: uses the first number in each line, so \"Apple 1,200\" counts as 1200. Lines without a number go last.</li>
+<li><b>By length</b>: counts the characters in each line.</li>
+<li><b>Shuffle</b>: useful for a random order of speakers or seats. To pick one person, use <a href="/en/util/roulette/">Spin the Wheel</a>.</li>
+</ul>`,
+      },
+      {
+        h: "If duplicates are not removed",
+        html: `<ul>
+<li>A line with a space at the end counts as different. Keep <b>Trim each line</b> on.</li>
+<li>To treat Apple and apple as the same, turn on <b>Ignore case</b>. The first one is kept.</li>
+<li>The same phone number written in two formats counts as two lines. Use one format first.</li>
+</ul>
+<p>To remove duplicates without changing the order, leave the sort on <b>Original order</b>. The first copy of each line is kept.</p>`,
+      },
+    ],
+    faq: [
+      { q: "Can I find items that are in both of two lists?", a: "Yes, if neither list has duplicates of its own. Paste one after the other and choose <b>Show only repeated lines</b>." },
+      { q: "Does it work with comma-separated lists?", a: "It works line by line only. Replace the commas with line breaks first." },
+      { q: "Is it safe to paste a list of names?", a: "Your list is not sent to a server or saved. On a shared computer, close the page when you are done." },
+    ],
+  },
+  "nickname-generator": {
+    name: "Random Nickname Generator",
+    badge: "Nick",
+    desc: "English and Korean nicknames",
+    keywords: "random nickname generator username ideas gamertag cute funny cool korean nickname",
+    title: "Random Nickname Generator: English and Korean Usernames",
+    lead: "Choose a style to get 12 nicknames at a time",
+    metaDesc:
+      "Generate random nicknames in English, or in Korean in cute, funny, dreamy and cool styles. Add your own word, limit the length and press a name to copy it.",
+    howto: [
+      "Choose a style to see 12 nicknames. <b>English</b> gives English names, and the other styles are in Korean.",
+      "Press <b>Generate</b> for a new set.",
+      "Enter a favorite animal or word under <b>Word to include</b> to get names that end with it.",
+      "If there is a length limit, choose the <b>maximum length</b>. Press a name to copy it.",
+    ],
+    sections: [
+      {
+        h: "Choosing a nickname",
+        html: `<ul>
+<li><b>Is it easy to say?</b> Short names work best in games with voice chat.</li>
+<li><b>Will you still like it later?</b> Some services charge for a change or make you wait.</li>
+<li><b>Does it reveal anything?</b> Leave out your real name, birth year, phone number and school.</li>
+<li><b>Will you use it everywhere?</b> The same name makes your accounts on different sites easy to connect.</li>
+</ul>`,
+      },
+      {
+        h: "If the name is taken",
+        html: `<ul>
+<li>Turn on <b>Add numbers</b> to put two digits at the end.</li>
+<li>Swap the words or add a letter.</li>
+<li>Some services allow <a href="/en/text/special-characters/">special characters</a>, but they make a name harder to search for and say.</li>
+</ul>`,
+      },
+    ],
+    faq: [
+      { q: "Can I use these names freely?", a: "Yes. They are random pairs of common words. One could match a business name or trademark by chance, so check first if it is for a business." },
+      { q: "How is the length counted?", a: "Each letter, Korean syllable and digit counts as one. Some games count a Korean syllable as two, so check the rules." },
+      { q: "Are the names saved?", a: "No. A new set replaces the old one, so copy the names you like." },
+    ],
+  },
   "special-characters": {
     name: "Special Characters",
     badge: "★",

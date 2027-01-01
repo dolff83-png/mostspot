@@ -1,0 +1,17 @@
+<section class="box tool" aria-label="텍스트 비교">
+    <div class="df-cols">
+      <div class="field"><label for="a">원래 글</label><div class="df-box"><div class="df-back" id="back-a" aria-hidden="true"></div><textarea id="a" class="ta" placeholder="고치기 전의 글을 붙여넣으세요" spellcheck="false"></textarea></div></div>
+      <div class="field"><label for="b">바뀐 글</label><div class="df-box"><div class="df-back" id="back-b" aria-hidden="true"></div><textarea id="b" class="ta" placeholder="고친 뒤의 글을 붙여넣으세요" spellcheck="false"></textarea></div></div>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn" data-unit="word" aria-pressed="true">단어로 비교</button>
+      <button type="button" class="btn" data-unit="char" aria-pressed="false">글자로 비교</button>
+      <button type="button" class="btn" id="prev" disabled>▲ 이전 차이</button>
+      <button type="button" class="btn" id="next" disabled>▼ 다음 차이</button>
+      <span class="status" id="msg" aria-live="polite">두 글을 모두 넣으면 바로 비교해 드려요</span>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="clear">모두 지우기</button>
+    </div>
+    <p class="note df-legend"><span class="k-chg">바뀐 줄</span><span class="k-word">바뀐 부분</span><span class="k-del">원래 글에만 있음</span><span class="k-ins">바뀐 글에만 있음</span></p>
+    <p class="note">입력한 글은 저장하거나 전송하지 않아요.</p>
+  </section>
