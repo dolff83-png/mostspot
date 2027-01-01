@@ -1,0 +1,28 @@
+<section class="box tool" aria-label="JSON 포맷터·검사기">
+    <div class="seg" id="modes" role="group" aria-label="정리 방식">
+      <button type="button" data-indent="2" aria-pressed="true">2칸 들여쓰기</button>
+      <button type="button" data-indent="4" aria-pressed="false">4칸 들여쓰기</button>
+      <button type="button" data-indent="tab" aria-pressed="false">탭 들여쓰기</button>
+      <button type="button" data-indent="0" aria-pressed="false">한 줄로 압축</button>
+    </div>
+    <label class="dropzone compact jf-drop" id="zone" for="file">
+      <span><b style="color:var(--text)">JSON 파일을 끌어다 놓거나</b> 아래에 붙여넣으세요</span>
+      <span class="btn">파일 열기</span>
+      <input id="file" type="file" accept=".json,.geojson,.webmanifest,.map,.txt,.log,application/json,text/plain" class="sr-only">
+    </label>
+    <div class="df-cols" id="cols">
+      <div class="field"><label for="in">JSON 입력</label><textarea id="in" class="ta code-ta" spellcheck="false" placeholder='{"name":"mostTool","tags":["json","free"]}'></textarea></div>
+      <div class="field"><label for="out">결과</label><textarea id="out" class="ta code-ta" readonly spellcheck="false" placeholder="정리한 JSON이 여기에 나와요"></textarea></div>
+    </div>
+    <p class="note" id="cut" hidden></p>
+    <p class="note" id="msg" role="status">JSON을 넣으면 바로 검사하고 정리해요</p>
+    <pre class="code-err" id="err" hidden></pre>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="copy">결과 복사</button>
+      <button type="button" class="btn" id="save">파일로 저장</button>
+      <button type="button" class="btn" id="goto" hidden>틀린 곳으로 이동</button>
+      <button type="button" class="btn" id="sample">예시 넣기</button>
+      <button type="button" class="btn" id="clear">지우기</button>
+    </div>
+    <p class="note">입력한 내용은 저장하거나 전송하지 않아요.</p>
+  </section>

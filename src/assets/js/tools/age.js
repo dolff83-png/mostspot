@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { $, T, fmt, store } = window.MS;
+  const { $, T, fmt } = window.MS;
   const D = window.MSDate;
   const ANIMALS = T(["원숭이", "닭", "개", "돼지", "쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양"],
     ["Monkey", "Rooster", "Dog", "Pig", "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Sheep"]);
@@ -20,7 +20,6 @@
       $("err").textContent = T("생년월일이 기준일보다 뒤에 있어요. 날짜를 확인해 주세요.", "The date of birth is after the reference date. Please check the dates.");
       return;
     }
-    store.set("age", $("birth").value);
     const b = D.parts(birth), t = D.parts(base);
     let age = t.y - b.y;
     const bdayThisYear = birthdayIn(t.y, b);
@@ -42,8 +41,6 @@
   }
 
   $("base").value = D.iso(D.today());
-  const saved = store.get("age");
-  if (saved) $("birth").value = saved;
   ["input", "change"].forEach((ev) => { $("birth").addEventListener(ev, render); $("base").addEventListener(ev, render); });
   render();
 })();

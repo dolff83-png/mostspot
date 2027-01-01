@@ -1,0 +1,20 @@
+<section class="box tool" aria-label="색맹·색약 테스트">
+    <div id="intro" class="cb-center"><p>점으로 된 그림 12장에서 숫자를 찾는 간단한 테스트예요.<br>화면 밝기를 높이고 야간 모드(블루라이트 차단)를 꺼 주세요.</p><button type="button" class="btn btn-primary btn-lg" id="start">테스트 시작</button></div>
+    <div id="quiz" class="cb-center" hidden>
+      <p class="status" id="step" role="status"></p>
+      <canvas class="cb-plate" id="plate" width="560" height="560" role="img" aria-label="숫자가 숨어 있는 점 그림"></canvas>
+      <p>어떤 숫자가 보이나요?</p>
+      <div class="cb-ans" id="ans"></div>
+    </div>
+    <div id="result" hidden>
+      <p class="cron-say" id="say" role="status"></p>
+      <p class="note" id="more" style="text-align:center"></p>
+      <div class="stats" style="margin-top:14px">
+        <div class="stat"><div class="k">적록 구분 그림</div><div class="v" id="rg">-</div></div>
+        <div class="stat"><div class="k">청황 구분 그림</div><div class="v" id="by">-</div></div>
+      </div>
+      <div class="cb-list" id="list"></div>
+      <div class="toolbar"><button type="button" class="btn btn-primary" id="again">다시 하기</button></div>
+    </div>
+    <p class="note">참고용 테스트이며 진단이 아니에요. 정확한 검사는 안과에서 받으세요.</p>
+  </section>

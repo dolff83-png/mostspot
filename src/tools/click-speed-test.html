@@ -1,0 +1,11 @@
+<section class="box tool" aria-label="클릭 속도 테스트">
+    <div class="seg" id="times" role="group" aria-label="측정 시간"><button type="button" data-sec="1" aria-pressed="false">1초</button><button type="button" data-sec="5" aria-pressed="true">5초</button><button type="button" data-sec="10" aria-pressed="false">10초</button><button type="button" data-sec="30" aria-pressed="false">30초</button><button type="button" data-sec="60" aria-pressed="false">60초</button></div>
+    <button type="button" class="react-area" id="area" data-s="idle"><b id="big"></b><span id="small"></span></button>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat main"><div class="k">1초당 클릭 (CPS)</div><div class="v" id="cps">-</div></div>
+      <div class="stat"><div class="k">누른 횟수</div><div class="v" id="count">0</div></div>
+      <div class="stat"><div class="k">남은 시간</div><div class="v"><span id="left">-</span><small>초</small></div></div>
+      <div class="stat"><div class="k">내 최고 기록</div><div class="v" id="record">-</div><div class="s">이 브라우저에 저장</div></div>
+    </div>
+    <div class="toolbar"><span class="spacer"></span><button type="button" class="btn" id="reset">최고 기록 지우기</button></div>
+  </section>

@@ -1,0 +1,18 @@
+<section class="box tool" aria-label="UUID 생성기">
+    <div class="seg" id="modes" role="group" aria-label="UUID 버전">
+      <button type="button" data-ver="4" aria-pressed="true">v4 · 무작위</button>
+      <button type="button" data-ver="7" aria-pressed="false">v7 · 시간순</button>
+    </div>
+    <div class="toolbar" style="margin:0 0 12px">
+      <label class="check" for="count">개수 <input type="number" class="num-sm" id="count" min="1" max="1000" value="5" inputmode="numeric"></label>
+      <label class="check"><input type="checkbox" id="upper">대문자로</label>
+      <label class="check"><input type="checkbox" id="nohy">하이픈(-) 빼기</label>
+    </div>
+    <label for="out" class="sr-only">만든 UUID</label>
+    <textarea id="out" class="ta code-ta short one-line" readonly spellcheck="false"></textarea>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="copy">모두 복사</button>
+      <button type="button" class="btn" id="again">새로 만들기</button>
+    </div>
+    <p class="note">UUID는 이 기기의 브라우저에서 만들고 저장하거나 전송하지 않아요.</p>
+  </section>

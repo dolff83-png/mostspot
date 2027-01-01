@@ -1,9 +1,8 @@
 (() => {
   "use strict";
-  const { $, T, toast, store } = window.MS;
+  const { $, T, toast } = window.MS;
   const COLORS = ["#2457F5", "#F59F00", "#2B8A3E", "#E03131", "#7048E8", "#1098AD", "#D9480F", "#C2255C", "#5C940D", "#1864AB"];
-  const SAMPLES = ["김치찌개\n돈가스\n짜장면\n쌀국수\n초밥\n햄버거", "Pizza\nBurger\nSushi\nPasta\nTacos\nSalad"];
-  const SAMPLE = T(...SAMPLES);
+  const SAMPLE = T("김치찌개\n돈가스\n짜장면\n쌀국수\n초밥\n햄버거", "Pizza\nBurger\nSushi\nPasta\nTacos\nSalad");
   const MAX = 30;
   const cv = $("wheel"), ctx = cv.getContext("2d");
   let angle = 0, spinning = false;
@@ -77,32 +76,27 @@
       if ($("remove").checked) {
         const rest = [...list];
         rest.splice(pick, 1);
-        setTimeout(() => { $("items").value = rest.join("\n"); save(); draw(); }, 900);
+        setTimeout(() => { $("items").value = rest.join("\n"); count(); draw(); }, 900);
       }
     };
     requestAnimationFrame(frame);
   }
 
-  function save() {
+  function count() {
     const list = items();
     $("cnt").textContent = list.length + T("개", "") + (list.length >= MAX ? T(" (최대)", " (max)") : "");
-    store.set("roulette", { items: $("items").value, remove: $("remove").checked });
   }
 
-  const saved = store.get("roulette");
-  // 손대지 않은 예시는 저장된 언어와 상관없이 지금 페이지 언어의 예시로 보여 줌
-  $("items").value = saved && !SAMPLES.includes(saved.items) ? saved.items : SAMPLE;
-  $("remove").checked = !!saved?.remove;
-  $("items").addEventListener("input", () => { if (!spinning) draw(); save(); });
-  $("remove").addEventListener("change", save);
+  $("items").value = SAMPLE;
+  $("items").addEventListener("input", () => { if (!spinning) draw(); count(); });
   $("spin").addEventListener("click", spin);
   $("shuffle").addEventListener("click", () => {
     const l = items();
     for (let i = l.length - 1; i > 0; i--) { const j = rand(i + 1); [l[i], l[j]] = [l[j], l[i]]; }
-    $("items").value = l.join("\n"); save(); draw();
+    $("items").value = l.join("\n"); count(); draw();
   });
-  $("sample").addEventListener("click", () => { $("items").value = SAMPLE; save(); draw(); });
-  save();
+  $("sample").addEventListener("click", () => { $("items").value = SAMPLE; count(); draw(); });
+  count();
   draw();
   if (document.fonts) document.fonts.ready.then(draw);
 })();

@@ -1,0 +1,25 @@
+<section class="box tool" aria-label="CSS 그라디언트 생성기">
+    <div class="gr-view" id="view" aria-hidden="true"></div>
+    <div class="df-cols" style="margin-top:16px;gap:20px">
+      <div>
+        <div class="seg" id="modes" role="group" aria-label="그라디언트 종류">
+          <button type="button" data-type="linear" aria-pressed="true">직선</button>
+          <button type="button" data-type="radial" aria-pressed="false">원형</button>
+          <button type="button" data-type="conic" aria-pressed="false">부채꼴</button>
+        </div>
+        <div class="rg-row" id="ang-row"><label for="ang">각도</label><input type="range" id="ang" min="0" max="360" value="135"><output id="ang-v">135°</output></div>
+        <div id="stops"></div>
+        <div class="toolbar">
+          <button type="button" class="btn" id="add">색 추가</button>
+          <button type="button" class="btn" id="flip">순서 뒤집기</button>
+          <button type="button" class="btn" id="random">무작위 색</button>
+        </div>
+      </div>
+      <div>
+        <div class="field"><label for="css">CSS 코드</label><textarea id="css" class="ta code-ta short" readonly spellcheck="false"></textarea></div>
+        <div class="toolbar"><button type="button" class="btn btn-primary" id="copy">CSS 복사</button></div>
+        <h2 style="margin-top:18px">추천 조합</h2>
+        <div class="gr-presets" id="presets"></div>
+      </div>
+    </div>
+  </section>

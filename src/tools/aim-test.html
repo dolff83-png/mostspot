@@ -1,0 +1,11 @@
+<section class="box tool" aria-label="에임 테스트">
+    <div class="seg" id="sizes" role="group" aria-label="표적 크기"><button type="button" data-size="72" aria-pressed="false">큰 표적</button><button type="button" data-size="48" aria-pressed="true">보통</button><button type="button" data-size="28" aria-pressed="false">작은 표적</button></div>
+    <div class="aim" id="area"><p id="big"></p><button type="button" class="aim-dot" id="dot" aria-label="표적"></button></div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat main"><div class="k">표적당 평균</div><div class="v"><span id="avg">-</span><small>ms</small></div></div>
+      <div class="stat"><div class="k">정확도</div><div class="v"><span id="acc">-</span><small>%</small></div></div>
+      <div class="stat"><div class="k">맞힌 표적</div><div class="v" id="hit">0 / 30</div></div>
+      <div class="stat"><div class="k">내 최고 기록</div><div class="v" id="record">-</div><div class="s">이 브라우저에 저장</div></div>
+    </div>
+    <div class="toolbar"><button type="button" class="btn btn-primary" id="again">다시 하기</button><span class="spacer"></span><button type="button" class="btn" id="reset">최고 기록 지우기</button></div>
+  </section>

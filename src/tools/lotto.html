@@ -1,0 +1,16 @@
+<section class="box tool" aria-label="로또 번호 생성기">
+    <div class="slot">
+      <div class="slot-top" aria-hidden="true">LOTTO 6/45</div>
+      <div class="reels" id="reels" aria-hidden="true"></div>
+      <button type="button" class="slot-btn" id="spin">돌리기</button>
+    </div>
+    <p class="sr-only" id="say" aria-live="polite"></p>
+    <div class="toolbar" style="justify-content:center"><button type="button" class="btn" id="five">5게임 한 번에</button><button type="button" class="btn" id="copy" hidden>번호 복사</button><button type="button" class="btn" id="clear" hidden>목록 지우기</button></div>
+    <div class="lt-list" id="list"></div>
+    <div class="fields" style="margin-top:16px">
+      <div class="field"><label for="keep">꼭 넣을 번호 (5개까지)</label><input id="keep" class="input" inputmode="text" autocomplete="off" placeholder="예: 7, 21"></div>
+      <div class="field"><label for="drop">뺄 번호</label><input id="drop" class="input" inputmode="text" autocomplete="off" placeholder="예: 4, 13, 44"></div>
+    </div>
+    <p class="status" id="msg" role="status"></p>
+    <p class="note">무작위로 고른 번호예요. 당첨 확률을 높여 주지 않아요. 로또는 만 19세 이상만 살 수 있어요.</p>
+  </section>

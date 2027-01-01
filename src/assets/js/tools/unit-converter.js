@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const { $, T, store } = window.MS;
+  const { $, T } = window.MS;
   const N = window.MSNum;
   // [이름, 기준 단위로 바꾸는 배수]  길이: m, 무게: g, 부피: L, 데이터: 바이트
   const UNITS = {
@@ -11,7 +11,7 @@
     data: [[T("비트 (bit)", "Bit"), 1 / 8], [T("바이트 (B)", "Byte (B)"), 1], [T("킬로바이트 (KB, 1000)", "Kilobyte (KB, 1000)"), 1e3], [T("메가바이트 (MB, 1000)", "Megabyte (MB, 1000)"), 1e6], [T("기가바이트 (GB, 1000)", "Gigabyte (GB, 1000)"), 1e9], [T("테라바이트 (TB, 1000)", "Terabyte (TB, 1000)"), 1e12], ["KiB (1024)", 1024], ["MiB (1024²)", 1024 ** 2], ["GiB (1024³)", 1024 ** 3], ["TiB (1024⁴)", 1024 ** 4]],
   };
   const DEFAULT = { length: 1, weight: 2, temp: 0, volume: 1, data: 4 };
-  const s = Object.assign({ kind: "length", unit: 1 }, store.get("unit-converter", {}));
+  const s = { kind: "length", unit: 1 };
 
   // 온도: 섭씨로 바꾼 뒤 다시 변환
   const toC = [(v) => v, (v) => (v - 32) * 5 / 9, (v) => v - 273.15];
@@ -41,7 +41,6 @@
     $("out").innerHTML = list
       .map((u, i) => `<tr${i === +s.unit ? ' style="background:var(--primary-soft)"' : ""}><td>${u[0]}</td><td class="num"><span class="copyable" data-copy="${Number.isFinite(vals[i]) ? Number(vals[i].toPrecision(12)) : ""}">${show(vals[i])}</span></td></tr>`)
       .join("");
-    store.set("unit-converter", { kind: s.kind, unit: +s.unit });
   }
 
   $("tabs").addEventListener("click", (e) => {

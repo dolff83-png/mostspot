@@ -1,8 +1,8 @@
 (() => {
   "use strict";
-  const { $, T, store } = window.MS;
+  const { $, T } = window.MS;
   const N = window.MSNum;
-  const s = Object.assign({ mode: "supply", round: "floor" }, store.get("vat", {}));
+  const s = { mode: "supply", round: "floor" };
   // 부동소수점 오차(1234.4999999) 때문에 잘못 버려지지 않도록 아주 작은 값을 보정
   const R = { floor: (x) => Math.floor(x + 1e-9), round: (x) => Math.round(x), ceil: (x) => Math.ceil(x - 1e-9) };
 
@@ -23,8 +23,8 @@
     set("supply", supply); set("vat", vat); set("total", total);
   }
 
-  $("mode").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) { s.mode = b.dataset.mode; store.set("vat", s); render(); } });
-  $("round").addEventListener("click", (e) => { const b = e.target.closest("[data-round]"); if (b) { s.round = b.dataset.round; store.set("vat", s); render(); } });
+  $("mode").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) { s.mode = b.dataset.mode; render(); } });
+  $("round").addEventListener("click", (e) => { const b = e.target.closest("[data-round]"); if (b) { s.round = b.dataset.round; render(); } });
   N.commaInput($("amount"), false);
   $("amount").addEventListener("input", render);
   render();

@@ -1,0 +1,11 @@
+<section class="box tool" aria-label="진법 변환기">
+    <div class="bcs">
+      <div class="bc-row"><label for="b10">10진수 <small>DEC</small></label><input id="b10" data-base="10" class="input code-in" spellcheck="false" autocapitalize="off" placeholder="255"><button type="button" class="btn" data-from="b10" aria-label="10진수 복사">복사</button></div>
+      <div class="bc-row"><label for="b2">2진수 <small>BIN</small></label><input id="b2" data-base="2" class="input code-in" spellcheck="false" autocapitalize="off" placeholder="11111111"><button type="button" class="btn" data-from="b2" aria-label="2진수 복사">복사</button></div>
+      <div class="bc-row"><label for="b8">8진수 <small>OCT</small></label><input id="b8" data-base="8" class="input code-in" spellcheck="false" autocapitalize="off" placeholder="377"><button type="button" class="btn" data-from="b8" aria-label="8진수 복사">복사</button></div>
+      <div class="bc-row"><label for="b16">16진수 <small>HEX</small></label><input id="b16" data-base="16" class="input code-in" spellcheck="false" autocapitalize="off" placeholder="FF"><button type="button" class="btn" data-from="b16" aria-label="16진수 복사">복사</button></div>
+      <div class="bc-row"><label for="bx" class="sr-only">고른 진법의 값</label><select id="base" class="input" aria-label="다른 진법"></select><input id="bx" class="input code-in" spellcheck="false" autocapitalize="off"><button type="button" class="btn" data-from="bx" aria-label="고른 진법의 값 복사">복사</button></div>
+    </div>
+    <p class="note" id="msg" role="status">아무 칸에나 숫자를 넣으면 나머지가 바로 바뀌어요</p>
+    <div class="toolbar"><button type="button" class="btn" id="clear">지우기</button></div>
+  </section>

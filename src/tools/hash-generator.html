@@ -1,0 +1,23 @@
+<section class="box tool" aria-label="해시 생성기">
+    <div class="seg" id="modes" role="group" aria-label="입력 종류">
+      <button type="button" data-mode="text" aria-pressed="true">텍스트</button>
+      <button type="button" data-mode="file" aria-pressed="false">파일</button>
+    </div>
+    <div id="pane-text">
+      <label for="in" class="sr-only">해시로 바꿀 글</label>
+      <textarea id="in" class="ta code-ta short" spellcheck="false" placeholder="해시로 바꿀 글을 입력하세요"></textarea>
+    </div>
+    <div id="pane-file" hidden>
+      <label class="dropzone" id="zone" for="file">
+        <span><b style="color:var(--text)">파일을 끌어다 놓거나</b> 눌러서 선택하세요 (최대 500MB)</span>
+        <span class="btn btn-primary">파일 선택</span>
+        <input id="file" type="file" class="sr-only">
+      </label>
+    </div>
+    <p class="note" id="status" role="status"></p>
+    <div class="kvs" id="list"></div>
+    <div class="toolbar"><label class="check"><input type="checkbox" id="upper">대문자로</label></div>
+    <div class="field" style="margin-top:14px"><label for="cmp">비교할 해시 (선택)</label><input id="cmp" class="input code-in" spellcheck="false" placeholder="받은 해시를 붙여넣으면 같은지 확인해요"></div>
+    <p class="note" id="cmp-msg" role="status"></p>
+    <p class="note">글과 파일은 저장하거나 전송하지 않아요.</p>
+  </section>

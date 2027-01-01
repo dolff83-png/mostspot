@@ -1,0 +1,24 @@
+<section class="box tool" aria-label="음력 양력 변환">
+    <div class="seg" role="group" aria-label="변환 방향" id="modes" style="max-width:420px">
+      <button type="button" data-mode="toLunar" aria-pressed="true">양력 → 음력</button>
+      <button type="button" data-mode="toSolar" aria-pressed="false">음력 → 양력</button>
+    </div>
+    <div data-for="toLunar"><div class="field" style="max-width:320px"><label for="solar">양력 날짜</label><input id="solar" type="date" class="input" min="1900-01-31" max="2050-12-31"></div></div>
+    <div data-for="toSolar" hidden>
+      <div class="fields">
+        <div class="field"><label for="y">음력 연도</label><input id="y" class="input" type="number" inputmode="numeric" min="1900" max="2050"></div>
+        <div class="field"><label for="m">월</label><select id="m" class="input"></select></div>
+        <div class="field"><label for="d">일</label><select id="d" class="input"></select></div>
+      </div>
+    </div>
+    <div class="stats" style="margin-top:16px" aria-live="polite">
+      <div class="stat main"><div class="k" id="r-k"></div><div class="v" id="r-v">-</div><div class="s" id="r-s"></div></div>
+      <div class="stat"><div class="k">그해의 간지와 띠</div><div class="v" id="r-g" style="font-size:22px">-</div></div>
+    </div>
+    <div class="toolbar"><button type="button" class="btn btn-primary" id="copy">결과 복사</button><button type="button" class="btn" id="today">오늘</button></div>
+    <div id="next-box" hidden>
+      <h2 style="margin-top:20px" id="next-h"></h2>
+      <table class="table"><thead><tr><th>해</th><th>양력 날짜</th><th class="num">남은 날</th></tr></thead><tbody id="next"></tbody></table>
+      <p class="note" id="next-note"></p>
+    </div>
+  </section>

@@ -77,7 +77,9 @@ function setLang(l) {
 
 // 도구 화면 HTML. 영어는 src/tools/en/<slug>.html 이 있으면 그것을, 없으면 ui.js 로 한국어 화면의 문구를 바꿔 씀
 const HANGUL = /[가-힣]/;
-function toolHtml(slug) {
+// 새로고침하면 처음 상태가 되도록, 브라우저가 입력값을 되살리지 않게 함
+const toolHtml = (slug) => toolSource(slug).replace(/<(input|select|textarea)\b(?![^>]*\bautocomplete=)/g, '<$1 autocomplete="off"');
+function toolSource(slug) {
   if (lang === "ko") return read(`tools/${slug}.html`);
   if (fs.existsSync(path.join(SRC, `tools/en/${slug}.html`))) return read(`tools/en/${slug}.html`);
   const dict = { ...EN.ui._common, ...EN.ui[slug] };
@@ -117,6 +119,7 @@ const ICONS = {
   text: ["#1971C2", '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M12 8v9"/>'],
   calc: ["#7048E8", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'],
   image: ["#D9480F", '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>'],
+  pdf: ["#C2255C", '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'],
   util: ["#2B8A3E", '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'],
   code: ["#0B7285", '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>'],
   test: ["#AE3EC9", '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 13l2 2 4-4"/>'],
@@ -197,7 +200,7 @@ function footer() {
   <div class="wrap">
     <nav class="fcats" aria-label="${T("전체 카테고리", "All categories")}">${cats.map((c) => `<a href="${P}/${c.id}/">${esc(c.name)}</a>`).join("")}</nav>
     <span>© ${new Date().getFullYear()} ${esc(site.name)} · ${T("모든 계산은 브라우저에서만 처리됩니다", "Everything runs in your browser")}</span>
-    <nav aria-label="${T("사이트 정보", "Site information")}"><a href="${P}/about/">${T("소개", "About")}</a><a href="${P}/privacy/"><b>${T("개인정보처리방침", "Privacy Policy")}</b></a><a href="${P}/terms/">${T("이용약관", "Terms")}</a><a href="${P}/contact/">${T("문의", "Contact")}</a></nav>
+    <nav aria-label="${T("사이트 정보", "Site information")}"><a href="${P}/about/">${T("소개", "About")}</a><a href="${P}/privacy/"><b>${T("개인정보처리방침", "Privacy Policy")}</b></a><a href="${P}/terms/">${T("이용약관", "Terms")}</a><a href="${P}/licenses/">${T("오픈소스 라이선스", "Licenses")}</a><a href="${P}/contact/">${T("문의", "Contact")}</a></nav>
   </div>
 </footer>`;
 }
@@ -468,7 +471,7 @@ build();
 
 /* ───────── 미리보기 서버 ───────── */
 if (process.argv[2] === "serve") {
-  const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon" };
+  const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".wasm": "application/wasm", ".ico": "image/x-icon" };
   http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let file = path.join(DIST, p);

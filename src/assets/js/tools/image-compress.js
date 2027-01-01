@@ -1,9 +1,9 @@
 (() => {
   "use strict";
-  const { $, T, toast, store } = window.MS;
+  const { $, T, toast } = window.MS;
   const I = window.MSImg;
   const items = []; // { file, img, url, w, h, blob, el }
-  const s = Object.assign({ fmt: "image/jpeg", q: 80, max: "1920" }, store.get("image-compress", {}));
+  const s = { fmt: "image/jpeg", q: 80, max: "1920" };
   $("fmt").value = s.fmt; $("q").value = s.q; $("q-v").textContent = s.q; $("max").value = s.max;
 
   async function process(it) {
@@ -63,7 +63,6 @@
 
   let t;
   const again = () => {
-    store.set("image-compress", { fmt: $("fmt").value, q: +$("q").value, max: $("max").value });
     $("q").disabled = $("fmt").value === "image/png";
     clearTimeout(t);
     t = setTimeout(() => items.filter((i) => i.img).forEach(process), 250);

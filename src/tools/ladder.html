@@ -1,0 +1,25 @@
+<section class="box tool" aria-label="사다리타기">
+    <div id="setup">
+      <div class="df-cols">
+        <div class="field"><label for="people">참가자 <span class="muted" id="n-people"></span></label><textarea id="people" class="ta" style="min-height:180px" placeholder="한 줄에 한 명씩, 2~12명"></textarea></div>
+        <div class="field"><label for="prizes">결과 <span class="muted" id="n-prizes"></span></label><textarea id="prizes" class="ta" style="min-height:180px" placeholder="한 줄에 하나씩. 모자라면 '꽝'으로 채워요"></textarea></div>
+      </div>
+      <div class="toolbar"><button type="button" class="btn btn-primary btn-lg" id="make">사다리 만들기</button><span class="status msg-over" id="err" role="alert"></span></div>
+    </div>
+    <div id="play" hidden>
+      <p class="note" style="margin:0 0 12px">이름을 누르면 사다리를 타고 내려가요.</p>
+      <div class="ld-scroll"><div class="ld" id="ld">
+        <div class="ld-row" id="top"></div>
+        <svg class="ld-svg" id="svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="ld-row" id="bottom"></div>
+      </div></div>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="all">모두 보기</button>
+        <button type="button" class="btn" id="redo">다시 섞기</button>
+        <button type="button" class="btn" id="edit">참가자 바꾸기</button>
+        <button type="button" class="btn" id="copy" hidden>결과 복사</button>
+      </div>
+      <div class="rows" id="result" aria-live="polite"></div>
+    </div>
+    <p class="note">입력한 내용은 저장하거나 전송하지 않아요.</p>
+  </section>

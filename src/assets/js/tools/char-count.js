@@ -1,8 +1,7 @@
 (() => {
   "use strict";
-  const { $, T, fmt, toast, copy, store } = window.MS;
+  const { $, T, fmt, toast, copy } = window.MS;
   const ta = $("text");
-  const KEY = "char-count";
   const state = { basis: "all", goal: 0, byteMode: "kr2", undo: null };
   const PRESETS = [500, 1000, 1500, 2000];
 
@@ -90,25 +89,6 @@
     } else el.hidden = true;
   }
 
-  let saveTimer;
-  function saveNow() {
-    clearTimeout(saveTimer);
-    if (store.set(KEY, { text: ta.value, basis: state.basis, goal: state.goal, byteMode: state.byteMode }))
-      $("status").textContent = ta.value ? T("자동 저장됨 · 이 브라우저에만 저장돼요", "Saved in this browser only") : T("입력한 내용은 이 브라우저에만 자동 저장돼요", "Your text is saved only in this browser");
-  }
-  const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 400); };
-  window.addEventListener("pagehide", saveNow);
-
-  function load() {
-    const d = store.get(KEY);
-    if (!d) return;
-    ta.value = d.text || "";
-    if (["all", "nospace", "bytes"].includes(d.basis)) state.basis = d.basis;
-    if (d.goal > 0) state.goal = d.goal;
-    if (["kr2", "utf8"].includes(d.byteMode)) state.byteMode = d.byteMode;
-    if (ta.value) $("status").textContent = T("이전에 쓰던 글을 불러왔어요", "Your previous draft was restored");
-  }
-
   function setText(v, keepUndo) {
     if (!keepUndo) {
       state.undo = ta.value;
@@ -116,7 +96,6 @@
     }
     ta.value = v;
     render();
-    save();
   }
 
   function syncControls() {
@@ -126,7 +105,7 @@
     $("goal").value = state.goal && !PRESETS.includes(state.goal) ? fmt(state.goal) : "";
   }
 
-  ta.addEventListener("input", () => { $("btn-undo").hidden = true; render(); save(); });
+  ta.addEventListener("input", () => { $("btn-undo").hidden = true; render(); });
   ["select", "keyup", "mouseup", "blur"].forEach((ev) => ta.addEventListener(ev, renderSelection));
 
   $("btn-copy").addEventListener("click", () => copy(ta.value));
@@ -141,19 +120,19 @@
     setText(prev || "", true);
   });
 
-  document.querySelectorAll("[data-basis]").forEach((b) => b.addEventListener("click", () => { state.basis = b.dataset.basis; syncControls(); render(); save(); }));
-  document.querySelectorAll("[data-bytemode]").forEach((b) => b.addEventListener("click", () => { state.byteMode = b.dataset.bytemode; syncControls(); render(); save(); }));
+  document.querySelectorAll("[data-basis]").forEach((b) => b.addEventListener("click", () => { state.basis = b.dataset.basis; syncControls(); render(); }));
+  document.querySelectorAll("[data-bytemode]").forEach((b) => b.addEventListener("click", () => { state.byteMode = b.dataset.bytemode; syncControls(); render(); }));
   document.querySelectorAll("[data-goal]").forEach((b) => b.addEventListener("click", () => {
     const g = Number(b.dataset.goal);
     state.goal = state.goal === g ? 0 : g;
-    syncControls(); render(); save();
+    syncControls(); render();
   }));
   $("goal").addEventListener("input", (e) => {
     state.goal = Math.min(Number(e.target.value.replace(/[^0-9]/g, "")) || 0, 1000000);
     document.querySelectorAll("[data-goal]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.goal) === state.goal)));
-    render(); save();
+    render();
   });
   $("goal").addEventListener("blur", syncControls);
 
-  load(); syncControls(); render();
+  syncControls(); render();
 })();

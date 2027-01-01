@@ -1,0 +1,26 @@
+<section class="box tool" aria-label="CSS 그림자 생성기">
+    <div class="seg" id="modes" role="group" aria-label="그림자 종류">
+      <button type="button" data-type="box" aria-pressed="true">상자 그림자</button>
+      <button type="button" data-type="text" aria-pressed="false">글자 그림자</button>
+    </div>
+    <div class="sh-view" id="view" aria-hidden="true"><div id="demo-box"></div><b id="demo-text" hidden>Shadow</b></div>
+    <div class="df-cols" style="margin-top:16px;gap:20px">
+      <div>
+        <div class="rg-row" id="x-row"><label for="x">가로 위치</label><input type="range" id="x" min="-60" max="60" value="0"><output id="x-v"></output></div>
+        <div class="rg-row" id="y-row"><label for="y">세로 위치</label><input type="range" id="y" min="-60" max="60" value="8"><output id="y-v"></output></div>
+        <div class="rg-row" id="blur-row"><label for="blur">흐림</label><input type="range" id="blur" min="0" max="100" value="24"><output id="blur-v"></output></div>
+        <div class="rg-row" id="spread-row"><label for="spread">퍼짐</label><input type="range" id="spread" min="-40" max="40" value="0"><output id="spread-v"></output></div>
+        <div class="rg-row" id="alpha-row"><label for="alpha">진하기</label><input type="range" id="alpha" min="0" max="100" value="15"><output id="alpha-v"></output></div>
+        <div class="toolbar">
+          <label class="check" for="color">색 <input type="color" id="color" class="color-sm" value="#14161b"></label>
+          <label class="check" id="inset-wrap"><input type="checkbox" id="inset">안쪽 그림자</label>
+        </div>
+      </div>
+      <div>
+        <div class="field"><label for="css">CSS 코드</label><textarea id="css" class="ta code-ta short" readonly spellcheck="false"></textarea></div>
+        <div class="toolbar"><button type="button" class="btn btn-primary" id="copy">CSS 복사</button></div>
+        <h2 style="margin-top:18px">추천 그림자</h2>
+        <div class="checks" id="presets"></div>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,22 @@
+<section class="box tool" aria-label="정규식 테스트">
+    <div class="field"><label for="re">정규식</label>
+      <div class="unit-input re-in"><span>/</span><input id="re" class="code-in" spellcheck="false" autocapitalize="off" placeholder="[a-z]+"><span>/</span><b id="flags">g</b></div></div>
+    <div class="checks" style="margin-top:10px" role="group" aria-label="플래그">
+      <label class="check"><input type="checkbox" data-flag="g" checked>g 모두 찾기</label>
+      <label class="check"><input type="checkbox" data-flag="i">i 대소문자 무시</label>
+      <label class="check"><input type="checkbox" data-flag="m">m 줄마다 ^ $</label>
+      <label class="check"><input type="checkbox" data-flag="s">s 점(.)에 줄바꿈 포함</label>
+      <label class="check"><input type="checkbox" data-flag="u">u 유니코드</label>
+    </div>
+    <div class="toolbar"><span class="status">예시</span><span id="presets" class="checks"></span></div>
+    <div class="field" style="margin-top:14px"><label for="text">찾을 글</label><div class="df-box re-box"><div class="df-back" id="back" aria-hidden="true"></div><textarea id="text" class="ta" spellcheck="false" placeholder="정규식을 시험할 글을 넣으세요"></textarea></div></div>
+    <p class="note" id="msg" role="status">정규식과 글을 넣으면 일치하는 부분을 바로 칠해요</p>
+    <div class="re-list" id="list" hidden></div>
+    <div class="field" style="margin-top:14px"><label for="rep">바꿀 내용 (선택)</label><input id="rep" class="input code-in" spellcheck="false" placeholder="$1, $&lt;이름&gt;, $&amp; 사용 가능"></div>
+    <div id="rep-box" hidden>
+      <label for="rep-out" class="sr-only">바꾼 결과</label>
+      <textarea id="rep-out" class="ta short" style="margin-top:12px" readonly></textarea>
+      <div class="toolbar"><button type="button" class="btn btn-primary" id="copy">결과 복사</button></div>
+    </div>
+    <p class="note">입력한 내용은 저장하거나 전송하지 않아요.</p>
+  </section>

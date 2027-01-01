@@ -1,0 +1,23 @@
+<section class="box tool" aria-label="Unix 타임스탬프 변환">
+    <div class="stat main ts-now">
+      <div><div class="k">현재 Unix 타임스탬프 (초)</div><div class="v" id="now">-</div></div>
+      <button type="button" class="btn" id="now-copy">복사</button>
+    </div>
+    <div class="df-cols" style="margin-top:18px;gap:24px">
+      <div>
+        <h2>타임스탬프 → 날짜</h2>
+        <div class="field"><label for="ts">타임스탬프</label><input id="ts" class="input code-in" inputmode="decimal" spellcheck="false" placeholder="1767225600"></div>
+        <p class="note" id="ts-msg" role="status"></p>
+        <div class="kvs" id="ts-out"></div>
+      </div>
+      <div>
+        <h2>날짜 → 타임스탬프</h2>
+        <div class="fields ts-fields">
+          <div class="field"><label for="dt">날짜와 시각</label><input id="dt" class="input" type="datetime-local" step="1"></div>
+          <div class="field"><label for="tz">시간대</label><select id="tz" class="input"><option value="local">내 시간대</option><option value="utc">UTC</option></select></div>
+        </div>
+        <p class="note" id="dt-msg" role="status"></p>
+        <div class="kvs" id="dt-out"></div>
+      </div>
+    </div>
+  </section>

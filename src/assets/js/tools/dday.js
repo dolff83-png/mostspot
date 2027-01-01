@@ -1,10 +1,8 @@
 (() => {
   "use strict";
-  const { $, T, fmt, store } = window.MS;
+  const { $, T, fmt } = window.MS;
   const D = window.MSDate;
-  const KEY = "dday";
-  const s = Object.assign({ tab: "dday", target: "", title: "", start: "", first: true, from: "", days: "" }, store.get(KEY, {}));
-  const save = () => store.set(KEY, s);
+  const s = { tab: "dday", target: "", title: "", start: "", first: true, from: "", days: "" };
   const ddayText = (n) => (n === 0 ? "D-Day" : n > 0 ? `D-${fmt(n)}` : `D+${fmt(-n)}`);
   const days = (n) => T(`${fmt(n)}일`, `${fmt(n)} ${n === 1 ? "day" : "days"}`);
   const weeks = (n) => { n = Math.abs(n); return T(`${fmt(Math.floor(n / 7))}주 ${n % 7}일`, `${fmt(Math.floor(n / 7))}w ${n % 7}d`); };
@@ -63,17 +61,17 @@
   // 입력값 연결
   const bind = (id, key, prop = "value") => {
     $(id)[prop] = s[key];
-    $(id).addEventListener(prop === "checked" ? "change" : "input", () => { s[key] = $(id)[prop]; save(); render(); });
+    $(id).addEventListener(prop === "checked" ? "change" : "input", () => { s[key] = $(id)[prop]; render(); });
   };
   if (!s.from) s.from = D.iso(D.today());
   bind("target", "target"); bind("title", "title"); bind("start", "start"); bind("first", "first", "checked"); bind("from", "from"); bind("days", "days");
   $("tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tab]");
-    if (b) { s.tab = b.dataset.tab; save(); showTab(); }
+    if (b) { s.tab = b.dataset.tab; showTab(); }
   });
   $("quick").addEventListener("click", (e) => {
     const b = e.target.closest("[data-add]");
-    if (b) { s.days = b.dataset.add; $("days").value = s.days; save(); renderAdd(); }
+    if (b) { s.days = b.dataset.add; $("days").value = s.days; renderAdd(); }
   });
   showTab();
   render();

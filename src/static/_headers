@@ -2,7 +2,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 
 # css·js 는 주소에 ?v=해시 가 붙어 내용이 바뀌면 주소도 바뀌므로 오래 캐시
 /assets/*

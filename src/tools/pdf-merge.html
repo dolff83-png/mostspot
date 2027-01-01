@@ -1,0 +1,15 @@
+<section class="box tool" aria-label="PDF 합치기">
+    <label class="dropzone" id="zone" for="file">
+      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+      <span><b style="color:var(--text)">PDF를 끌어다 놓거나</b> 눌러서 선택하세요 (여러 개 가능)</span>
+      <span class="btn btn-primary">PDF 선택</span>
+      <input id="file" type="file" accept="application/pdf,.pdf" multiple class="sr-only">
+    </label>
+    <div class="img-list" id="list"></div>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary btn-lg" id="go" data-run hidden>PDF 합치기</button>
+      <button type="button" class="btn" id="clear" data-run hidden>목록 비우기</button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+    <p class="note">파일은 서버로 전송되지 않고 이 기기의 브라우저 안에서 처리돼요.</p>
+  </section>

@@ -1,11 +1,11 @@
 (() => {
   "use strict";
-  const { $, T, copy, store } = window.MS;
+  const { $, T, copy } = window.MS;
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
   const CH = ["r", "g", "b"];
   // h: 0~359, s·v: 0~1. 무채색이 되어도 고르던 색조를 잃지 않도록 rgb 와 따로 보관
   const c = { r: 0, g: 0, b: 0, h: 0, s: 0, v: 0 };
-  let fmt = store.get("rgb-color-fmt", "rgb") === "hex" ? "hex" : "rgb";
+  let fmt = "rgb";
 
   function hsvToRgb(h, s, v) {
     const f = (n) => {
@@ -75,7 +75,6 @@
     $("o-hex").textContent = hex;
     $("o-hsl").textContent = hslText(c);
   }
-  const save = () => store.set("rgb-color", [c.r, c.g, c.b]);
 
   // 채도·밝기 판
   const sv = $("sv");
@@ -91,18 +90,15 @@
     pick(e);
   });
   sv.addEventListener("pointermove", (e) => { if (sv.hasPointerCapture(e.pointerId)) pick(e); });
-  sv.addEventListener("lostpointercapture", save);
   $("thumb").addEventListener("keydown", (e) => {
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
     if (!d) return;
     e.preventDefault();
     const step = e.shiftKey ? 0.1 : 0.01;
     setHsv({ s: clamp(c.s + d[0] * step, 0, 1), v: clamp(c.v + d[1] * step, 0, 1) });
-    save();
   });
 
   $("hue").addEventListener("input", () => setHsv({ h: +$("hue").value }));
-  $("hue").addEventListener("change", save);
   CH.forEach((k) => {
     const apply = (el) => {
       const next = { r: c.r, g: c.g, b: c.b, [k]: clamp(Math.round(+el.value || 0), 0, 255) };
@@ -112,13 +108,12 @@
     $(k).addEventListener("input", () => apply($(k)));
     num.addEventListener("input", () => { if (num.value !== "") apply(num); });
     num.addEventListener("blur", render);
-    [$(k), num].forEach((el) => el.addEventListener("change", save));
   });
 
   $("hex").addEventListener("input", () => {
     const v = parse($("hex").value);
     $("hex").setAttribute("aria-invalid", String(!v));
-    if (v) { setRgb(...v); save(); }
+    if (v) setRgb(...v);
   });
   $("hex").addEventListener("blur", render);
 
@@ -128,7 +123,7 @@
     $("dropper").addEventListener("click", async () => {
       try {
         const v = parse((await new window.EyeDropper().open()).sRGBHex);
-        if (v) { setRgb(...v); save(); }
+        if (v) setRgb(...v);
       } catch (e) { /* 사용자가 취소함 */ }
     });
   }
@@ -139,7 +134,6 @@
     const sw = e.target.closest(".sw");
     if (!sw) return;
     setRgb(...parse(sw.dataset.hex));
-    save();
     const text = fmt === "hex" ? hexText(c) : rgbText(c);
     copy(text, T(`${text} 복사했어요`, `Copied ${text}`));
   });
@@ -149,11 +143,9 @@
     const b = e.target.closest("[data-fmt]");
     if (!b) return;
     fmt = b.dataset.fmt;
-    store.set("rgb-color-fmt", fmt);
     paintFmt();
   });
 
   paintFmt();
-  const saved = store.get("rgb-color");
-  setRgb(...(Array.isArray(saved) && saved.length === 3 && saved.every((n) => Number.isInteger(n) && n >= 0 && n <= 255) ? saved : [36, 87, 245]));
+  setRgb(36, 87, 245);
 })();

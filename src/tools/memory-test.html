@@ -1,0 +1,14 @@
+<section class="box tool" aria-label="기억력 테스트">
+    <div class="seg" id="modes" role="group" aria-label="테스트 종류"><button type="button" data-mode="num" aria-pressed="true">숫자 외우기</button><button type="button" data-mode="seq" aria-pressed="false">순서 외우기</button></div>
+    <div class="mm">
+      <p class="mm-msg" id="msg" role="status"></p>
+      <div id="pane-num"><p class="mm-num" id="num">?</p><form id="form" hidden><label for="in" class="sr-only">기억한 숫자</label><input id="in" class="input mm-in" inputmode="numeric"><button class="btn btn-primary" id="ok">확인</button></form></div>
+      <div id="pane-seq" class="mm-grid" hidden></div>
+      <button type="button" class="btn btn-primary btn-lg" id="start">시작</button>
+    </div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat main"><div class="k">지금 단계</div><div class="v" id="level">-</div></div>
+      <div class="stat"><div class="k">내 최고 기록</div><div class="v" id="record">-</div><div class="s">이 브라우저에 저장</div></div>
+    </div>
+    <div class="toolbar"><span class="spacer"></span><button type="button" class="btn" id="reset">최고 기록 지우기</button></div>
+  </section>

@@ -6,12 +6,12 @@
     size(b) {
       return b < 1024 ? b + "B" : b < 1048576 ? (b / 1024).toFixed(1) + "KB" : (b / 1048576).toFixed(2) + "MB";
     },
-    // 드롭존과 파일 입력 연결. onFiles(File[])
-    dropzone(zone, input, onFiles) {
+    // 드롭존과 파일 입력 연결. onFiles(File[]). 이미지가 아닌 파일을 받으려면 accept 와 안내 문구를 넘김
+    dropzone(zone, input, onFiles, accept = (f) => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name), wrong = T("이미지 파일을 골라 주세요", "Please choose an image file")) {
       const pick = (list) => {
-        const files = [...list].filter((f) => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name));
+        const files = [...list].filter(accept);
         if (files.length) onFiles(files);
-        else window.MS.toast(T("이미지 파일을 골라 주세요", "Please choose an image file"));
+        else window.MS.toast(wrong);
       };
       input.addEventListener("change", () => { pick(input.files); input.value = ""; });
       ["dragenter", "dragover"].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add("drag"); }));

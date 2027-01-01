@@ -1,0 +1,17 @@
+<section class="box tool" aria-label="타자 속도 측정">
+    <div class="tt-opts">
+      <div class="seg" id="langs" role="group" aria-label="언어"><button type="button" data-lang="ko" aria-pressed="true">한글</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+      <div class="seg" id="times" role="group" aria-label="측정 시간"><button type="button" data-sec="30" aria-pressed="false">30초</button><button type="button" data-sec="60" aria-pressed="true">1분</button><button type="button" data-sec="180" aria-pressed="false">3분</button></div>
+    </div>
+    <div class="tt-box"><p class="tt-now" id="now" aria-live="off"></p><p class="tt-next" id="next" aria-hidden="true"></p></div>
+    <label for="in" class="sr-only">위 문장을 입력하세요</label>
+    <input id="in" class="input tt-in" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="위 문장을 그대로 입력하세요. 첫 글자부터 시간을 재요">
+    <p class="note" id="msg" role="status"></p>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat main"><div class="k" id="speed-k">속도</div><div class="v"><span id="speed">0</span><small id="speed-u"></small></div><div class="s" id="speed-s"></div></div>
+      <div class="stat"><div class="k">정확도</div><div class="v"><span id="acc">-</span><small>%</small></div></div>
+      <div class="stat"><div class="k">남은 시간</div><div class="v"><span id="left">60</span><small>초</small></div></div>
+      <div class="stat"><div class="k">내 최고 기록</div><div class="v" id="record">-</div><div class="s">이 브라우저에 저장</div></div>
+    </div>
+    <div class="toolbar"><button type="button" class="btn btn-primary" id="again">다시 하기</button><span class="spacer"></span><button type="button" class="btn" id="reset">최고 기록 지우기</button></div>
+  </section>

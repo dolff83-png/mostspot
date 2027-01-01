@@ -1,9 +1,7 @@
 (() => {
   "use strict";
-  const { $, T, fmt, copy, store } = window.MS;
+  const { $, T, fmt, copy } = window.MS;
   const boxes = [...document.querySelectorAll("#opts input")];
-  const saved = store.get("whitespace-remover");
-  if (Array.isArray(saved)) boxes.forEach((b) => (b.checked = saved.includes(b.value)));
 
   function clean(s, o) {
     s = s.replace(/\r\n?/g, "\n");
@@ -26,10 +24,7 @@
     $("diff").textContent = !src ? "" : T(`${fmt(src.length)}자 → ${fmt(res.length)}자${d > 0 ? ` (${fmt(d)}자 줄었어요)` : ""}`,
       `${fmt(src.length)} → ${fmt(res.length)} characters${d > 0 ? ` (${fmt(d)} fewer)` : ""}`);
   }
-  boxes.forEach((b) => b.addEventListener("change", () => {
-    store.set("whitespace-remover", boxes.filter((x) => x.checked).map((x) => x.value));
-    render();
-  }));
+  boxes.forEach((b) => b.addEventListener("change", render));
   $("in").addEventListener("input", render);
   $("copy").addEventListener("click", () => copy($("out").value));
   render();

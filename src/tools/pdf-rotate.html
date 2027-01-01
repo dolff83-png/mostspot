@@ -1,0 +1,22 @@
+<section class="box tool" aria-label="PDF 페이지 회전">
+    <label class="dropzone" id="zone" for="file">
+      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+      <span><b style="color:var(--text)">PDF를 끌어다 놓거나</b> 눌러서 선택하세요</span>
+      <span class="btn btn-primary">PDF 선택</span>
+      <input id="file" type="file" accept="application/pdf,.pdf" class="sr-only">
+    </label>
+    <div id="work" hidden>
+      <p class="note"><b id="info"></b></p>
+      <div class="toolbar">
+        <button type="button" class="btn" id="left">↺ 전체 왼쪽으로</button>
+        <button type="button" class="btn" id="right">↻ 전체 오른쪽으로</button>
+        <button type="button" class="btn" id="reset">처음대로</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-primary" id="go" data-run>회전한 PDF 저장</button>
+      </div>
+      <p class="note">쪽을 누를 때마다 오른쪽으로 90도씩 돌아가요.</p>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="pg-grid" id="grid"></div>
+    <p class="note">파일은 서버로 전송되지 않고 이 기기의 브라우저 안에서 처리돼요.</p>
+  </section>

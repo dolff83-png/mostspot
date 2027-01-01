@@ -1,0 +1,42 @@
+<div class="layout">
+    <section class="box tool main-col" aria-label="QR코드 내용">
+      <div class="seg" role="group" aria-label="QR코드 종류" id="kinds">
+        <button type="button" data-kind="text" aria-pressed="true">주소·글</button>
+        <button type="button" data-kind="wifi" aria-pressed="false">와이파이</button>
+        <button type="button" data-kind="card" aria-pressed="false">연락처</button>
+      </div>
+      <div data-for="text">
+        <label for="text" class="sr-only">주소 또는 글</label>
+        <textarea id="text" class="ta" style="min-height:150px" placeholder="https:// 로 시작하는 주소나 글을 입력하세요" spellcheck="false"></textarea>
+      </div>
+      <div data-for="wifi" class="fields" hidden>
+        <div class="field"><label for="ssid">와이파이 이름 (SSID)</label><input id="ssid" class="input" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="pass">비밀번호</label><input id="pass" class="input" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="auth">보안</label><select id="auth" class="input"><option value="WPA">WPA·WPA2·WPA3</option><option value="WEP">WEP</option><option value="nopass">비밀번호 없음</option></select></div>
+      </div>
+      <div data-for="card" class="fields" hidden>
+        <div class="field"><label for="name">이름</label><input id="name" class="input" autocomplete="off"></div>
+        <div class="field"><label for="tel">전화번호</label><input id="tel" class="input" type="tel" autocomplete="off"></div>
+        <div class="field"><label for="mail">이메일</label><input id="mail" class="input" type="email" autocomplete="off"></div>
+        <div class="field"><label for="org">회사</label><input id="org" class="input" autocomplete="off"></div>
+      </div>
+      <p class="note" id="hint"></p>
+      <div class="fields" style="margin-top:14px">
+        <div class="field"><label for="size">PNG 크기</label><select id="size" class="input"><option value="300">300px</option><option value="600" selected>600px</option><option value="1200">1200px</option><option value="2400">2400px (인쇄용)</option></select></div>
+        <div class="field"><label for="level">오류 복원</label><select id="level" class="input"><option value="L">낮음 (7%)</option><option value="M" selected>보통 (15%)</option><option value="Q">높음 (25%)</option><option value="H">최고 (30%)</option></select></div>
+        <div class="field"><label for="fg">QR 색</label><input id="fg" type="color" class="input" value="#000000"></div>
+        <div class="field"><label for="bg">배경색</label><input id="bg" type="color" class="input" value="#ffffff"></div>
+      </div>
+      <p class="note">입력한 내용은 저장하거나 전송하지 않아요.</p>
+    </section>
+    <div class="side">
+      <section class="box panel" aria-label="만든 QR코드" style="text-align:center">
+        <canvas id="qr" class="qr" role="img" aria-label="QR코드 미리보기"></canvas>
+        <p class="note" id="info" aria-live="polite"></p>
+        <div class="toolbar" style="justify-content:center">
+          <button type="button" class="btn btn-primary" id="png" disabled>PNG 저장</button>
+          <button type="button" class="btn" id="svg" disabled>SVG 저장</button>
+        </div>
+      </section>
+    </div>
+  </div>

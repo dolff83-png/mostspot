@@ -1,0 +1,28 @@
+<div class="layout">
+    <section class="box tool main-col" aria-label="자리 배치">
+      <div class="fields no-print">
+        <div class="field"><label for="cols">가로 줄 수 (분단·열)</label><input id="cols" class="input" type="number" inputmode="numeric" min="1" max="12"></div>
+        <div class="field"><label for="rows">세로 줄 수 (앞에서 뒤로)</label><input id="rows" class="input" type="number" inputmode="numeric" min="1" max="15"></div>
+      </div>
+      <div class="checks no-print" style="margin-top:12px">
+        <label class="check"><input type="checkbox" id="pair">두 명씩 짝으로 붙이기</label>
+        <label class="check"><input type="checkbox" id="flip">교탁에서 본 모습</label>
+        <label class="check"><input type="checkbox" id="close">안 쓰는 자리 정하기</label>
+      </div>
+      <div class="toolbar no-print"><button type="button" class="btn btn-primary btn-lg" id="go">자리 뽑기</button><button type="button" class="btn" id="print">인쇄</button><button type="button" class="btn" id="copy">표로 복사</button></div>
+      <p class="status no-print" id="msg" role="status"></p>
+      <div class="seat-area">
+        <div class="seat-front" id="front">교탁 · 앞</div>
+        <div class="seat-scroll"><div class="seats" id="seats"></div></div>
+      </div>
+    </section>
+    <div class="side no-print">
+      <section class="box panel" aria-labelledby="names-h">
+        <h2 id="names-h">명단 <span class="muted" id="cnt" style="font-weight:400;font-size:14px"></span></h2>
+        <label for="names" class="sr-only">이름, 한 줄에 한 명씩</label>
+        <textarea id="names" class="ta" style="min-height:260px" placeholder="한 줄에 한 명씩 입력하세요"></textarea>
+        <div class="toolbar"><button type="button" class="btn" id="sample">예시 넣기</button></div>
+        <p class="note">명단은 저장하거나 전송하지 않아요. 새로고침하면 지워져요.</p>
+      </section>
+    </div>
+  </div>

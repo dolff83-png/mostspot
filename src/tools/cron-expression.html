@@ -1,0 +1,12 @@
+<section class="box tool" aria-label="cron 표현식 해석">
+    <div class="field"><label for="ex">cron 표현식</label><input id="ex" class="input code-in cron-in" spellcheck="false" autocapitalize="off" value="0 9 * * 1-5"></div>
+    <p class="cron-say" id="say" role="status"></p>
+    <div class="kvs" id="parts"></div>
+    <div class="toolbar"><span class="status">예시</span><span id="presets" class="checks"></span></div>
+    <div class="sw-head" style="margin-top:22px">
+      <h2>다음 실행 시각</h2>
+      <label class="check"><input type="checkbox" id="utc">서버 시간이 UTC (GitHub Actions 등)</label>
+    </div>
+    <ol class="cron-next" id="next"></ol>
+    <p class="note" id="tz"></p>
+  </section>

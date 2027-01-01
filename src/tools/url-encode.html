@@ -1,0 +1,22 @@
+<section class="box tool" aria-label="URL 인코딩·디코딩">
+    <div class="seg" id="modes" role="group" aria-label="변환 종류">
+      <button type="button" data-mode="enc" aria-pressed="true">인코딩 (글 → %)</button>
+      <button type="button" data-mode="dec" aria-pressed="false">디코딩 (% → 글)</button>
+    </div>
+    <label for="in" class="sr-only">변환할 내용</label>
+    <textarea id="in" class="ta code-ta short" spellcheck="false"></textarea>
+    <div class="toolbar">
+      <label class="check" id="full-wrap"><input type="checkbox" id="full">주소 전체 변환 (: / ? &amp; = 유지)</label>
+      <label class="check" id="plus-wrap" hidden><input type="checkbox" id="plus" checked>+를 공백으로 바꾸기</label>
+      <span class="spacer"></span>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <label for="out" class="sr-only">변환 결과</label>
+    <textarea id="out" class="ta code-ta short" style="margin-top:12px" readonly placeholder="결과가 여기에 나와요"></textarea>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="copy">결과 복사</button>
+      <button type="button" class="btn" id="swap">결과를 반대로 변환</button>
+      <button type="button" class="btn" id="clear">지우기</button>
+    </div>
+    <p class="note">입력한 내용은 저장하거나 전송하지 않아요.</p>
+  </section>

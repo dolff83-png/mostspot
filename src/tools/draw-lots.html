@@ -1,0 +1,33 @@
+<section class="box tool" aria-label="제비뽑기">
+    <div class="seg" role="group" aria-label="뽑는 방법" id="modes" style="max-width:520px">
+      <button type="button" data-mode="cards" aria-pressed="true">제비 직접 고르기</button>
+      <button type="button" data-mode="names" aria-pressed="false">명단에서 뽑기</button>
+    </div>
+    <div data-for="cards">
+      <div class="fields">
+        <div class="field"><label for="total">제비 수</label><input id="total" class="input" type="number" inputmode="numeric" min="2" max="100"></div>
+        <div class="field"><label for="wins">당첨 수</label><input id="wins" class="input" type="number" inputmode="numeric" min="1" max="99"></div>
+      </div>
+      <div class="toolbar"><button type="button" class="btn btn-primary" id="deal">새로 섞기</button><button type="button" class="btn" id="open">모두 펼치기</button><span class="status" id="left" aria-live="polite"></span></div>
+      <div class="lot-grid" id="cards"></div>
+    </div>
+    <div data-for="names" hidden>
+      <div class="layout">
+        <div class="main-col">
+          <div class="field" style="max-width:240px"><label for="pick">뽑을 사람 수</label><input id="pick" class="input" type="number" inputmode="numeric" min="1" max="500"></div>
+          <div class="checks" style="margin-top:12px"><label class="check"><input type="checkbox" id="once" checked>이미 뽑힌 사람 빼기</label></div>
+          <div class="toolbar"><button type="button" class="btn btn-primary btn-lg" id="draw">뽑기</button><button type="button" class="btn" id="reset">기록 지우기</button><button type="button" class="btn" id="copy" hidden>결과 복사</button></div>
+          <p class="status" id="msg" role="status"></p>
+          <div class="lot-now" id="now" aria-live="polite"></div>
+          <div id="log-box" hidden><h2 style="margin-top:20px">지금까지 뽑힌 순서</h2><ol id="log" class="lot-log"></ol></div>
+        </div>
+        <div class="side"><div>
+        <h2 id="names-h">명단 <span class="muted" id="cnt" style="font-weight:400;font-size:14px"></span></h2>
+        <label for="names" class="sr-only">이름, 한 줄에 한 명씩</label>
+        <textarea id="names" class="ta" style="min-height:260px" placeholder="한 줄에 한 명씩 입력하세요"></textarea>
+        <div class="toolbar"><button type="button" class="btn" id="sample">예시 넣기</button></div>
+        <p class="note">명단은 저장하거나 전송하지 않아요. 새로고침하면 지워져요.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>

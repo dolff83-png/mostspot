@@ -26,11 +26,14 @@ src/
   assets/js/tools/<slug>.js  도구 동작
   assets/js/*.js             공통 스크립트 (site, home, date-util, num-util, img-util)
   assets/css/style.css       공통 스타일
+  assets/vendor/             외부 라이브러리 원본 (PDF 도구와 QR코드만 사용)
   static/                    dist 루트에 그대로 복사 (favicon.svg, _headers)
 build.js           사이트 생성기
 ```
 
 급여 요율: 해마다 `src/assets/js/pay-util.js`의 `YEARS`·`MIN_WAGE`와 화면·설명 글의 연도를 고치고, 간이세액표가 개정되면 `src/assets/js/tax-table.js`를 바꿉니다. 국민연금 상·하한은 7월에도 바뀝니다.
+
+외부 라이브러리: `src/assets/vendor/`의 pdf.js(Apache-2.0), pdf-lib(MIT), qrcode-generator(MIT)는 npm 배포본을 그대로 넣은 것입니다. 단, pdf.js에 들어 있던 Liberation Sans 1.07.4(GPL)는 2.1.5(OFL)로 바꿨으니 **pdf.js를 올릴 때 다시 바꿔야 합니다**. 외부 라이브러리·글꼴·데이터를 추가하면 라이선스 원문을 `vendor/`에 함께 넣고 `data/licenses.js`(오픈소스 라이선스 페이지)에 적습니다. `/assets/`는 1년 동안 캐시되므로 새 버전은 **버전이 들어간 새 폴더**에 넣고 `src/assets/js/pdf-util.js`(QR은 `data/tools.js`)의 경로를 바꿉니다.
 
 주소 규칙: `/카테고리/slug/` (예: `/text/char-count/`)
 

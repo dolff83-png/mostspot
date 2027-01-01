@@ -60,6 +60,9 @@
     },
   };
 
+  // 전에 저장하던 입력값(생년월일, 명단 등). 이제 쓰지 않으므로 남아 있으면 지움
+  ["age", "roulette", "image-compress", "unit-converter", "vat", "whitespace-remover", "rgb-color", "rgb-color-fmt", "names", "seats", "lots", "teams", "ladder", "password", "char-count", "dday"].forEach(store.remove);
+
   // 화면 밝기: 처음 값은 <head> 의 스크립트가 정함(저장한 값 → 기기 설정). 버튼을 누르면 바꾸고 저장
   const themeBtn = $("theme-toggle"), root = document.documentElement;
   function labelTheme() {

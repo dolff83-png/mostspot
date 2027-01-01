@@ -26,25 +26,32 @@ module.exports = {
       intro:
         "Shrink photos that exceed an upload limit, or change their width and height to fit a required size. Photos are converted in your browser and never uploaded.",
     },
+    pdf: {
+      name: "PDF",
+      full: "PDF tools",
+      title: "PDF Tools: Merge, Split, Compress and Convert",
+      intro:
+        "Merge, split, compress or rotate PDFs, and convert between PDFs and photos. Your documents are processed in your browser and never uploaded, even sensitive ones.",
+    },
     util: {
       name: "Utilities",
       full: "Utilities",
-      title: "Utilities: Unit Converter and Spin the Wheel",
-      intro: "Convert values such as length, weight and temperature, or pick an order or a person fairly.",
+      title: "Utilities: Passwords, QR Codes, Random Draws, Lunar Dates",
+      intro: "Create passwords and QR codes, convert units and lunar dates, or pick teams, seats and winners fairly.",
     },
     coding: {
       name: "Coding",
       full: "Coding tools",
-      title: "Coding Tools: RGB Color Chart, Base64 Encoder and Decoder",
+      title: "Coding Tools: JSON Formatter, Regex Tester, Base64, Timestamps",
       intro:
-        "Handy tools for building web pages and apps. Find the RGB, HEX and HSL codes of a color, or convert text and images to Base64 and back.",
+        "Handy tools for building web pages and apps. Check JSON and JWTs, test regular expressions and cron schedules, and create CSS colors, gradients and shadows. Nothing you enter is sent to a server.",
     },
     test: {
       name: "Tests",
       full: "Tests",
-      title: "Tests: Reaction Time",
+      title: "Tests: Typing Speed, CPS, Keyboard, Mic and Color Vision",
       intro:
-        "A simple way to measure your reaction time. Results depend on your device and display, so measure several times on the same device and look at the average.",
+        "Measure your typing speed, reaction time and memory, or check your keyboard, screen, microphone and webcam. Results depend on your device, so measure several times on the same one.",
     },
   },
 };
